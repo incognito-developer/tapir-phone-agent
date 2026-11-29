@@ -9,8 +9,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- Partial wake lock, held by AgentScreenService only while an agent screen exists or a task runs. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- Android 16 "Live Update" promotion of the agent-screen notification (ignored before). -->
-    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 
     <!--
         The agent lists launchable apps by their launcher intent and finds the home launcher (which
