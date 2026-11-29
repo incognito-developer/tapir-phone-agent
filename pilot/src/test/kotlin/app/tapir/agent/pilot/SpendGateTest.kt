@@ -35,10 +35,13 @@ class SpendGateTest {
         assertEquals(PilotState.Paused(PauseReason.SpendingLimit(SpendLimit.CYCLE_TOKENS)), g.pilot.state.value)
         assertEquals(1, g.brain.steps.size)
 
-        // A message while paused does not get past the gate either.
+        // A message while paused does not get past the gate either: it is left as Continue leaves
+        // it (paused again for the limit, no model call), and the message is kept for later.
         g.pilot.send("please go on")
         g.settle()
         assertEquals(1, g.brain.steps.size)
+        assertEquals(PilotState.Paused(PauseReason.SpendingLimit(SpendLimit.CYCLE_TOKENS)), g.pilot.state.value)
+        assertEquals(List<PauseReason>(3) { PauseReason.SpendingLimit(SpendLimit.CYCLE_TOKENS) }, g.ui.paused)
 
         // The limit allows it again (raised, or the cycle rolled over): Continue runs on.
         g.spend = null
@@ -46,6 +49,7 @@ class SpendGateTest {
         g.settle()
         assertEquals(PilotState.Finished("All done", true), g.pilot.state.value)
         assertEquals(2, g.brain.steps.size)
+        assertTrue("- please go on" in g.brain.steps.last().text)
     }
 
     @Test

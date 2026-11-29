@@ -214,4 +214,106 @@ class UserInteractionTest {
         assertEquals(PilotState.Finished("All done", true), h.pilot.state.value)
         assertTrue("- try again please" in h.brain.steps.last().text)
     }
+
+    // ---- a message to a paused task continues it as Continue does (m43) -----------------------
+
+    @Test
+    fun aMessageOnAStepLimitPauseGrantsMoreStepsLikeContinue() = runTest {
+        val h = Harness(this, PilotConfig(Harness.OWN, maxSteps = 2))
+        h.brain.thenActions(openApp("Maps")).thenActions(waitCall(1)).thenActions(waitCall(1)).thenActions(finishCall())
+        h.pilot.send("go")
+        h.settle()
+        assertEquals(PilotState.Paused(PauseReason.StepLimit), h.pilot.state.value)
+        h.pilot.send("keep going")
+        h.settle()
+        assertEquals(PilotState.Finished("All done", true), h.pilot.state.value)
+        assertEquals(listOf<PauseReason>(PauseReason.StepLimit), h.ui.paused, "not paused again at once")
+        val last = h.brain.steps.last().text
+        assertTrue("This is step 4; 1 steps left" in last, "the steps count from zero again")
+        assertTrue("- keep going" in last)
+    }
+
+    @Test
+    fun aMessageOnAFailureLimitPauseRunsTheNextStep() = runTest {
+        val h = Harness(this)
+        h.device.foreground = null // the app in front is not known: every touch is refused
+        repeat(5) { n -> h.brain.thenActions(tap(n + 1, 1)) }
+        h.brain.thenActions(tap(9, 9)).thenActions(finishCall())
+        h.pilot.send("go")
+        h.settle()
+        assertEquals(PilotState.Paused(PauseReason.FailureLimit), h.pilot.state.value)
+        assertTrue(h.device.actions.isEmpty())
+        h.device.foreground = "com.example.maps"
+        h.pilot.send("the app is open now")
+        h.settle()
+        assertEquals(listOf("tap 9,9"), h.device.actions)
+        assertEquals(PilotState.Finished("All done", true), h.pilot.state.value)
+        assertEquals(listOf<PauseReason>(PauseReason.FailureLimit), h.ui.paused)
+    }
+
+    @Test
+    fun aMessageToATaskRestoredAtItsFailureLimitContinuesIt() = runTest {
+        val h = Harness(this)
+        h.store.saved = TaskSnapshot(
+            request = "find coffee", title = "find coffee", conversation = emptyList(), summary = null,
+            log = listOf("1. Open Maps | open_app(\"Maps\") → done"), memo = emptyList(), additions = emptyList(),
+            step = 6, stepsSinceContinue = 6, activeMillis = 3_000, consecutiveFailures = 5, budgetTokens = 110,
+            usage = TokenUsage(input = 100, output = 10), allowedOnce = setOf("com.example.maps"),
+            deniedApps = emptySet(), handOverOffered = emptySet(),
+        )
+        h.pilot.restore()
+        h.settle()
+        assertEquals(PilotState.Paused(PauseReason.Interrupted), h.pilot.state.value)
+        h.brain.thenActions(finishCall("Found it"))
+        h.pilot.send("go on")
+        h.settle()
+        assertEquals(PilotState.Finished("Found it", true), h.pilot.state.value)
+        assertTrue("- go on" in h.brain.steps.single().text)
+    }
+
+    @Test
+    fun aMessageWhileWorkingIsReadByTheRunningTaskAndResetsNothing() = runTest {
+        val h = Harness(this, PilotConfig(Harness.OWN, maxSteps = 3))
+        val gate = CompletableDeferred<Unit>()
+        h.brain.thenActions(openApp("Maps"))
+            .then { gate.await(); actions(waitCall(1)) }
+            .thenActions(waitCall(1)).thenActions(finishCall())
+        h.pilot.send("go")
+        h.settle()
+        assertTrue(h.pilot.state.value is PilotState.Working)
+        h.pilot.send("also check the hours")
+        gate.complete(Unit)
+        h.settle()
+        // The message reached the model in the running task; the step limit still counts from the start.
+        assertTrue(h.brain.steps.any { "- also check the hours" in it.text })
+        assertEquals(PilotState.Paused(PauseReason.StepLimit), h.pilot.state.value)
+    }
+
+    @Test
+    fun aMessageSentDuringAHandOverReachesTheNextStep() = runTest {
+        val h = Harness(this)
+        // The chat puts the message in before it ends the hand-over (ChatSession.send).
+        h.ui.handBack = { h.pilot.send("다 됐어"); HandBack.DONE }
+        h.brain.thenActions(openApp("Maps")).thenActions(handOverCall()).thenActions(tap(5, 5)).thenActions(finishCall())
+        h.pilot.send("sign in")
+        h.settle()
+        assertEquals(PilotState.Finished("All done", true), h.pilot.state.value)
+        assertTrue("- 다 됐어" in h.brain.steps[2].text, "the step right after the hand-back reads it")
+        assertEquals(listOf("open com.example.maps", "tap 5,5"), h.device.actions)
+    }
+
+    @Test
+    fun aMessageSentDuringTheSignInHandOverReachesTheNextStep() = runTest {
+        val h = Harness(this)
+        h.ui.handBack = { h.pilot.send("done, signed in"); HandBack.DONE }
+        h.brain.thenActions(openApp("Maps"))
+            .thenActions(typeText("a", "Type the password"))
+            .thenActions(typeText("b", "Type the PIN"))
+            .thenActions(finishCall())
+        h.pilot.send("sign in")
+        h.settle()
+        assertEquals(listOf<HandOverRequest>(HandOverRequest.SecretStep), h.ui.handOvers)
+        assertTrue("- done, signed in" in h.brain.steps.last().text)
+        assertEquals(PilotState.Finished("All done", true), h.pilot.state.value)
+    }
 }

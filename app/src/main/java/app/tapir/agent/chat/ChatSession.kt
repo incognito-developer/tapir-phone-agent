@@ -234,7 +234,7 @@ internal class ChatSession(
     /** Open questions: Choices item id → its answer. */
     private val pendingChoices = HashMap<String, CompletableDeferred<String>>()
     private val pendingConfirms = HashMap<String, CompletableDeferred<ConfirmAnswer>>()
-    private val pendingHandOvers = HashMap<String, CompletableDeferred<Unit>>()
+    private val pendingHandOvers = LinkedHashMap<String, CompletableDeferred<Unit>>()
 
     /** The buttons a pause offered: superseded (and withdrawn) once the task goes on or ends. */
     private val pauseChoiceIds = HashSet<String>()
@@ -277,15 +277,33 @@ internal class ChatSession(
             log.warn("request not sent: the first-run notice is not accepted")
             return
         }
-        // Unanswered buttons belong to the previous question; the pilot withdraws its own too.
+        // Unanswered buttons belong to the previous question (a pause's Continue and Stop
+        // included: a message continues the task); the pilot withdraws its own too.
         removeItems { it is ChatItem.Choices && it.id !in pendingChoices && it.id != STOP_ITEM && it.id != HAND_BACK_ITEM }
+        pauseChoiceIds.clear()
         add(ChatItem.User(newId("u"), t))
         val s = p.state.value
         if (s !is PilotState.Working && s !is PilotState.WaitingForUser && s !is PilotState.Paused) host.resetCost()
         sentNotSeen = true
         updateBusy(s)
         host.taskStarting()
+        // A user's message means "go on". While a hand-over waits for them it hands the screen
+        // back as its done control does; to a paused task it is Continue (the pilot resets the
+        // limits; the gates above are Continue's). Either way back from Tapir's own screen first,
+        // as every continue does, and the message goes to the model with the next step. A
+        // question or an approval the pilot asked is answered (never approved) by the pilot.
+        val handOver = pendingHandOvers.keys.lastOrNull()
+        val continues = s is PilotState.Paused
         scope.launch {
+            if (handOver != null) {
+                host.returnFromTapir()
+                // Into the pilot's inbox before the hand-over ends, so the next step reads it.
+                p.send(t)
+                onHandOverDone(handOver)
+                host.onUserRequest()
+                return@launch
+            }
+            if (continues) host.returnFromTapir()
             host.onUserRequest()
             p.send(t)
         }

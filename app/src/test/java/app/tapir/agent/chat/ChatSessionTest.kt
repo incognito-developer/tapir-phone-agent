@@ -61,6 +61,7 @@ class ChatSessionTest {
         override var loginMethod = LoginMethod.LoginApp
         override suspend fun onUserRequest() {
             requests++
+            calls += "request"
         }
         override fun userSelectedMode(mode: AgentMode) {
             selected += mode
@@ -71,6 +72,7 @@ class ChatSessionTest {
         }
         override fun handBack() {
             handBacks++
+            calls += "handBack"
             userInControl.value = false
         }
         override fun openProblem() = problem
@@ -89,6 +91,11 @@ class ChatSessionTest {
         override fun taskStopped() {
             stopped++
         }
+        /** The order of the continue calls ([returnFromTapir], [handBack], [onUserRequest]). */
+        val calls = mutableListOf<String>()
+        override fun returnFromTapir() {
+            calls += "return"
+        }
     }
 
     private class Controls : PilotControls {
@@ -96,8 +103,11 @@ class ChatSessionTest {
         val sent = mutableListOf<String>()
         var continues = 0
         var stops = 0
+        /** Set by a test to see what had happened by the time the text reached the pilot. */
+        var onSend: () -> Unit = {}
         override fun send(text: String) {
             sent += text
+            onSend()
         }
         override fun continueTask() {
             continues++
@@ -516,6 +526,107 @@ class ChatSessionTest {
         pilot.state.value = PilotState.Working(4, null)
         runCurrent()
         assertTrue(chat.choices().none { c -> c.choices.any { it.id == ChatSession.SYS_CONTINUE } })
+    }
+
+    // ---- a user's message means "go on" (m43) --------------------------------------------------
+
+    @Test
+    fun aMessageDuringAHandOverHandsTheScreenBackAndGoesToThePilotFirst() = runTest { chat, scope ->
+        pilot.state.value = PilotState.WaitingForUser(WaitReason.HAND_OVER)
+        runCurrent()
+        val back = scope.async { chat.handOver(HandOverRequest.SecretStep) }
+        runCurrent()
+        assertEquals(1, host.takeOvers)
+        var handedBackBeforeSent: Boolean? = null
+        pilot.onSend = { handedBackBeforeSent = back.isCompleted }
+        chat.send("다 됐어")
+        runCurrent()
+        assertEquals(HandBack.DONE, back.await())
+        assertEquals(listOf("다 됐어"), pilot.sent)
+        assertEquals(false, handedBackBeforeSent, "the message is in the pilot's inbox before the hand-over ends")
+        assertEquals(listOf("return", "handBack", "request"), host.calls)
+        assertEquals(0, pilot.continues)
+        assertEquals(0, host.costResets, "the same task goes on")
+        // No stale done control: the card no longer waits, and the floating chat offers nothing for it.
+        assertFalse(chat.items.value.filterIsInstance<ChatItem.HandOver>().single().waiting)
+        assertNull(ResumeOffer.of(screenPaused = true, items = chat.items.value) as? ResumeOffer.HandOverDone)
+        assertEquals("다 됐어", (chat.items.value.last() as ChatItem.User).text)
+    }
+
+    @Test
+    fun aMessageWhilePausedContinuesTheTaskAsTheButtonDoes() = runTest { chat, _ ->
+        pilot.state.value = PilotState.Paused(PauseReason.FailureLimit)
+        runCurrent()
+        chat.paused(PauseReason.FailureLimit)
+        assertTrue(chat.choices().any { c -> c.choices.any { it.id == ChatSession.SYS_CONTINUE } })
+        chat.send("the app is open now")
+        // The pause's Continue and Stop are withdrawn at once.
+        assertTrue(chat.choices().none { c -> c.choices.any { it.id == ChatSession.SYS_CONTINUE } })
+        runCurrent()
+        assertEquals(listOf("the app is open now"), pilot.sent)
+        assertEquals(listOf("return", "request"), host.calls, "Continue's calls, nothing extra")
+        assertEquals(1, host.starts)
+        assertEquals(0, host.handBacks)
+        assertEquals(0, host.costResets, "the same task goes on")
+        // The pilot continues it with the message (one way in, not also continueTask).
+        assertEquals(0, pilot.continues)
+        // A later pause offers its own buttons again.
+        pilot.state.value = PilotState.Working(3, null)
+        runCurrent()
+        pilot.state.value = PilotState.Paused(PauseReason.StepLimit)
+        runCurrent()
+        chat.paused(PauseReason.StepLimit)
+        assertEquals(1, chat.choices().count { c -> c.choices.any { it.id == ChatSession.SYS_CONTINUE } })
+    }
+
+    @Test
+    fun aMessageWhilePausedHasContinuesGates() = runTest { chat, _ ->
+        pilot.state.value = PilotState.Paused(PauseReason.FailureLimit)
+        runCurrent()
+        host.termsAgreed = false
+        chat.send("go on")
+        runCurrent()
+        host.termsAgreed = true
+        assertTrue(pilot.sent.isEmpty())
+        assertTrue(host.calls.isEmpty())
+        // The notice: a paused task is in flight, as for Continue (which it lets through too).
+        host.accepted = false
+        chat.send("go on")
+        runCurrent()
+        assertEquals(listOf("go on"), pilot.sent)
+        assertEquals(listOf("return", "request"), host.calls)
+    }
+
+    @Test
+    fun aMessageWhileWorkingOrAskingIsUnchanged() = runTest { chat, scope ->
+        pilot.state.value = PilotState.Working(2, null)
+        runCurrent()
+        chat.send("also the hours")
+        runCurrent()
+        pilot.state.value = PilotState.WaitingForUser(WaitReason.QUESTION)
+        runCurrent()
+        val answer = scope.async { chat.ask("Which one?", listOf("A", "B")) }
+        runCurrent()
+        chat.send("the second")
+        runCurrent()
+        assertEquals(listOf("also the hours", "the second"), pilot.sent)
+        assertEquals(listOf("request", "request"), host.calls, "no hand-back, no return from Tapir")
+        assertFalse(answer.isCompleted, "the pilot answers a question with a typed message, not the chat")
+        answer.cancel()
+    }
+
+    @Test
+    fun aMessageDuringAPendingApprovalIsNoApproval() = runTest { chat, scope ->
+        pilot.state.value = PilotState.WaitingForUser(WaitReason.CONFIRMATION)
+        runCurrent()
+        val approved = scope.async { chat.confirm(confirm) }
+        runCurrent()
+        chat.send("yes go ahead")
+        runCurrent()
+        assertFalse(approved.isCompleted, "only the card's own buttons approve")
+        assertEquals(listOf("yes go ahead"), pilot.sent)
+        assertEquals(listOf("request"), host.calls)
+        approved.cancel()
     }
 
     @Test

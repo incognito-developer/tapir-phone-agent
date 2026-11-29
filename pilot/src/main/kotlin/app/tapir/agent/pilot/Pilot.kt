@@ -18,7 +18,8 @@ import kotlinx.coroutines.selects.select
  *   all (no task card); otherwise the task card starts at the first screen action.
  * - A message while a task runs is queued and given to the model at the next step as an addition
  *   to the task. While a question is open, the message answers it.
- * - A message while a task is paused continues it, with the message as an addition.
+ * - A message while a task is paused continues it as [continueTask] does (the limits count from
+ *   zero again; an overall limit still holds it, [spendGate]), with the message as an addition.
  * - [stop] cancels the run at once (structured concurrency) and ends the task.
  *
  * All entry points are non-blocking and may be called from any thread. The work runs in [scope];
@@ -29,7 +30,7 @@ import kotlinx.coroutines.selects.select
  * @param onTaskEnded called once per task when it ends (see [TaskEnd]); not for plain replies.
  * @param spendGate overall limits (e.g. daily spending), read before a task starts and before every
  *   step: a non-null answer refuses a new request ([TaskUi.refused]) or pauses the running task
- *   ([PauseReason.SpendingLimit]); Continue runs again only once it answers null.
+ *   ([PauseReason.SpendingLimit]); Continue (or a message) runs again only once it answers null.
  * @param trace diagnostics for the log: each step's tool names (never arguments), which kind
  *   of hand-over happened (the model's hand_over or the automatic one for a Forbidden app) and,
  *   once per run, the language given to the model.
@@ -202,7 +203,10 @@ class Pilot(
     private suspend fun onMessage(text: String) {
         val paused = active
         if (paused != null) {
+            // Only a paused task is here (a running one reads its messages itself): go on exactly
+            // as Continue does, with the message for the model.
             paused.addMessage(text)
+            paused.prepareContinue()
             drive(paused)
             return
         }
