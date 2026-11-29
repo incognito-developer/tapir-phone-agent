@@ -38,10 +38,12 @@
   </tr>
 </table>
 
-<p align="center"><sub>Asked to "send a friendly hello text", Tapir works in Messages on its own screen, writes the greeting, asks before sending, and reports back. Recorded with a fictional number, so nothing was delivered. Parts of the recording are sped up.</sub></p>
+<p align="center"><sub>Asked to "send a friendly hello text", Tapir works in Messages on its own screen, writes the greeting, asks before sending, and reports back. Recorded with a fictional number, so nothing was delivered. The model was Claude Haiku 5.5 with low effort. Parts of the recording are sped up.</sub></p>
 
 > [!WARNING]
 > **Experimental.** Tapir has been used on one phone so far (a Samsung phone on Android 16, One UI 8). It is a personal project, not a finished product. An agent that operates your phone can make mistakes: read [Risks](#risks) before you try it, and watch it while it works.
+>
+> **Tested model: Claude Haiku 5.5 (low effort) only.** The other models and providers are included as experimental features. If something goes wrong with one, please [open an issue](https://github.com/incognito-developer/tapir-phone-agent/issues). Issues are public, so do not post API keys or personal information.
 
 ## Why Tapir
 
@@ -59,7 +61,7 @@
 
 ## What it does
 
-- **Your choice of model.** Claude, OpenAI and Gemini, each in its own API format; any server that speaks the OpenAI format; or a model that runs on the phone (LiteRT-LM, marked Labs).
+- **Your choice of model.** Claude, OpenAI and Gemini, each in its own API format; any server that speaks the OpenAI format; or a model that runs on the phone (LiteRT-LM, marked Labs). Only Claude Haiku 5.5 has been tested so far; the rest are experimental.
 - **It asks first.** You can approve a whole task for one app, but steps that mention payment are asked every time.
 - **It does not log in for you.** When a step looks like a sign-in, Tapir hands the screen to you. It does not type into password fields.
 - **Per-app access.** For each app you choose: ask every time, allow for this conversation, always allow, or never. Finance apps start as never.
@@ -69,15 +71,46 @@
 ## How it works
 
 ```mermaid
-flowchart LR
-    you(["You"]) -- "a request in chat" --> tapir["Tapir<br/>on your phone"]
-    tapir -- "the request, the conversation<br/>and the screen" --> model[("The model you chose<br/>(provider or on-device)")]
-    model -- "the next step" --> tapir
-    tapir -- "tap, type, scroll" --> apps["Your other apps<br/>(virtual screen or accessibility)"]
-    tapir -. "asks before risky steps" .-> you
+%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    autonumber
+    actor U as You
+    participant T as Tapir<br/>(on your phone)
+    participant M as Model<br/>(provider you chose,<br/>or on-device)
+    participant A as Other app<br/>(virtual screen or<br/>direct control)
+
+    U->>T: Type a request in the chat
+    loop Until the task is done
+        T->>A: Look at the screen
+        Note over T,A: Forbidden apps are not captured
+        T->>M: Request, conversation and screen
+        M-->>T: Next action and what it is about to do
+        T->>T: Check per-app access, limits and password fields
+        alt Allowed
+            T->>A: Tap, type or scroll
+        else Needs your OK (buying, sending, deleting and so on)
+            T->>U: Ask, with a picture of the screen
+            U-->>T: Approve or decline
+            T->>A: Act only if you approved
+        else Looks like a sign-in
+            T->>U: Hand the screen to you
+            U-->>T: Sign in yourself, then hand it back
+        else Not allowed
+            T->>M: Refuse, and tell the model why
+        end
+    end
+    T->>U: Report what happened
+    Note over U,A: You watch the whole time and can stop at any step
 ```
 
-Tapir repeats this loop step by step: it looks at the screen, the model picks the next action, Tapir checks it against your settings, and then does it, asks you first, or refuses.
+In words:
+
+1. **You ask** in the chat, in your own words.
+2. **Tapir looks** at the screen of the app it is working in. Screens of apps you set to Forbidden are not captured.
+3. **The model decides** the next action from your request, the conversation so far and the screen, and says what it is about to do.
+4. **Tapir checks** that action against your settings: which apps it may use, the limits, and whether the field is a password field.
+5. **Then it acts, asks or stops.** Safe steps run at once. Steps that buy, send, delete, install, grant permissions or call wait for your OK. Sign-ins are handed to you. Anything not allowed is refused, and the model is told why.
+6. **It repeats** until the task is done, then reports back. You can stop it at any step.
 
 ## What leaves your phone
 
