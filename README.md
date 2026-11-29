@@ -23,7 +23,7 @@ It runs on the phone alone. There is no PC, no companion server and no account w
 ## What it does
 
 - **Two ways of working.**
-  - *Virtual screen*: Tapir works on a second, invisible screen while you keep using your phone. You can watch it in a small window, take over, and hand back. This needs Wi-Fi and Android's Wireless debugging, which Tapir pairs with by itself, on the phone.
+  - *Virtual screen*: Tapir works on a second, invisible screen, so your own screen is not taken over. You watch it in a small window while it works, and can take over and hand back. This needs Wi-Fi and Android's Wireless debugging, which Tapir pairs with by itself, on the phone.
   - *Direct control*: Tapir operates the screen you are looking at, through an accessibility service. No Wi-Fi is needed, but you cannot use the phone meanwhile.
 - **Your choice of model.** Claude, OpenAI and Gemini, each in its own API format; any server that speaks the OpenAI format; or a model that runs on the phone (LiteRT-LM, marked Labs).
 - **It asks first.** Buying, sending, deleting, installing, granting permissions and calling need your OK. You can approve a whole task for one app, but steps that mention payment are asked every time.

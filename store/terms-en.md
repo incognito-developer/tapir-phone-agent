@@ -121,7 +121,7 @@ The developer shows the following in the repository, where users can easily find
 
 3. The developer does not make or operate the AI models, and does not warrant the accuracy, lawfulness or suitability of the AI's judgements or of the actions that follow from them.
 
-4. The user must stay attentive whenever using the agent. Tasks where a mistake could cause serious loss, such as financial, medical, legal or contractual matters, should not be given to the agent, or if they are, the user must check each step and the result themselves.
+4. **The user must carefully watch the agent's actions and progress while it works, and must stop the task at once on noticing an unintended action.** Tasks where a mistake could cause serious loss, such as financial, medical, legal or contractual matters, should not be given to the agent, or if they are, the user must check each step and the result themselves.
 
 5. Token counts and amounts shown in the app are estimates; what the user is actually charged is what the AI service bills. The app's limits are not a reliable cap on spending, and repeated work (loops) and the like can lead to higher API charges than expected.
 

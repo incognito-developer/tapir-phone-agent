@@ -30,7 +30,7 @@
 
     <string name="input_placeholder">무엇을 해 드릴까요</string>
     <string name="empty_title">무엇을 맡길까요?</string>
-    <string name="empty_body">Tapir는 따로 마련된 화면에서 일하고, 폰은 그대로 쓰실 수 있어요.</string>
+    <string name="empty_body">Tapir가 일하는 동안 화면을 지켜봐 주세요.</string>
 
     <string name="tab_chat">대화</string>
     <string name="tab_history">기록</string>
@@ -59,7 +59,7 @@
     <!-- Way of working -->
     <string name="mode_title">작업 방식</string>
     <string name="mode_virtual_title">가상 화면</string>
-    <string name="mode_virtual_body">폰을 쓰는 동안 뒤에서 일해요. Wi-Fi 연결과 무선 디버깅이 필요해요.</string>
+    <string name="mode_virtual_body">따로 마련된 화면에서 일하고, 작은 창으로 지켜볼 수 있어요. Wi-Fi 연결과 무선 디버깅이 필요해요.</string>
     <string name="mode_direct_title">직접 조작</string>
     <string name="mode_direct_body">실제 화면을 Tapir가 조작해요. Wi-Fi가 필요 없지만 그동안 다른 앱은 쓸 수 없어요.</string>
     <string name="mode_note">작업 방식은 직접 고를 때만 바뀌어요.</string>
@@ -652,7 +652,7 @@
     <string name="terms_lead_changed">이용약관이 바뀌었어요. 계속 쓰려면 바뀐 약관을 확인하고 동의해 주세요.</string>
     <string-array name="terms_points">
         <item>AI는 실수할 수 있어요. 잘못 누르거나 잘못 입력하거나, 의도하지 않은 결제·전송·삭제를 할 수 있어요.</item>
-        <item>AI가 실수하거나 잘못 동작한 경우를 포함해, 에이전트의 동작과 결과는 사용자 책임이에요. AI 서비스 요금도 사용자가 부담해요. 작업 중에는 화면을 지켜보다가 이상한 동작이 보이면 바로 멈춰 주세요.</item>
+        <item>AI가 실수하거나 잘못 동작한 경우를 포함해, 에이전트의 동작과 결과는 사용자 책임이에요. AI 서비스 요금도 사용자가 부담해요. 작업 중에는 에이전트의 동작과 진행 상황을 주의 깊게 지켜볼 의무가 있어요. 이상한 동작이 보이면 바로 멈춰 주세요.</item>
         <item>작업 중인 화면은 알림과 팝업까지 포함해 사용자가 고른 AI 서비스로 전송돼요. 개발자는 서버를 운영하지 않고, 앱은 개발자에게 정보를 보내도록 만들어지지 않았어요.</item>
         <item>Tapir는 무료로, 있는 그대로 제공돼요. 개발자의 고의나 중대한 과실이 없는 한, 개발자는 앱 사용으로 생긴 손해를 책임지지 않아요.</item>
         <item>만 19세 이상(사는 곳의 성년 나이가 더 높으면 그 나이 이상)만 쓸 수 있어요.</item>

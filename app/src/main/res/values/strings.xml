@@ -34,7 +34,7 @@
 
     <string name="input_placeholder">Ask Tapir to do something</string>
     <string name="empty_title">What should I take care of?</string>
-    <string name="empty_body">Tapir works on its own screen while you keep using your phone.</string>
+    <string name="empty_body">Keep an eye on the screen while Tapir works.</string>
 
     <string name="tab_chat">Chat</string>
     <string name="tab_history">History</string>
@@ -65,7 +65,7 @@
     <!-- Way of working -->
     <string name="mode_title">How Tapir works</string>
     <string name="mode_virtual_title">Virtual screen</string>
-    <string name="mode_virtual_body">Tapir works in the background while you use your phone. Needs Wi-Fi and Wireless debugging.</string>
+    <string name="mode_virtual_body">Tapir works on a separate screen that you watch in a small window. Needs Wi-Fi and Wireless debugging.</string>
     <string name="mode_direct_title">Direct control</string>
     <string name="mode_direct_body">Tapir operates your real screen. No Wi-Fi needed, but you can\'t use other apps meanwhile.</string>
     <string name="mode_note">The way Tapir works changes only when you choose it.</string>
@@ -665,7 +665,7 @@
     <string name="terms_lead_changed">The terms of use have changed. To keep using Tapir, please read the new terms and agree.</string>
     <string-array name="terms_points">
         <item>The AI can make mistakes. It may tap or type the wrong thing, or pay, send or delete something you did not intend.</item>
-        <item>You are responsible for the agent\'s actions and results, including when the AI makes a mistake or acts unexpectedly. AI service charges are also your responsibility. Watch the screen while a task is running, and stop it right away if anything looks wrong.</item>
+        <item>You are responsible for the agent\'s actions and results, including when the AI makes a mistake or acts unexpectedly. AI service charges are also your responsibility. You must carefully watch the agent\'s actions and progress while a task is running, and stop it right away if anything looks wrong.</item>
         <item>The screen being worked on, including notifications and pop-ups, is sent to the AI service you choose. The developer runs no server, and the app is not built to send anything to the developer.</item>
         <item>Tapir is free and provided as is. Unless the developer acted with intent or gross negligence, the developer is not liable for damage from using it.</item>
         <item>Only adults may use Tapir: 19 or older, or the age of majority where you live if that is higher.</item>
