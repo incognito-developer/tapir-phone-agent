@@ -461,7 +461,8 @@ internal class TaskRunner(val task: TaskState, private val env: Env) {
                 app = AppRef(found.packageName, found.label)
             }
             is Action.Tap, is Action.LongPress, is Action.Swipe, is Action.TypeText, is Action.EditText, is Action.PressEnter ->
-                app = env.device.foregroundApp()?.let { ref(it) }
+                // Not known which app is in front: its level cannot be checked, so nothing is done there.
+                app = env.device.foregroundApp()?.let { ref(it) } ?: return unknownApp()
             is Action.Back, is Action.Home, is Action.Wait -> Unit // ways out of an app, or no touch at all
         }
         if (app != null) {
@@ -644,6 +645,21 @@ internal class TaskRunner(val task: TaskState, private val env: Env) {
     private fun noHome(reason: String): Performed {
         notes += "Not run: $reason"
         return Performed("not run: $reason", failed = homeRefusedLast, stopBatch = true, kind = OutcomeKind.NO_HOME_SCREEN)
+    }
+
+    /**
+     * A touch or typing while the device cannot say which app is in front: not run, as the app's
+     * level cannot be checked. The user sees the screen as blocked by a window Tapir cannot
+     * identify ([ScreenBlock.Unidentified]), the next look captures nothing until that clears,
+     * and it counts as a failure, so it ends at the failure limit (a pause) if it does not clear.
+     */
+    private fun unknownApp(): Performed {
+        if (block != ScreenBlock.Unidentified) {
+            env.trace("screen blocked: Unidentified (app in front not known)")
+            env.ui.screenBlocked(ScreenBlock.Unidentified)
+            block = ScreenBlock.Unidentified
+        }
+        return notRun(UNKNOWN_APP, OutcomeKind.UNKNOWN_APP)
     }
 
     private fun gone() = Performed("not run: the screen is gone", end = RunEnd.Paused(PauseReason.ScreenGone), kind = OutcomeKind.SCREEN_GONE)
@@ -1044,6 +1060,8 @@ internal class TaskRunner(val task: TaskState, private val env: Env) {
             "the app; if the new screenshot still shows the same thing at the same place, choose the same action again (the " +
             "approval holds for it), otherwise choose again."
         const val EMPTY_NOT_RUN = "the agent screen is empty (no app is open on it); open an app with open_app first."
+        const val UNKNOWN_APP = "Tapir cannot tell which app is in front, so nothing was done. Wait a moment (wait) and look again, " +
+            "or ask the user (ask_user)."
         const val SECRET_STEP = "this looks like a sign-in, password, one-time-code or payment-card step (typing into a sign-in " +
             "form, or a key of a PIN or password keypad). Tapir never does these. Do not try it another way: your next step " +
             "is hand_over, so the user can do it."
@@ -1081,6 +1099,9 @@ internal enum class OutcomeKind(val label: String) {
     NO_APP_LIST("no app list"),
     APP_DECLINED("app declined in this task"),
     APP_FORBIDDEN("app forbidden"),
+
+    /** The device could not say which app is in front, so its level could not be checked. */
+    UNKNOWN_APP("app in front not known"),
     SIGN_IN_STEP("sign-in step"),
     NEEDS_APPROVAL_ALONE("needs approval alone"),
     NOT_APPROVED("not approved"),

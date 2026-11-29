@@ -14,6 +14,7 @@ import app.tapir.agent.direct.core.DirectResult
 import app.tapir.agent.direct.core.ElementSource
 import app.tapir.agent.direct.core.FieldChangeRun
 import app.tapir.agent.direct.core.Refusal
+import app.tapir.agent.direct.core.SetTextPlan
 import app.tapir.agent.direct.core.WindowFacts
 
 /** Node actions on live nodes. Worker thread, inside a gated session operation only. */
@@ -61,36 +62,25 @@ internal object NodeOps {
 
     /**
      * Sets text through ACTION_SET_TEXT (any Unicode, including Korean; no key events, no IME
-     * composition). INSERT replaces the current selection (or appends) and is refused for a
-     * non-empty password field, whose content is masked. Fields that do not implement set-text
-     * (custom-drawn editors, some games, terminal views, some WebView editors) are refused with
-     * FieldRejectedText - there is deliberately no clipboard fallback (the clipboard is shared and
-     * keyboards keep a history of it).
+     * composition). INSERT replaces the current selection (or appends). A field marked as a
+     * password is refused in both modes, also when it is empty ([SetTextPlan]). Fields that do
+     * not implement set-text (custom-drawn editors, some games, terminal views, some WebView
+     * editors) are refused with FieldRejectedText - there is deliberately no clipboard fallback
+     * (the clipboard is shared and keyboards keep a history of it).
      */
     fun setText(node: AccessibilityNodeInfo, text: String, mode: TextMode): DirectResult<TextOutcome> {
         if (!node.isEditable) return DirectResult.Refused(Refusal.NotEditable)
-        if (!supports(node, AccessibilityAction.ACTION_SET_TEXT)) return DirectResult.Refused(Refusal.FieldRejectedText)
-        val password = node.isPassword
         val empty = node.isShowingHintText || node.text.isNullOrEmpty()
-        var cursor = -1
-        val target: String = when (mode) {
-            TextMode.REPLACE -> text
-            TextMode.INSERT -> {
-                if (password) {
-                    if (!empty) return DirectResult.Refused(Refusal.PasswordInsertUnsupported)
-                    text
-                } else {
-                    val current = if (empty) "" else node.text.toString()
-                    val s = node.textSelectionStart
-                    val e = node.textSelectionEnd
-                    val (a, b) = if (s in 0..current.length && e in 0..current.length) minOf(s, e) to maxOf(s, e)
-                    else current.length to current.length
-                    cursor = a + text.length
-                    current.substring(0, a) + text + current.substring(b)
-                }
-            }
+        // First: a password field is refused as such, before anything else is said about it.
+        val plan = when (val p = SetTextPlan.plan(mode, node.isPassword, empty, node.text?.toString(), node.textSelectionStart, node.textSelectionEnd, text)) {
+            is DirectResult.Ok -> p.value
+            is DirectResult.Refused -> return p
+            is DirectResult.Failed -> return p
         }
-        val before = if (password || empty) null else node.text?.toString()
+        if (!supports(node, AccessibilityAction.ACTION_SET_TEXT)) return DirectResult.Refused(Refusal.FieldRejectedText)
+        val target = plan.text
+        val cursor = plan.cursor
+        val before = if (empty) null else node.text?.toString()
         val args = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, target) }
         if (!perform(node, AccessibilityAction.ACTION_SET_TEXT, args)) return DirectResult.Refused(Refusal.FieldRejectedText)
         if (cursor >= 0 && supports(node, AccessibilityAction.ACTION_SET_SELECTION)) {
@@ -99,7 +89,6 @@ internal object NodeOps {
                 putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, cursor)
             })
         }
-        if (password) return DirectResult.Ok(TextOutcome.APPLIED_UNVERIFIED)
         node.refresh()
         val now = if (node.isShowingHintText) "" else node.text?.toString() ?: ""
         return when {

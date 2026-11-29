@@ -65,10 +65,16 @@ internal class FakeSurface(override val id: Int) : AgentSurface {
     var launchResult: ActionResult<Unit> = ActionResult.DONE
     var launchError: Exception? = null
 
+    /** A launched app becomes what the task list shows in front (off by default: tests set [foreground]). */
+    var launchShowsApp = false
+
     override suspend fun launchApp(packageName: String): ActionResult<Unit> {
         check(!released)
         launchError?.let { throw it }
-        if (launchResult.isDone) launched += packageName
+        if (launchResult.isDone) {
+            launched += packageName
+            if (launchShowsApp) foreground = packageName
+        }
         return launchResult
     }
 
@@ -149,6 +155,9 @@ internal class FakeHand : HandGateway {
     var createError: Exception? = null
     var nextId = 7
 
+    /** For the surfaces made from now on: see [FakeSurface.launchShowsApp]. */
+    var launchShowsApp = false
+
     override fun launchFailed(reason: String) {
         launchFailures += reason
         if (status.value is HandStatus.Starting) status.value = HandStatus.Disconnected(reason)
@@ -161,7 +170,7 @@ internal class FakeHand : HandGateway {
 
     override suspend fun createSurface(spec: ScreenSpec, alwaysUnlocked: Boolean): AgentSurface {
         createError?.let { throw it }
-        return FakeSurface(nextId++).also { surfaces += it }
+        return FakeSurface(nextId++).also { it.launchShowsApp = launchShowsApp; surfaces += it }
     }
 
     /** What happens when adbd goes away. */

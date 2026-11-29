@@ -324,10 +324,51 @@ class PilotDeviceTest {
         assertTrue(s.texts.isEmpty())
         s.reading = reading(password = false)
         assertEquals(DeviceResult.Done, device.typeText("서울역"))
-        // A reading that fails for another reason does not block typing.
+        assertEquals(listOf("서울역"), s.texts)
+    }
+
+    @Test
+    fun aFieldThatCouldNotBeCheckedIsNotTypedInto() = runTest {
+        val device = device(core())
+        device.tap(1f, 1f)
+        val s = hand.surfaces.single()
+        for (p in listOf(ActionProblem.ScreenReadingBusy, ActionProblem.ScreenReadingUnavailable, ActionProblem.Failed, ActionProblem.NotAvailable)) {
+            s.reading = ActionResult.NotDone(p)
+            assertEquals(DeviceResult.Failed(PilotDevice.FIELD_NOT_CHECKED), device.typeText("abc"), "$p")
+            assertEquals(DeviceResult.Failed(PilotDevice.FIELD_NOT_CHECKED), device.typeText("", replace = true), "$p")
+            assertEquals(DeviceResult.Failed(PilotDevice.FIELD_NOT_CHECKED), device.editText(TextEditRequest.Delete(1)), "$p")
+        }
+        // A screen Tapir may not read says so (the surface's own reason), and is not typed into either.
+        s.reading = ActionResult.NotDone(ActionProblem.UnknownScreen)
+        assertEquals(DeviceMapping.result(ActionProblem.UnknownScreen), device.typeText("abc"))
+        s.reading = ActionResult.NotDone(ActionProblem.ProtectedScreen(app.tapir.agent.core.ProtectedArea.SETTINGS))
+        assertEquals(DeviceMapping.result(ActionProblem.ProtectedScreen(app.tapir.agent.core.ProtectedArea.SETTINGS)), device.typeText("abc"))
+        assertTrue(s.texts.isEmpty())
+        assertTrue(s.edits.isEmpty())
+        // Enter writes nothing: the surface decides.
         s.reading = ActionResult.NotDone(ActionProblem.ScreenReadingBusy)
-        assertEquals(DeviceResult.Done, device.typeText("abc"))
-        assertEquals(listOf("서울역", "abc"), s.texts)
+        assertEquals(DeviceResult.Done, device.pressEnter())
+    }
+
+    @Test
+    fun anAppInFrontThatCannotBeLookedUpIsNotCaptured() = runTest {
+        val device = device(core())
+        device.tap(1f, 1f)
+        val s = hand.surfaces.single()
+        s.foreground = "com.example.maps"
+        s.foregroundAnswer = { ActionResult.NotDone(ActionProblem.Failed) }
+        val reads = s.foregroundReads
+        assertEquals(Capture.Unidentified, device.capture())
+        assertTrue(grabs.isEmpty(), "no frame for the model")
+        assertEquals(PilotDevice.FOREGROUND_TRIES, s.foregroundReads - reads, "looked again briefly first")
+        assertNull(device.foregroundApp(), "unknown: :pilot refuses touches and typing")
+        // A failure that passes within the retries is not one.
+        var failures = 1
+        s.foregroundAnswer = { if (failures-- > 0) ActionResult.NotDone(ActionProblem.ScreenReadingBusy) else ActionResult.Done("com.example.maps") }
+        assertIs<Capture.Frame>(device.capture())
+        // A lost screen is still that.
+        s.foregroundAnswer = { ActionResult.NotDone(ActionProblem.ScreenGone) }
+        assertEquals(Capture.ScreenGone, device.capture())
     }
 
     @Test
@@ -432,6 +473,7 @@ class PilotDeviceTest {
     @Test
     fun aTapOnAScaledScreenshotLandsOnTheSameSpotOfTheScreen() = runTest {
         limits = ImageSizing.Limits(1568, 1568L * 750)
+        hand.launchShowsApp = true
         val core = core()
         lateinit var pilot: Pilot
         val device = device(core) { (pilot.state.value as? PilotState.Working)?.intent }

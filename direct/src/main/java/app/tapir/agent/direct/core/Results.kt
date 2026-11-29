@@ -100,7 +100,10 @@ sealed interface Refusal {
     data object NotEditable : Refusal
     /** The field does not support (or ignored) the accessibility set-text action. */
     data object FieldRejectedText : Refusal
-    /** Inserting into a non-empty password field is impossible because its content is masked. */
+    /**
+     * The field is marked as a password: it is never typed into (empty or not, insert or
+     * replace) nor edited. Passwords are the user's; its content is masked anyway.
+     */
     data object PasswordInsertUnsupported : Refusal
     /** The element offers neither a node action nor a usable coordinate fallback. */
     data object ActionUnsupported : Refusal

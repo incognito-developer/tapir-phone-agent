@@ -195,6 +195,40 @@ class SafetyTest {
     }
 
     @Test
+    fun anAppInFrontThatIsNotKnownIsNeitherTouchedNorTypedInto_andTheTaskPausesAtTheFailureLimit() = runTest {
+        val h = Harness(this)
+        h.policy.levels["com.example.maps"] = AppLevel.ASK_EVERY_TIME
+        h.device.foreground = null // the lookup failed: the app's level cannot be checked
+        h.brain.thenActions(waitCall(1)).thenActions(tap(1, 1)).thenActions(typeText("hi")).thenActions(back())
+            .thenActions(pressEnter()).thenActions(tap(2, 2)).thenActions(typeText("ho")).thenActions(tap(3, 3)).thenActions(typeText("hu"))
+            .thenActions(finishCall())
+        h.pilot.send("go")
+        h.settle()
+        // Back is a way out, not a touch in the app: it is not held back.
+        assertEquals(listOf("back"), h.device.actions)
+        assertTrue(h.ui.accessAsks.isEmpty(), "no level was looked up for an unknown app")
+        assertTrue(TaskRunner.UNKNOWN_APP in h.brain.steps[2].text)
+        // Shown to the user as a window Tapir cannot identify (again after each look that saw a frame).
+        assertTrue(h.ui.blocks.isNotEmpty() && h.ui.blocks.all { it == ScreenBlock.Unidentified }, "${h.ui.blocks}")
+        // Bounded: five refusals in a row after the back reach the failure limit.
+        assertEquals(PilotState.Paused(PauseReason.FailureLimit), h.pilot.state.value)
+    }
+
+    @Test
+    fun onAScreenWhoseAppIsNotKnownNothingIsTypedEither() = runTest {
+        val h = Harness(this)
+        h.device.foreground = null
+        h.device.nextCapture = { Capture.Unidentified } // what the device answers then: nothing captured
+        h.brain.thenActions(waitCall(1)).thenActions(typeText("hi")).thenActions(finishCall())
+        h.pilot.send("go")
+        h.settle()
+        assertTrue(h.device.actions.isEmpty())
+        assertTrue(TaskRunner.UNKNOWN_APP in h.brain.steps[2].text)
+        assertTrue(h.brain.steps.all { it.images.isEmpty() }, "no frame reached the model")
+        assertEquals(listOf<ScreenBlock>(ScreenBlock.Unidentified), h.ui.blocks, "told once")
+    }
+
+    @Test
     fun extraConfirmAsksForEveryTap() = runTest {
         val h = Harness(this)
         h.policy.levels["com.example.maps"] = AppLevel.EXTRA_CONFIRM

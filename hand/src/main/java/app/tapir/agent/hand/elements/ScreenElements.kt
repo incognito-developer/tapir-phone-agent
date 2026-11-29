@@ -299,6 +299,34 @@ object TextEdit {
     /** New field content and where the cursor goes; [exceedsMaxLength] means the field would refuse it. */
     data class Result(val text: String, val cursor: Int, val exceedsMaxLength: Boolean)
 
+    /** What set-text does with a field ([plan]). */
+    sealed interface Plan {
+        /** Not written: the field is marked as a password (empty or not). Passwords are the user's. */
+        data object PasswordField : Plan
+
+        /** Write [text]; [cursor] is where the cursor goes afterwards (-1: left to the field). */
+        data class Write(val text: String, val cursor: Int) : Plan
+    }
+
+    /**
+     * The set-text decision for one field: a password field is never written, in either mode
+     * and also while it is empty; otherwise INSERT is [insert] and REPLACE takes [text] whole.
+     */
+    fun plan(
+        mode: TextMode,
+        password: Boolean,
+        current: String?,
+        selectionStart: Int,
+        selectionEnd: Int,
+        text: String,
+        showingHint: Boolean = false,
+        maxLength: Int = -1,
+    ): Plan = when {
+        password -> Plan.PasswordField
+        mode == TextMode.REPLACE -> Plan.Write(text, -1)
+        else -> insert(current, selectionStart, selectionEnd, text, showingHint, maxLength).let { Plan.Write(it.text, it.cursor) }
+    }
+
     /**
      * Inserts [insert] at the field's selection, replacing selected text. A selection of -1 or
      * out of range means "no cursor known": append at the end. When [showingHint] is set the

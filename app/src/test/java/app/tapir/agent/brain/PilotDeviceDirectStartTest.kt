@@ -178,6 +178,20 @@ class PilotDeviceDirectStartTest {
     }
 
     @Test
+    fun noAppWindowInFrontIsNotCapturedAndNotTouched() = runTest {
+        val device = device(core().also { it.setUiVisible(false) })
+        ops.windowList = emptyList() // the windows were read, but no app window is among them
+        val start = testScheduler.currentTime
+        assertEquals(Capture.Unidentified, device.capture())
+        assertEquals(0, grabs, "no frame for the model")
+        assertEquals((PilotDevice.FOREGROUND_TRIES - 1) * PilotDevice.FOREGROUND_RETRY_MILLIS, testScheduler.currentTime - start, "looked again briefly first")
+        assertNull(device.foregroundApp(), "unknown: :pilot refuses touches and typing")
+        showing(MAPS)
+        assertIs<Capture.Frame>(device.capture())
+        assertEquals(MAPS, device.foregroundApp())
+    }
+
+    @Test
     fun coveredSmallWindowsReachTheModelByName() = runTest {
         val device = device(core().also { it.setUiVisible(false) })
         showing(MAPS)

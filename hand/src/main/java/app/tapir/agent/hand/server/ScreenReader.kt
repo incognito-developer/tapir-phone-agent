@@ -156,31 +156,22 @@ internal object ScreenReader {
     /**
      * ACTION_SET_TEXT (any Unicode, Korean and emoji included; no key events, no IME
      * composition). INSERT puts the text at the cursor (replacing a selection, appending if the
-     * cursor is unknown) and is refused for a non-empty password field, whose content is masked.
-     * No clipboard fallback (the clipboard is shared and keyboards keep its history).
+     * cursor is unknown). A field marked as a password is refused in both modes, also when it is
+     * empty ([TextEdit.plan]). No clipboard fallback (the clipboard is shared and keyboards keep
+     * its history).
      */
     fun setText(node: AccessibilityNodeInfo, text: String, mode: TextMode, maxLength: Int = node.maxTextLength): TextOutcome {
         if (!node.isEditable) throw HandFailure.of(IHandService.ERROR_FIELD_REJECTED_TEXT, "the element is not an editable field")
+        val showingHint = node.isShowingHintText
+        val empty = showingHint || node.text.isNullOrEmpty()
+        val (target, cursor) = when (val p = TextEdit.plan(mode, node.isPassword, node.text?.toString(), node.textSelectionStart, node.textSelectionEnd, text, showingHint, maxLength)) {
+            TextEdit.Plan.PasswordField -> throw HandFailure.of(IHandService.ERROR_FIELD_REJECTED_TEXT, "a password field is not typed into")
+            is TextEdit.Plan.Write -> p.text to p.cursor
+        }
         if (!supports(node, AccessibilityAction.ACTION_SET_TEXT)) {
             throw HandFailure.of(IHandService.ERROR_FIELD_REJECTED_TEXT, "the field does not support set-text")
         }
-        val password = node.isPassword
-        val showingHint = node.isShowingHintText
-        val empty = showingHint || node.text.isNullOrEmpty()
-        var cursor = -1
-        val target: String = when (mode) {
-            TextMode.REPLACE -> text
-            TextMode.INSERT -> if (password) {
-                if (!empty) throw HandFailure.of(IHandService.ERROR_FIELD_REJECTED_TEXT,
-                    "cannot insert into a non-empty password field (its content is masked); use replace")
-                text
-            } else {
-                val edit = TextEdit.insert(node.text?.toString(), node.textSelectionStart, node.textSelectionEnd, text, showingHint, maxLength)
-                cursor = edit.cursor
-                edit.text
-            }
-        }
-        val before = if (password || empty) "" else node.text?.toString().orEmpty()
+        val before = if (empty) "" else node.text?.toString().orEmpty()
         val args = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, target) }
         if (!perform(node, AccessibilityAction.ACTION_SET_TEXT, args)) {
             throw HandFailure.of(IHandService.ERROR_FIELD_REJECTED_TEXT, "the field refused set-text (${target.length} chars)")
@@ -191,7 +182,6 @@ internal object ScreenReader {
                 putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, cursor)
             })
         }
-        if (password) return TextOutcome.APPLIED_UNVERIFIED
         node.refresh()
         val now = if (node.isShowingHintText) "" else node.text?.toString().orEmpty()
         return when {

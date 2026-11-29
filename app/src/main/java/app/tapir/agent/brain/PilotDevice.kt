@@ -80,7 +80,10 @@ internal sealed interface OpenProblem {
  *   every look, so the floating chat, the notification and the agent screen can say it.
  * - A virtual screen with no app on it is [Capture.Empty] (a normal state: fresh, or reopened
  *   after an interruption), answered after one short wait rather than as a failed capture.
- * - A window whose app cannot be identified is [Capture.Unidentified] (nothing captured).
+ * - A window whose app cannot be identified is [Capture.Unidentified] (nothing captured), and so
+ *   is a screen whose app in front stays unknown after a few short looks ([foreground]).
+ * - Typing and text edits go ahead only after the focused field was checked; a field that could
+ *   not be checked is not typed into ([FIELD_NOT_CHECKED]).
  * - The first capture of a direct session waits briefly for Tapir's own window to leave.
  * - If the screen goes away during a run it is not reopened behind the user's back: the run
  *   pauses (screen gone) and a continue opens it again.
@@ -202,15 +205,29 @@ internal class PilotDevice(
     private class Look(val capture: Capture, val tapirInFront: Boolean = false)
 
     private suspend fun look(d: AgentSurface): Look {
-        val fg = onMain { core.foregroundApp() }
-        val pkg = (fg as? ActionResult.Done)?.value
-        if (pkg != null && forbidden(pkg)) return Look(Capture.Forbidden(appRef(pkg)), tapirInFront = pkg == ownPackage)
-        if (d.mode == AgentMode.VIRTUAL_SCREEN && fg is ActionResult.Done && pkg == null) return Look(emptyScreen())
+        val pkg = when (val fg = foreground(d)) {
+            is ActionResult.Done -> fg.value ?: return if (d.mode == AgentMode.VIRTUAL_SCREEN) Look(emptyScreen()) else unknownApp(null)
+            is ActionResult.NotDone -> return when (val p = fg.problem) {
+                ActionProblem.NoScreen, ActionProblem.ScreenGone -> Look(Capture.ScreenGone)
+                ActionProblem.UserInControl, ActionProblem.WaitingForYourTyping, is ActionProblem.Paused -> Look(Capture.UserInControl)
+                is ActionProblem.ProtectedScreen -> Look(
+                    Capture.Forbidden(p.packageName?.let { appRef(it) }, smallWindow = p.coverable),
+                    tapirInFront = p.area == ProtectedArea.TAPIR,
+                )
+                // The screen cannot be worked on at all: as a capture that fails for these.
+                ActionProblem.ScreenOff, ActionProblem.Locked, ActionProblem.ServiceNotRunning -> {
+                    _openProblem.value = OpenProblem.Failed(core.mode.value, p)
+                    Look(Capture.ScreenGone)
+                }
+                else -> unknownApp(p)
+            }
+        }
+        if (forbidden(pkg)) return Look(Capture.Forbidden(appRef(pkg)), tapirInFront = pkg == ownPackage)
         var tries = 0
         while (true) {
             if (userInControl.value) return Look(Capture.UserInControl)
             when (val g = frames.grab(limits())) {
-                is Grab.Frame -> return Look(if (g.black && pkg != null) Capture.Secure else Capture.Frame(g.screenshot, g.covered.map { appRef(it) }))
+                is Grab.Frame -> return Look(if (g.black) Capture.Secure else Capture.Frame(g.screenshot, g.covered.map { appRef(it) }))
                 is Grab.Problem -> when (val p = g.problem) {
                     ActionProblem.NoScreen, ActionProblem.ScreenGone -> return Look(Capture.ScreenGone)
                     ActionProblem.UserInControl, ActionProblem.WaitingForYourTyping, is ActionProblem.Paused -> return Look(Capture.UserInControl)
@@ -227,6 +244,43 @@ internal class PilotDevice(
                 }
             }
         }
+    }
+
+    /**
+     * Which app is in front of [d], asked again briefly ([FOREGROUND_TRIES] x
+     * [FOREGROUND_RETRY_MILLIS]) while the answer is unknown: the lookup failed for a reason that
+     * may pass (a window opening or closing, the screen access busy), or direct control found no
+     * app window. A virtual screen with no task answers Done(null) at once: that is known (empty).
+     * The final answer may still be unknown: then nothing is captured or done ([unknownApp]).
+     */
+    private suspend fun foreground(d: AgentSurface): ActionResult<String?> {
+        var tries = 1
+        while (true) {
+            val r = onMain { core.foregroundApp() }
+            if (!unknown(d, r) || tries >= FOREGROUND_TRIES || userInControl.value) return r
+            tries++
+            delay(FOREGROUND_RETRY_MILLIS)
+        }
+    }
+
+    private fun unknown(d: AgentSurface, r: ActionResult<String?>): Boolean = when (r) {
+        is ActionResult.Done -> r.value == null && d.mode == AgentMode.DIRECT_CONTROL
+        is ActionResult.NotDone -> when (r.problem) {
+            ActionProblem.NoScreen, ActionProblem.ScreenGone, ActionProblem.UserInControl, ActionProblem.WaitingForYourTyping,
+            is ActionProblem.Paused, is ActionProblem.ProtectedScreen, ActionProblem.ScreenOff, ActionProblem.Locked,
+            ActionProblem.ServiceNotRunning -> false
+            else -> true
+        }
+    }
+
+    /**
+     * The app in front is not known ([foreground]): nothing is captured, so no frame reaches the
+     * model, and the screen shows as blocked by a window Tapir cannot identify. The run is not
+     * stopped here; the model is told to wait and look again (bounded by the task's limits).
+     */
+    private fun unknownApp(problem: ActionProblem?): Look {
+        log("foreground app unknown (${problem?.javaClass?.simpleName ?: "no app window"}): nothing captured")
+        return Look(Capture.Unidentified)
     }
 
     /**
@@ -332,7 +386,8 @@ internal class PilotDevice(
     /**
      * One reading before typing, editing or Enter: a focused password field, no screen or the user
      * holding it stop it; with [checkLabel] (typing and editing) also a focused field whose own
-     * label says it is for a password, code or card number ([SecretFields]). Otherwise the
+     * label says it is for a password, code or card number ([SecretFields]), and a reading that
+     * failed: what could not be checked is not typed into ([FIELD_NOT_CHECKED]). Otherwise the
      * focused field's kind, for the note afterwards.
      */
     private suspend fun focusedField(checkLabel: Boolean = false): FieldLook {
@@ -347,10 +402,17 @@ internal class PilotDevice(
                     else -> FieldLook.Field(focused.singleOrNull()?.multiLine)
                 }
             }
-            // A reading that fails for another reason does not stop it (the set-text path checks the field itself).
             is ActionResult.NotDone -> when (val r = DeviceMapping.result(look.problem)) {
                 DeviceResult.ScreenGone, DeviceResult.UserInControl -> FieldLook.Stop(r)
-                else -> FieldLook.Field(null)
+                else -> when {
+                    // Typing or editing: the field could not be checked, so nothing is written.
+                    checkLabel -> FieldLook.Stop(
+                        if (look.problem is ActionProblem.ProtectedScreen || look.problem == ActionProblem.UnknownScreen) r
+                        else DeviceResult.Failed(FIELD_NOT_CHECKED),
+                    )
+                    // Enter writes nothing: the surface's own checks decide.
+                    else -> FieldLook.Field(null)
+                }
             }
         }
     }
@@ -388,9 +450,10 @@ internal class PilotDevice(
 
     override suspend fun launchableApps(): List<LaunchableApp> = apps()
 
+    /** Null when not known after [foreground]'s retries (or no app is open): `:pilot` then refuses touches and typing. */
     override suspend fun foregroundApp(): String? {
-        if (onMain { core.surface.value } == null) return null
-        return (onMain { core.foregroundApp() } as? ActionResult.Done)?.value
+        val d = onMain { core.surface.value } ?: return null
+        return (foreground(d) as? ActionResult.Done)?.value
     }
 
     /**
@@ -436,7 +499,8 @@ internal class PilotDevice(
         const val PASSWORD_FIELD = "The focused field is a password field. Tapir never types passwords; use hand_over so the user types it."
         const val SECRET_FIELD = "The focused field looks like a password, code or card field. Tapir never types into these; " +
             "use hand_over so the user does it."
-        const val NO_FIELD_FOR_ENTER = "There is no focused input field to press Enter in. Tap the field first."
+        const val FIELD_NOT_CHECKED = "Tapir could not check the focused field, so nothing was typed. Wait a moment and try again."
+        const val NO_FIELD_FOR_ENTER ="There is no focused input field to press Enter in. Tap the field first."
         const val NO_ENTER_IN_FIELD = "The focused field does not take Enter; to send or submit, tap the button on the screen."
         const val IN_SINGLE_LINE = "(It is a single-line field.)"
         const val IN_MULTI_LINE = "(It is a multi-line field.)"
@@ -452,6 +516,10 @@ internal class PilotDevice(
                 "check the screen, and to send or submit, tap the button on the screen"
         private const val CAPTURE_TRIES = 3
         private const val CAPTURE_RETRY_MILLIS = 500L
+
+        /** Looks at which app is in front while that is unknown ([foreground]), and the pause between them. */
+        const val FOREGROUND_TRIES = 3
+        const val FOREGROUND_RETRY_MILLIS = 150L
 
         /** How long an empty virtual screen gets to show a frame. */
         const val EMPTY_WAIT_MILLIS = 800L
