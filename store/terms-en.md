@@ -172,7 +172,7 @@ The developer shows the following in the repository, where users can easily find
 
 3. Third-party open-source software included in the app is subject to its own licence. The licences can be read in Settings > About in the app and in the repository.
 
-4. Rights in the conversations and task content the user enters belong to the user. The app does not send them to the developer.
+4. Rights in the conversations and task content the user enters belong to the user. The app is not built to send them to the developer.
 
 ### Article 15 (Ending the agreement)
 

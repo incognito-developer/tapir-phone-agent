@@ -666,7 +666,7 @@
     <string-array name="terms_points">
         <item>The AI can make mistakes. It may tap or type the wrong thing, or pay, send or delete something you did not intend. Keep an eye on the screen while it works.</item>
         <item>You are responsible for what the agent does and its results, and for your AI service\'s charges.</item>
-        <item>The screen being worked on, including notifications and pop-ups, is sent to the AI service you choose. Nothing is sent to the developer.</item>
+        <item>The screen being worked on, including notifications and pop-ups, is sent to the AI service you choose. The developer runs no server, and the app is not built to send anything to the developer.</item>
         <item>Tapir is free and provided as is. Unless the developer acted with intent or gross negligence, the developer is not liable for damage from using it.</item>
         <item>Only adults may use Tapir: 19 or older, or the age of majority where you live if that is higher.</item>
     </string-array>
@@ -678,7 +678,7 @@
     <!-- The first-run notice (what is sent where); only its button gets past it -->
     <string name="notice_title">Before you start</string>
     <string name="notice_body_data">To carry out the tasks you give it, Tapir sends your conversation and captures of the screen it is working on to the AI service you chose. A screen capture can contain everything visible on that screen.</string>
-    <string name="notice_body_when">Your conversation and screen are sent when you start a task or send a message. Your API key is also sent to that AI service to check it and fetch its model list: when the app starts, when you open Settings, and when you change the key or the AI there. No conversation or screen goes with it. The app sends nothing to the developer. If you choose an on-device model, your conversation and screen do not leave your phone.</string>
+    <string name="notice_body_when">Your conversation and screen are sent when you start a task or send a message. Your API key is also sent to that AI service to check it and fetch its model list: when the app starts, when you open Settings, and when you change the key or the AI there. No conversation or screen goes with it. The app is not built to send anything to the developer. If you choose an on-device model, your conversation and screen do not leave your phone.</string>
     <string name="notice_body_caution">The AI can make mistakes. If it opens an app or screen you did not intend, a capture of that screen may be sent too, so keep an eye on the screen while a task runs.</string>
     <string name="notice_full_text">Full text:</string>
     <string name="notice_accept">Agree and start</string>
@@ -687,7 +687,7 @@
     <string name="disclosure_title">Before you turn on direct control</string>
     <string name="disclosure_service">Direct control uses the Android accessibility service.</string>
     <string name="disclosure_access">Tapir uses it to capture the screen it is working on and to read which windows and which on-screen elements (including their text) are there. For the task you gave, it performs taps, swipes and text entry and presses Back and Home. It detects your touch during a task so it can stop at once, and it shows a control window over other apps.</string>
-    <string name="disclosure_sharing">To carry out your task, captured screens are sent to the AI service you chose. App names (including package names) are sent too: of an app Tapir may not use or that you declined, and of installed apps whose names match an app it was asked to open. When it types, the kind of field is sent (single-line, multi-line, or whether it is a password field). The list of on-screen elements read through the accessibility service is used only on the phone and is not sent. If you choose an on-device model, none of this information leaves your phone. The app sends nothing to the developer, and none of this is used for advertising or analytics.</string>
+    <string name="disclosure_sharing">To carry out your task, captured screens are sent to the AI service you chose. App names (including package names) are sent too: of an app Tapir may not use or that you declined, and of installed apps whose names match an app it was asked to open. When it types, the kind of field is sent (single-line, multi-line, or whether it is a password field). The list of on-screen elements read through the accessibility service is used only on the phone and is not sent. If you choose an on-device model, none of this information leaves your phone. The app is not built to send anything to the developer, and none of this is used for advertising or analytics.</string>
     <string name="disclosure_limits">It reads and operates the screen only while a task you started is running. It is built not to read screens of apps you set to Forbidden and not to type into password fields. Even so, a mistake by the AI or a failure to recognise a screen can lead to an unintended screen being opened or captured, so keep an eye on the screen while a task runs.</string>
     <string name="disclosure_agree">Agree</string>
     <string name="disclosure_decline">Don\'t agree</string>

@@ -34,7 +34,7 @@ It runs on the phone alone. There is no PC, no companion server and no account w
 
 ## What leaves your phone
 
-- Tapir has no server. Nothing is sent to the developer.
+- Tapir has no server, and the app is not built to send anything to the developer.
 - Each step sends your request, the conversation and a picture or a text reading of the screen to the model provider you chose, and to nobody else. What that provider keeps is governed by its own terms.
 - Screenshots are not stored on the phone. Conversations, task records and the usage ledger are kept in the app's private storage until you delete them, and are excluded from backups.
 - API keys are encrypted with the Android Keystore and are sent only to the host you configured.

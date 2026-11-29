@@ -8,16 +8,16 @@ Tapir: Phone Agent ("the app") lets an AI carry out tasks you give it in chat by
 
 ## Summary
 
-- The app does not send your information to the developer. The app has no developer-run server.
+- The app is not built to send your information to the developer. The app has no developer-run server.
 - Your conversation and screen captures are sent to the AI service you chose, with your own API key.
 - Everything else is stored on your phone, and you can delete it at any time.
 - The AI can make mistakes. If the agent opens an app or screen you did not intend, a capture of that screen may be sent to the AI service too. Keep an eye on the screen while a task runs.
 
 ## 1. Information that reaches the developer
 
-The app sends nothing to the developer. The app has no developer-run server, no sign-up or account, and no advertising, analytics or crash-reporting tools. The app does not send your conversations, screens, API key or usage records to the developer.
+The app is not built to send anything to the developer. The app has no developer-run server, no sign-up or account, and no advertising, analytics or crash-reporting tools. Nor does the app have any function that sends your conversations, screens, API key or usage records to the developer.
 
-Nor does the app contact GitHub or the developer to check for updates or for any other reason.
+Nor is the app built to contact GitHub or the developer to check for updates or for any other reason.
 
 ### GitHub
 
