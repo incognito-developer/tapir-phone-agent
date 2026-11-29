@@ -49,7 +49,7 @@ What is sent:
 The app is built to work as follows:
 
 - Your conversation and screen captures are sent when you start a task or send a message.
-- Apart from that, when you enter an API key or check the connection in Settings, the key is sent to that AI service to fetch its model list, and a short test request may be sent. No conversation or screen content is sent then.
+- Apart from that, when the app starts, when you open Settings, and when you change the AI, the API key or the server address there, the app asks the AI service you chose for its model list and sends your API key with it to check the key. When you check the connection in Settings, a short test request may be sent too. No conversation or screen content is sent then.
 - While you operate the screen yourself (for example after a login screen is handed to you), no screenshot is taken or sent.
 - Screens of apps you set to "Forbidden" are not captured. Finance apps, system settings and app-install apps stay forbidden until you change them. Finance apps are recognised by name, so some may be missed; please check yours in Settings. When a small window of a forbidden app (a handle, a floating button and the like) sits on top of another screen, the rest of that screen may be captured with that area covered, depending on your setting.
 - The agent does not type into fields marked as password fields.

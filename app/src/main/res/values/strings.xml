@@ -678,7 +678,7 @@
     <!-- The first-run notice (what is sent where); only its button gets past it -->
     <string name="notice_title">Before you start</string>
     <string name="notice_body_data">To carry out the tasks you give it, Tapir sends your conversation and captures of the screen it is working on to the AI service you chose. A screen capture can contain everything visible on that screen.</string>
-    <string name="notice_body_when">Data is sent when you start a task or send a message, and when you check a key or connection in Settings. The app sends nothing to the developer. If you choose an on-device model, your conversation and screen do not leave your phone.</string>
+    <string name="notice_body_when">Your conversation and screen are sent when you start a task or send a message. Your API key is also sent to that AI service to check it and fetch its model list: when the app starts, when you open Settings, and when you change the key or the AI there. No conversation or screen goes with it. The app sends nothing to the developer. If you choose an on-device model, your conversation and screen do not leave your phone.</string>
     <string name="notice_body_caution">The AI can make mistakes. If it opens an app or screen you did not intend, a capture of that screen may be sent too, so keep an eye on the screen while a task runs.</string>
     <string name="notice_full_text">Full text:</string>
     <string name="notice_accept">Agree and start</string>

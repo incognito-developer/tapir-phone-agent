@@ -12,6 +12,6 @@
     <string name="tapir_llm_transfer_cancel">Cancel</string>
     <string name="tapir_llm_hold_channel">Loaded model</string>
     <string name="tapir_llm_hold_title">A local model is loaded</string>
-    <string name="tapir_llm_hold_text">It stays in memory until you release it or Android closes the app.</string>
+    <string name="tapir_llm_hold_text">It is released 3 minutes after the task ends or pauses, when you tap Release model, or when you close Tapir from recent apps.</string>
     <string name="tapir_llm_hold_release">Release model</string>
 </resources>
