@@ -67,7 +67,7 @@ internal class TermsConsent(private val store: VersionStore, private val current
          * when the text of the terms changes (then every user is asked again at the next launch);
          * an app update that leaves the terms as they are keeps it, and nobody is asked again.
          */
-        const val TERMS_VERSION = 1
+        const val TERMS_VERSION = 2
 
         const val KEY = "terms_agreed_version"
 
