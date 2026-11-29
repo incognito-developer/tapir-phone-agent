@@ -123,22 +123,52 @@ The [privacy policy](store/privacy-policy-en.md) has the details.
 
 ## Getting started
 
-There is no prebuilt APK yet; build it from source. You need a JDK (17 or newer) and the Android SDK (API 36). The app needs Android 12 or newer.
+### Install
+
+The app needs Android 12 or newer on a 64-bit ARM phone (arm64-v8a).
+
+1. Download `tapir-<version>.apk` from [Releases](https://github.com/incognito-developer/tapir-phone-agent/releases).
+2. Open the file on the phone and allow installs from that app when Android asks. Play Protect may warn you about an unknown app, because it did not come from a store.
+3. To update, install the new APK over the old one. Every release is signed with the same key, so your settings and conversations stay.
+
+<details>
+<summary><b>Checking the download</b></summary>
+
+The SHA-256 of the APK is listed in `SHA256SUMS.txt` in the same release. The APK is signed with a certificate whose SHA-256 fingerprint is:
+
+```
+3a02fdf3063141e76e462aa756d94bf142b6ddba0a974ef31a00d9a099f8f89f
+```
+
+```bash
+sha256sum -c SHA256SUMS.txt
+apksigner verify --print-certs tapir-<version>.apk
+```
+
+</details>
+
+### Set up
+
+1. Agree to the terms of use, then choose how Tapir works: virtual screen or direct control.
+2. For the virtual screen, turn on Wireless debugging in Developer options and follow the pairing steps in the app. For direct control, turn on Tapir's accessibility service. On Android 13 and newer, an app installed from a file must first be allowed: open Tapir's App info, tap ⋮ and choose **Allow restricted settings**.
+3. In Settings, choose a model provider and enter your API key, or download an on-device model.
+4. Type a request in the chat, and watch the screen while Tapir works.
+
+### Build from source
+
+You need a JDK (17 or newer) and the Android SDK (API 36).
 
 ```bash
 ./gradlew assembleDebug
 ```
 
-1. Install the app and choose how Tapir works: virtual screen or direct control.
-2. For the virtual screen, turn on Wireless debugging in Developer options and follow the pairing steps in the app. For direct control, turn on Tapir's accessibility service.
-3. In Settings, choose a model provider and enter your API key, or download an on-device model.
-4. Type a request in the chat, and watch the screen while Tapir works.
+A debug build is signed with a different key from the releases, so it cannot be installed over a release. Uninstall the other one first, which deletes its data.
 
 <details>
 <summary><b>Running the tests</b></summary>
 
 ```bash
-./gradlew :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest
+./gradlew :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest :adb:testDebugUnitTest
 ```
 
 </details>

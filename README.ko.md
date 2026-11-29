@@ -123,22 +123,52 @@ sequenceDiagram
 
 ## 시작하기
 
-미리 빌드한 APK는 아직 없어서 소스에서 빌드해야 합니다. JDK(17 이상)와 Android SDK(API 36)가 필요하고, 앱은 안드로이드 12 이상에서 동작합니다.
+### 설치
+
+앱은 안드로이드 12 이상, 64비트 ARM 폰(arm64-v8a)에서 동작합니다.
+
+1. [Releases](https://github.com/incognito-developer/tapir-phone-agent/releases)에서 `tapir-<버전>.apk`를 내려받습니다.
+2. 폰에서 파일을 열고, 안드로이드가 물으면 그 앱에서 설치하도록 허용합니다. 스토어에서 받은 앱이 아니라서 Play 프로텍트가 알 수 없는 앱이라고 경고할 수 있습니다.
+3. 업데이트는 새 APK를 기존 앱 위에 설치하면 됩니다. 모든 릴리스는 같은 키로 서명되므로 설정과 대화가 그대로 남습니다.
+
+<details>
+<summary><b>내려받은 파일 확인</b></summary>
+
+APK의 SHA-256은 같은 릴리스의 `SHA256SUMS.txt`에 있습니다. APK 서명 인증서의 SHA-256 지문은 다음과 같습니다.
+
+```
+3a02fdf3063141e76e462aa756d94bf142b6ddba0a974ef31a00d9a099f8f89f
+```
+
+```bash
+sha256sum -c SHA256SUMS.txt
+apksigner verify --print-certs tapir-<버전>.apk
+```
+
+</details>
+
+### 설정
+
+1. 이용약관에 동의하고 작업 방식을 고릅니다: 가상 화면 또는 직접 조작.
+2. 가상 화면은 개발자 옵션에서 무선 디버깅을 켜고 앱의 페어링 안내를 따릅니다. 직접 조작은 Tapir의 접근성 서비스를 켭니다. 안드로이드 13 이상에서는 파일로 설치한 앱을 먼저 허용해야 합니다: Tapir의 앱 정보에서 ⋮를 누르고 **제한된 설정 허용**을 고릅니다.
+3. 설정에서 모델 제공자를 고르고 API 키를 입력하거나, 기기 내 모델을 내려받습니다.
+4. 채팅에 요청을 적고, Tapir가 일하는 동안 화면을 지켜봅니다.
+
+### 소스에서 빌드
+
+JDK(17 이상)와 Android SDK(API 36)가 필요합니다.
 
 ```bash
 ./gradlew assembleDebug
 ```
 
-1. 앱을 설치하고 작업 방식을 고릅니다: 가상 화면 또는 직접 조작.
-2. 가상 화면은 개발자 옵션에서 무선 디버깅을 켜고 앱의 페어링 안내를 따릅니다. 직접 조작은 Tapir의 접근성 서비스를 켭니다.
-3. 설정에서 모델 제공자를 고르고 API 키를 입력하거나, 기기 내 모델을 내려받습니다.
-4. 채팅에 요청을 적고, Tapir가 일하는 동안 화면을 지켜봅니다.
+디버그 빌드는 릴리스와 다른 키로 서명되므로 릴리스 위에 설치할 수 없습니다. 먼저 다른 쪽을 지워야 하고, 지우면 그 앱의 데이터도 사라집니다.
 
 <details>
 <summary><b>테스트 실행</b></summary>
 
 ```bash
-./gradlew :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest
+./gradlew :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest :adb:testDebugUnitTest
 ```
 
 </details>
