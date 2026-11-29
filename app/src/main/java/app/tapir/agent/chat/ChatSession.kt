@@ -20,6 +20,7 @@ import app.tapir.agent.pilot.HandOverRequest
 import app.tapir.agent.pilot.ScreenBlock
 import app.tapir.agent.brain.toReason
 import app.tapir.agent.core.BlockReason
+import app.tapir.agent.pilot.BrainFailure
 import app.tapir.agent.pilot.PauseReason
 import app.tapir.agent.pilot.PilotState
 import app.tapir.agent.pilot.Region
@@ -165,6 +166,24 @@ internal interface PilotControls {
     fun send(text: String)
     fun continueTask()
     fun stop()
+}
+
+/**
+ * A failed model call as logcat gets it: the failure, the error's kind, its HTTP status and its
+ * network problem, taken from the structured head of the detail ([app.tapir.agent.brain.CloudMapping.detail]:
+ * "Kind[ http=N][ ...]: message"). Nothing of the message or a response body. Pure (unit-tested).
+ */
+internal object BrainFailureLog {
+    private val KIND = Regex("[A-Z][A-Za-z]{0,40}")
+    private val HTTP = Regex("http=\\d{3}")
+    private val NETWORK = app.tapir.agent.cloud.NetworkProblem.entries.map { it.name }.toSet()
+
+    fun line(failure: BrainFailure, detail: String?): String {
+        val head = detail?.substringBefore(':')?.trim()?.split(' ').orEmpty()
+        val kind = head.firstOrNull()?.takeIf { KIND.matches(it) }
+        val rest = head.drop(1).filter { HTTP.matches(it) || it in NETWORK }
+        return "task paused: brain ${failure.name}" + (listOfNotNull(kind) + rest).joinToString("") { " $it" }
+    }
 }
 
 /** Cuts the part of a screenshot an action lands on (decoded off the main thread). */
@@ -489,8 +508,8 @@ internal class ChatSession(
         val openProblem = if (reason == PauseReason.ScreenGone) host.openProblem() else null
         val text = texts.paused(reason, host.mode, openProblem)
         val detail = pauseDetail(reason)
-        // Once per pause, for logcat: the detail is redacted by `:cloud` (never the key).
-        if (reason is PauseReason.BrainFailed) log.warn("task paused: brain ${reason.failure.name}" + (detail?.let { " detail=$it" } ?: ""))
+        // Once per pause, for logcat: the kind, the HTTP status and the network problem only (never the message).
+        if (reason is PauseReason.BrainFailed) log.warn(BrainFailureLog.line(reason.failure, detail))
         if (text.isNotBlank()) add(ChatItem.Agent(newId("a"), text, detail?.let(texts::serviceDetail)))
         // A task restored after the process ended is no new event (it would repeat on every start).
         if (reason != PauseReason.Interrupted) notices.notice(NoticeKind.PAUSED, text, texts.pauseAlert(reason))

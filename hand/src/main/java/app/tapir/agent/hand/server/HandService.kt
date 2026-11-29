@@ -429,7 +429,7 @@ internal class HandService(
         for ((index, ch) in text.withIndex()) {
             val forChar = keyMap.getEvents(charArrayOf(ch))
                 ?: throw HandFailure.of(IHandService.ERROR_UNSUPPORTED_TEXT,
-                    "character U+%04X at index %d cannot be typed with the virtual keyboard".format(ch.code, index))
+                    "the character at index $index cannot be typed with the virtual keyboard")
             events += forChar
         }
         readings.recordAction(displayId)
@@ -438,7 +438,7 @@ internal class HandService(
             val timed = KeyEvent(now, now, e.action, e.keyCode, 0, e.metaState,
                 KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0, InputDevice.SOURCE_KEYBOARD)
             if (!InputApi.inject(timed, displayId)) {
-                throw HandFailure.of(IHandService.ERROR_PLATFORM_FAILURE, "input system rejected key ${e.keyCode}")
+                throw HandFailure.of(IHandService.ERROR_PLATFORM_FAILURE, "input system rejected a key")
             }
         }
     }

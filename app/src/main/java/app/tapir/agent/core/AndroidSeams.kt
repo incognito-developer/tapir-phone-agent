@@ -63,8 +63,9 @@ internal object AndroidCoreLog : CoreLog {
         Log.i(TAG, message)
     }
 
+    /** The exception's type only: its message and stack trace may carry what an app or server said. */
     override fun warn(message: String, error: Throwable?) {
-        Log.w(TAG, message, error)
+        Log.w(TAG, if (error == null) message else "$message (${error.javaClass.simpleName})")
     }
 }
 
