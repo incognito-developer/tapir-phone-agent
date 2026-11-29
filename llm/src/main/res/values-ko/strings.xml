@@ -10,6 +10,6 @@
     <string name="tapir_llm_transfer_cancel">취소</string>
     <string name="tapir_llm_hold_channel">로드된 모델</string>
     <string name="tapir_llm_hold_title">로컬 모델이 로드되어 있음</string>
-    <string name="tapir_llm_hold_text">해제할 때까지 메모리에 유지됩니다.</string>
+    <string name="tapir_llm_hold_text">해제하거나 Android가 앱을 닫을 때까지 메모리에 유지됩니다.</string>
     <string name="tapir_llm_hold_release">모델 해제</string>
 </resources>

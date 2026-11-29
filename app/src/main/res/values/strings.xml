@@ -305,12 +305,12 @@
     <string name="brain_check_checking">Checking</string>
     <string name="brain_check_ok">Connected</string>
     <string name="brain_check_failed">Couldn\'t connect</string>
-    <string name="brain_privacy_note">Pictures of the agent screen are sent to this server so the model can see it. How long they are kept follows your account with that service. Nothing is sent while the screen is yours or in apps you have forbidden.</string>
+    <string name="brain_privacy_note">Pictures of the agent screen are sent to this server so the model can see it. How long they are kept follows your account with that service. Tapir is built to send no screen captures while the screen is yours or while an app you have forbidden is open; that app\'s name is still sent.</string>
 
     <!-- Settings: what the agent may do in each app -->
     <string name="levels_title">Apps</string>
     <string name="levels_body">Choose how far Tapir may go in each app.</string>
-    <string name="levels_note">Apps you haven\'t decided on are asked about first. System settings, installers, app stores, the permission controller, device-admin and financial apps start as forbidden; you can change them. Tapir itself is always off limits.</string>
+    <string name="levels_note">Apps you haven\'t decided on are asked about first. System settings, installers, app stores, the permission controller, device-admin and financial apps start as forbidden; you can change them. Financial apps are recognised by name, so some may be missed — check yours. The home screen app is allowed. Tapir itself is always off limits.</string>
     <string name="levels_search">Search apps</string>
     <string name="levels_small_windows_title">Work around small windows of forbidden apps</string>
     <string name="levels_small_windows_body">Some forbidden apps keep a small handle or button on other screens (for example a wallet handle on the home screen). When on, Tapir covers that area, never touches it and keeps working on the real screen. When off, Tapir stops whenever such a window is on screen.</string>
@@ -318,18 +318,18 @@
     <string name="level_allowed">Allowed</string>
     <string name="level_allowed_body">Tapir works here without asking.</string>
     <string name="level_extra">Confirm taps</string>
-    <string name="level_extra_body">Tapir asks before every tap.</string>
+    <string name="level_extra_body">Tapir asks before every tap and every press of Enter.</string>
     <string name="level_ask">Ask first</string>
     <string name="level_ask_body">Tapir asks before it uses this app.</string>
     <string name="level_forbidden">Forbidden</string>
-    <string name="level_forbidden_body">Tapir never works here.</string>
+    <string name="level_forbidden_body">Tapir is built not to work here.</string>
     <string name="level_locked">Always forbidden</string>
     <string name="level_starts_forbidden">Forbidden until you change it</string>
     <string name="levels_raise_settings">Tapir will be able to act here and change system settings.</string>
     <string name="levels_raise_installs">Tapir will be able to act here and install or remove apps.</string>
     <string name="levels_raise_system">Tapir will be able to act in this system app, which can change how your phone works.</string>
     <string name="levels_raise_finance">Tapir will be able to act in this financial app.</string>
-    <string name="levels_raise_still_asks">Risky actions such as paying, sending, deleting, installing or granting permissions still ask you first.</string>
+    <string name="levels_raise_still_asks">Tapir is built to ask you first before risky actions such as paying, sending, deleting, installing or granting permissions, but it may not recognise every one. Once you approve a whole task for an app, only steps that mention payment are asked again.</string>
     <string name="levels_raise_allow">Allow</string>
 
     <!-- Settings: logging in -->
@@ -338,11 +338,11 @@
     <string name="login_app_body">Samsung Pass or your password manager fills it; you confirm with your fingerprint.</string>
     <string name="login_manual_title">I type it myself</string>
     <string name="login_manual_body">Tapir hands you the screen and you type.</string>
-    <string name="login_note">Tapir keeps no passwords, and typing into a field marked as a password is blocked. When the model recognises a login step, Tapir hands the screen to you. If your login app has nothing saved for a site, type it yourself; save it in your login app to have it filled next time.</string>
+    <string name="login_note">Tapir keeps no passwords, and it is built not to type into fields marked as passwords. When the model recognises a login step, Tapir hands the screen to you. If your login app has nothing saved for a site, type it yourself; save it in your login app to have it filled next time.</string>
 
     <!-- Settings: why direct control needs the accessibility permission -->
     <string name="a11y_why_title">Why direct control needs accessibility</string>
-    <string name="a11y_why_lead">In direct control Tapir presses and reads your real screen for you. On Android the accessibility service is the only official way for one app to operate another.</string>
+    <string name="a11y_why_lead">In direct control Tapir presses and reads your real screen for you. The accessibility service is the way Android offers for an app to operate the real screen.</string>
     <string name="a11y_used_title">What it is used for</string>
     <string-array name="a11y_used">
         <item>Tapping, swiping and typing on the screen during a task you gave.</item>
@@ -353,7 +353,7 @@
     <string name="a11y_never_title">What it is never used for</string>
     <string-array name="a11y_never">
         <item>Nothing is read or pressed when no task is running.</item>
-        <item>Typing into fields marked as passwords is blocked; login, one-time-code and card steps that Tapir recognises are handed to you.</item>
+        <item>Tapir is built not to type into fields marked as passwords; login, one-time-code and card steps that Tapir recognises are handed to you.</item>
         <item>It does not work in apps that are forbidden (system settings, installers and financial apps start that way) or in Tapir itself.</item>
         <item>The virtual screen does not use this permission at all.</item>
     </string-array>
@@ -504,7 +504,7 @@
 
     <!-- Settings: deleting the conversation and the local task records -->
     <string name="data_delete_title">Delete all conversations and records</string>
-    <string name="data_delete_body">Removes every conversation, what Tapir remembers of them, saved tasks, %1$s and the notifications. The usage counted for your limits stays. All of it is kept only on this phone.</string>
+    <string name="data_delete_body">Removes every conversation, what Tapir remembers of them, saved tasks, %1$s and the notifications. The usage counted for your limits stays. Tapir keeps all of it only on this phone; deleting it here does not delete what was already sent to the AI service.</string>
     <plurals name="data_task_records">
         <item quantity="one">%d task record</item>
         <item quantity="other">%d task records</item>
@@ -662,7 +662,7 @@
     <!-- The first-run notice (what is sent where); only its button gets past it -->
     <string name="notice_title">Before you start</string>
     <string name="notice_body_data">To carry out the tasks you give it, Tapir sends your conversation and captures of the screen it is working on to the AI service you chose. A screen capture can contain everything visible on that screen.</string>
-    <string name="notice_body_when">Data is sent only while a task you started is running, and the app sends nothing to the developer. If you choose an on-device model, nothing leaves your phone.</string>
+    <string name="notice_body_when">Data is sent when you start a task or send a message, and when you check a key or connection in Settings. The app sends nothing to the developer. If you choose an on-device model, your conversation and screen do not leave your phone.</string>
     <string name="notice_body_caution">The AI can make mistakes. If it opens an app or screen you did not intend, a capture of that screen may be sent too, so keep an eye on the screen while a task runs.</string>
     <string name="notice_full_text">Full text:</string>
     <string name="notice_accept">Agree and start</string>
@@ -671,7 +671,7 @@
     <string name="disclosure_title">Before you turn on direct control</string>
     <string name="disclosure_service">Direct control uses the Android accessibility service.</string>
     <string name="disclosure_access">Tapir uses it to capture the screen it is working on and to read which windows and which on-screen elements (including their text) are there. For the task you gave, it performs taps, swipes and text entry and presses Back and Home. It detects your touch during a task so it can stop at once, and it shows a control window over other apps.</string>
-    <string name="disclosure_sharing">To carry out your task, captured screens are sent to the AI service you chose. When Tapir meets a window of an app it may not use, that app\'s name (including its package name) is sent too, and when it types, the kind of field (single-line, multi-line, or whether it is a password field). The list of on-screen elements read through the accessibility service is used only on the phone and is not sent. If you choose an on-device model, nothing leaves your phone. The app sends nothing to the developer, and none of this is used for advertising or analytics.</string>
+    <string name="disclosure_sharing">To carry out your task, captured screens are sent to the AI service you chose. App names (including package names) are sent too: of an app Tapir may not use or that you declined, and of installed apps whose names match an app it was asked to open. When it types, the kind of field is sent (single-line, multi-line, or whether it is a password field). The list of on-screen elements read through the accessibility service is used only on the phone and is not sent. If you choose an on-device model, none of this information leaves your phone. The app sends nothing to the developer, and none of this is used for advertising or analytics.</string>
     <string name="disclosure_limits">It reads and operates the screen only while a task you started is running. It is built not to read screens of apps you set to Forbidden and not to type into password fields. Even so, a mistake by the AI or a failure to recognise a screen can lead to an unintended screen being opened or captured, so keep an eye on the screen while a task runs.</string>
     <string name="disclosure_agree">Agree</string>
     <string name="disclosure_decline">Don\'t agree</string>

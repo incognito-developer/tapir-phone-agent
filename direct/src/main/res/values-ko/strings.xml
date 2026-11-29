@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tapir_direct_service_label">Tapir 직접 제어</string>
-    <string name="tapir_direct_service_description">Tapir에서 작업을 시작한 경우에만, Tapir 에이전트가 실제 화면에서 앱을 조작합니다. 작동하는 동안 테두리와 중지 버튼이 항상 표시되며, 화면을 터치하면 일시정지됩니다. 잠금 화면, 설정, 권한 대화상자, 설치 프로그램, 계정 및 보안 화면에서는 절대 작동하지 않으며, 본 내용을 저장하지 않습니다.</string>
+    <string name="tapir_direct_service_description">Tapir에서 작업을 시작한 경우에만, Tapir 에이전트가 실제 화면에서 앱을 조작합니다. 작동하는 동안 테두리와 중지 버튼이 표시되며, 화면을 터치하면 일시정지됩니다. 잠금 화면에서는 멈추고, 금지로 설정한 앱은 읽거나 조작하지 않도록 만들어져 있습니다. 시스템 설정, 설치 프로그램, 앱 장터, 금융 앱은 처음에 금지로 설정되어 있습니다. 화면 캡처는 선택한 AI에만 전달되며 휴대폰에 저장되지 않습니다. AI는 실수할 수 있으니 작업 중에는 화면을 지켜봐 주세요.</string>
     <string name="tapir_direct_stop">중지</string>
 </resources>

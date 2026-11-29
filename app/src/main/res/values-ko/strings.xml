@@ -299,12 +299,12 @@
     <string name="brain_check_checking">확인 중</string>
     <string name="brain_check_ok">연결됨</string>
     <string name="brain_check_failed">연결하지 못했어요</string>
-    <string name="brain_privacy_note">모델이 화면을 볼 수 있도록 에이전트 화면의 그림을 이 서버로 보내요. 보관 기간은 그 서비스의 계정 설정을 따라요. 화면을 넘겨받은 동안과 금지한 앱에서는 보내지 않아요.</string>
+    <string name="brain_privacy_note">모델이 화면을 볼 수 있도록 에이전트 화면의 그림을 이 서버로 보내요. 보관 기간은 그 서비스의 계정 설정을 따라요. 화면을 넘겨받은 동안과 금지한 앱이 열려 있는 동안에는 화면 캡처를 보내지 않도록 만들어져 있어요. 그 앱의 이름은 전송돼요.</string>
 
     <!-- Settings: what the agent may do in each app -->
     <string name="levels_title">앱별 허용 범위</string>
     <string name="levels_body">앱마다 Tapir가 어디까지 해도 되는지 정해요.</string>
-    <string name="levels_note">아직 정하지 않은 앱은 먼저 물어봐요. 시스템 설정, 설치 화면, 앱 스토어, 권한 관리, 기기 관리자 앱과 금융 앱은 금지로 시작하고, 직접 바꿀 수 있어요. Tapir 자신은 항상 금지예요.</string>
+    <string name="levels_note">아직 정하지 않은 앱은 먼저 물어봐요. 시스템 설정, 설치 화면, 앱 스토어, 권한 관리, 기기 관리자 앱과 금융 앱은 금지로 시작하고, 직접 바꿀 수 있어요. 금융 앱은 이름으로 알아보기 때문에 빠진 앱이 있을 수 있으니 직접 확인해 주세요. 홈 화면 앱은 허용이에요. Tapir 자신은 항상 금지예요.</string>
     <string name="levels_search">앱 검색</string>
     <string name="levels_small_windows_title">금지된 앱의 작은 창은 가리고 계속하기</string>
     <string name="levels_small_windows_body">금지된 앱이 다른 화면에 작은 손잡이나 버튼을 띄워 두는 경우가 있어요(예: 홈 화면의 월렛 손잡이). 켜면 실제 화면에서 그 자리를 가리고 건드리지 않은 채 계속 작업해요. 끄면 그런 창이 보일 때마다 멈춰요.</string>
@@ -312,18 +312,18 @@
     <string name="level_allowed">허용</string>
     <string name="level_allowed_body">묻지 않고 작업해요.</string>
     <string name="level_extra">누를 때마다 확인</string>
-    <string name="level_extra_body">누르기 전에 매번 물어봐요.</string>
+    <string name="level_extra_body">누르기와 Enter 전에 매번 물어봐요.</string>
     <string name="level_ask">먼저 묻기</string>
     <string name="level_ask_body">이 앱을 쓰기 전에 물어봐요.</string>
     <string name="level_forbidden">금지</string>
-    <string name="level_forbidden_body">이 앱에서는 작업하지 않아요.</string>
+    <string name="level_forbidden_body">이 앱에서는 작업하지 않도록 만들어져 있어요.</string>
     <string name="level_locked">항상 금지</string>
     <string name="level_starts_forbidden">바꾸기 전까지 금지예요</string>
     <string name="levels_raise_settings">Tapir가 여기서 동작하고 시스템 설정을 바꿀 수 있게 돼요.</string>
     <string name="levels_raise_installs">Tapir가 여기서 동작하고 앱을 설치하거나 삭제할 수 있게 돼요.</string>
     <string name="levels_raise_system">Tapir가 휴대폰 동작을 바꿀 수 있는 이 시스템 앱에서 동작할 수 있게 돼요.</string>
     <string name="levels_raise_finance">Tapir가 이 금융 앱에서 동작할 수 있게 돼요.</string>
-    <string name="levels_raise_still_asks">결제, 보내기, 삭제, 설치, 권한 허용 같은 위험한 동작은 여전히 먼저 물어봐요.</string>
+    <string name="levels_raise_still_asks">결제, 보내기, 삭제, 설치, 권한 허용 같은 위험한 동작은 먼저 물어보도록 만들어져 있지만, 모두 알아채지 못할 수 있어요. 한 앱에서 작업 전체를 승인하면, 그 뒤로는 결제를 언급하는 단계만 다시 물어봐요.</string>
     <string name="levels_raise_allow">허용</string>
 
     <!-- Settings: logging in -->
@@ -332,11 +332,11 @@
     <string name="login_app_body">삼성 패스나 비밀번호 관리 앱이 채우고, 지문으로 확인해요.</string>
     <string name="login_manual_title">직접 입력</string>
     <string name="login_manual_body">Tapir가 화면을 넘기면 직접 입력해요.</string>
-    <string name="login_note">Tapir는 비밀번호를 보관하지 않고, 비밀번호 칸으로 표시된 곳에는 입력하지 못하게 막혀 있어요. 모델이 로그인 단계라고 알아보면 화면을 넘겨 드려요. 로그인 앱에 등록된 정보가 없으면 직접 입력해 주세요. 다음에 자동으로 채우려면 로그인 앱에 저장해 두세요.</string>
+    <string name="login_note">Tapir는 비밀번호를 보관하지 않고, 비밀번호 칸으로 표시된 곳에는 입력하지 않도록 만들어져 있어요. 모델이 로그인 단계라고 알아보면 화면을 넘겨 드려요. 로그인 앱에 등록된 정보가 없으면 직접 입력해 주세요. 다음에 자동으로 채우려면 로그인 앱에 저장해 두세요.</string>
 
     <!-- Settings: why direct control needs the accessibility permission -->
     <string name="a11y_why_title">직접 조작에 접근성 권한이 필요한 이유</string>
-    <string name="a11y_why_lead">직접 조작에서는 Tapir가 실제 화면을 대신 누르고 읽어요. Android에서 한 앱이 다른 앱을 조작할 수 있는 공식 통로는 접근성 서비스뿐이에요.</string>
+    <string name="a11y_why_lead">직접 조작에서는 Tapir가 실제 화면을 대신 누르고 읽어요. 접근성 서비스는 Android가 앱이 실제 화면을 조작할 수 있도록 제공하는 방법이에요.</string>
     <string name="a11y_used_title">이 권한으로 하는 일</string>
     <string-array name="a11y_used">
         <item>맡기신 작업을 하는 동안 화면을 누르고, 밀고, 글자를 입력해요.</item>
@@ -347,7 +347,7 @@
     <string name="a11y_never_title">이 권한으로 하지 않는 일</string>
     <string-array name="a11y_never">
         <item>작업이 없을 때는 화면을 읽거나 누르지 않아요.</item>
-        <item>비밀번호 칸으로 표시된 곳에는 입력하지 못하게 막혀 있고, Tapir가 알아본 로그인·인증번호·카드 정보 단계는 직접 하시도록 넘겨요.</item>
+        <item>비밀번호 칸으로 표시된 곳에는 입력하지 않도록 만들어져 있고, Tapir가 알아본 로그인·인증번호·카드 정보 단계는 직접 하시도록 넘겨요.</item>
         <item>금지된 앱(시스템 설정, 설치 화면, 금융 앱은 금지로 시작해요)과 Tapir 자신에서는 동작하지 않아요.</item>
         <item>가상 화면 방식은 이 권한을 전혀 쓰지 않아요.</item>
     </string-array>
@@ -497,7 +497,7 @@
 
     <!-- Settings: deleting the conversation and the local task records -->
     <string name="data_delete_title">모든 대화와 기록 삭제</string>
-    <string name="data_delete_body">모든 대화, Tapir가 기억하는 대화 내용, 저장된 작업, %1$s, 알림을 지워요. 한도 계산에 쓰는 사용량은 남아요. 모두 이 폰에만 저장되어 있어요.</string>
+    <string name="data_delete_body">모든 대화, Tapir가 기억하는 대화 내용, 저장된 작업, %1$s, 알림을 지워요. 한도 계산에 쓰는 사용량은 남아요. Tapir는 이 모두를 이 폰에만 저장해요. 여기서 지워도 AI 서비스로 이미 전송된 내용은 지워지지 않아요.</string>
     <plurals name="data_task_records">
         <item quantity="other">작업 기록 %d개</item>
     </plurals>
@@ -649,7 +649,7 @@
     <!-- 첫 실행 안내(무엇이 어디로 전송되는지); 버튼으로만 넘어갈 수 있음 -->
     <string name="notice_title">시작하기 전에</string>
     <string name="notice_body_data">Tapir는 맡긴 일을 수행하기 위해 대화 내용과 작업 중인 화면의 캡처를, 사용자가 직접 고른 AI 서비스로 보냅니다. 화면 캡처에는 그 화면에 보이는 모든 것이 담길 수 있습니다.</string>
-    <string name="notice_body_when">전송은 작업을 시킨 동안에만 일어나고, 앱은 개발자에게 아무것도 보내지 않습니다. 기기 내 모델을 고르면 휴대폰 밖으로 나가지 않습니다.</string>
+    <string name="notice_body_when">전송은 작업을 시키거나 메시지를 보낼 때, 그리고 설정에서 키와 연결을 확인할 때 일어나며, 앱은 개발자에게 아무것도 보내지 않습니다. 기기 내 모델을 고르면 대화와 화면은 휴대폰 밖으로 나가지 않습니다.</string>
     <string name="notice_body_caution">AI는 실수할 수 있습니다. 의도하지 않은 앱이나 화면을 열면 그 화면의 캡처도 전송될 수 있으니, 작업 중에는 화면을 지켜봐 주세요.</string>
     <string name="notice_full_text">전문:</string>
     <string name="notice_accept">동의하고 시작</string>
@@ -658,7 +658,7 @@
     <string name="disclosure_title">직접 조작을 켜기 전에</string>
     <string name="disclosure_service">직접 조작은 Android 접근성 서비스를 사용합니다.</string>
     <string name="disclosure_access">Tapir는 이 서비스로 작업 중인 화면을 캡처하고, 화면에 떠 있는 창과 화면 항목(글자 포함)을 읽습니다. 맡긴 일을 위해 탭·스와이프·글자 입력을 하고 뒤로·홈 버튼을 누릅니다. 작업 중 사용자가 화면을 만지면 바로 멈추기 위해 터치를 감지하고, 다른 앱 위에 조작 창을 띄웁니다.</string>
-    <string name="disclosure_sharing">맡긴 일을 수행하기 위해, 캡처한 화면이 사용자가 직접 고른 AI 서비스로 전송됩니다. Tapir가 쓸 수 없는 앱의 창을 만나면 그 앱의 이름(패키지 이름 포함)이, 글자를 입력할 때는 그 칸의 종류(한 줄·여러 줄·비밀번호 칸 여부)가 함께 전송됩니다. 접근성 서비스로 읽은 화면 항목 목록은 휴대폰 안에서만 쓰이고 전송되지 않습니다. 기기 내 모델을 고르면 아무것도 휴대폰 밖으로 나가지 않습니다. 앱은 개발자에게 아무것도 보내지 않으며, 이 정보를 광고나 분석에 쓰지 않습니다.</string>
+    <string name="disclosure_sharing">맡긴 일을 수행하기 위해, 캡처한 화면이 사용자가 직접 고른 AI 서비스로 전송됩니다. 앱 이름(패키지 이름 포함)도 함께 전송됩니다. Tapir가 쓸 수 없는 앱이나 사용자가 허용하지 않은 앱의 이름, 그리고 열라는 앱과 이름이 맞는 설치된 앱들의 이름입니다. 글자를 입력할 때는 그 칸의 종류(한 줄·여러 줄·비밀번호 칸 여부)가 함께 전송됩니다. 접근성 서비스로 읽은 화면 항목 목록은 휴대폰 안에서만 쓰이고 전송되지 않습니다. 기기 내 모델을 고르면 이 정보는 휴대폰 밖으로 나가지 않습니다. 앱은 개발자에게 아무것도 보내지 않으며, 이 정보를 광고나 분석에 쓰지 않습니다.</string>
     <string name="disclosure_limits">화면을 읽고 조작하는 것은 작업을 시킨 동안뿐입니다. 금지로 설정한 앱의 화면은 읽지 않고 비밀번호 입력란에는 입력하지 않도록 만들어져 있습니다. 다만 AI의 실수나 화면 인식 실패로 의도하지 않은 화면이 열리거나 캡처될 수 있으니, 작업 중에는 화면을 지켜봐 주세요.</string>
     <string name="disclosure_agree">동의</string>
     <string name="disclosure_decline">동의 안 함</string>
