@@ -1,6 +1,6 @@
 # Tapir Privacy Policy
 
-Effective date: [effective date]
+Effective date: 29 November 2026 (UTC)
 
 Tapir: Phone Agent ("the app") lets an AI carry out tasks you give it in chat by looking at your phone's screen and operating it. This policy explains what information the app handles, where it is stored and where it is sent.
 

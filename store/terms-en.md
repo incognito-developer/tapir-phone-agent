@@ -1,6 +1,6 @@
 # Tapir Terms of Use
 
-**Effective date:** [effective date]
+**Effective date:** 29 November 2026 (UTC)
 
 This is a translation of the Korean terms. If the two differ, the Korean version applies.
 
@@ -239,4 +239,4 @@ Because the developer does not collect users' contact details, notices to all us
 
 ## Supplementary provision
 
-These terms take effect on [effective date].
+These terms take effect on 29 November 2026 (UTC).
