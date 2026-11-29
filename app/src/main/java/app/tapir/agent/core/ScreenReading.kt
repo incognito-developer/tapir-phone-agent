@@ -37,6 +37,18 @@ data class ItemBounds(val left: Int, val top: Int, val right: Int, val bottom: I
     override fun toString() = "[$left,$top,$right,$bottom]"
 }
 
+/** What an input field is for, as its input type says (read the same way on both surfaces). */
+enum class FieldInput {
+    /** An address field: a browser's address bar, a URL field (the URI input variation). */
+    ADDRESS,
+
+    /** An e-mail address field. */
+    EMAIL,
+
+    /** Any other known kind. */
+    OTHER,
+}
+
 /** One thing on screen. [number] is 1-based and valid only with the [ScreenReading] it came from. */
 data class ScreenItem(
     val number: Int,
@@ -60,6 +72,8 @@ data class ScreenItem(
      * field's action); null when not a field or unknown (web content may not report it).
      */
     val multiLine: Boolean? = null,
+    /** For an input field: what its input type says it is for; null when not a field or unknown. */
+    val input: FieldInput? = null,
 ) {
     override fun toString(): String =
         "ScreenItem(#$number ${role.label} $bounds text=${text?.length ?: "-"} desc=${description?.length ?: "-"})"
@@ -143,6 +157,12 @@ private fun ScreenElement.toItem() = ScreenItem(
     selected = selected,
     password = password,
     multiLine = multiLine,
+    input = when (input) {
+        app.tapir.agent.direct.model.FieldInput.ADDRESS -> FieldInput.ADDRESS
+        app.tapir.agent.direct.model.FieldInput.EMAIL -> FieldInput.EMAIL
+        app.tapir.agent.direct.model.FieldInput.OTHER -> FieldInput.OTHER
+        null -> null
+    },
 )
 
 internal fun ElementRole.toItemRole(): ItemRole = when (this) {
@@ -206,6 +226,12 @@ internal fun ScreenElements.toReading(id: Long, foregroundPackage: String?): Scr
                 selected = e.selected,
                 password = e.password,
                 multiLine = e.multiLine,
+                input = when (e.input) {
+                    app.tapir.agent.hand.elements.FieldInput.ADDRESS -> FieldInput.ADDRESS
+                    app.tapir.agent.hand.elements.FieldInput.EMAIL -> FieldInput.EMAIL
+                    app.tapir.agent.hand.elements.FieldInput.OTHER -> FieldInput.OTHER
+                    null -> null
+                },
             )
         },
         truncated = truncated,

@@ -1,6 +1,7 @@
 package app.tapir.agent.direct.core
 
 import app.tapir.agent.direct.model.ElementRole
+import app.tapir.agent.direct.model.FieldInput
 import app.tapir.agent.direct.model.IntRect
 import app.tapir.agent.direct.model.ScreenSize
 import app.tapir.agent.direct.model.ScreenSnapshot
@@ -30,10 +31,11 @@ class ElementListBuilderTest {
         visible: Boolean = true,
         showingHint: Boolean = false,
         multiLine: Boolean = false,
+        inputType: Int = 0,
         children: List<RawNode> = emptyList(),
     ) = RawNode(i, cls, text, desc, hint, bounds, visible = visible, clickable = clickable, editable = editable,
         scrollable = scrollable, checkable = checkable, checked = checked, password = password,
-        showingHint = showingHint, multiLine = multiLine, children = children)
+        showingHint = showingHint, multiLine = multiLine, inputType = inputType, children = children)
 
     private fun app(id: Int = 1, layer: Int = 1, pkg: String = "com.example", bounds: IntRect = screen, active: Boolean = true) =
         WindowFacts(id, WindowKind.APPLICATION, layer, bounds, active, active, pkg)
@@ -109,6 +111,44 @@ class ElementListBuilderTest {
         assertNull(kinds.getValue("label"), "not a field")
         assertNull(kinds.getValue("web"), "web content may not say: unknown, not single-line")
         assertEquals(true, kinds["area"])
+    }
+
+    @Test
+    fun fieldsSayWhatTheirInputTypeIsFor() {
+        val tree = node(0, "android.widget.FrameLayout", screen, children = listOf(
+            // Chrome's address bar: text, URI variation (textUri), plus no-suggestions.
+            node(0, "android.widget.EditText", IntRect(0, 0, 1080, 100), text = "url", editable = true, inputType = 0x80011),
+            node(1, "android.widget.EditText", IntRect(0, 100, 1080, 200), text = "mail", editable = true, inputType = 0x21),
+            node(2, "android.widget.EditText", IntRect(0, 200, 1080, 300), text = "plain", editable = true, inputType = 0x1),
+            node(3, "android.widget.EditText", IntRect(0, 300, 1080, 400), text = "none", editable = true),
+            node(4, "android.widget.TextView", IntRect(0, 400, 1080, 500), text = "label", inputType = 0x11),
+            node(5, "android.webkit.WebView", IntRect(0, 500, 1080, 2340), children = listOf(
+                node(0, "android.widget.EditText", IntRect(0, 500, 1080, 600), text = "web", editable = true, inputType = 0xa1),
+                node(1, "android.widget.EditText", IntRect(0, 600, 1080, 700), text = "webmail", editable = true, inputType = 0xd1),
+            )),
+        ))
+        val kinds = build(tree).elements.associate { it.text to it.input }
+        assertEquals(FieldInput.ADDRESS, kinds["url"])
+        assertEquals(FieldInput.EMAIL, kinds["mail"])
+        assertEquals(FieldInput.OTHER, kinds["plain"])
+        assertNull(kinds.getValue("none"), "no input type: unknown")
+        assertNull(kinds.getValue("label"), "not a field")
+        assertNull(kinds.getValue("web"), "a web page's text field says nothing about what it is for")
+        assertEquals(FieldInput.EMAIL, kinds["webmail"])
+    }
+
+    @Test
+    fun theInputTypeBitsAreReadAsAndroidDefinesThem() {
+        val f = ElementListBuilder::fieldInput
+        assertEquals(FieldInput.ADDRESS, f(true, 0x11))
+        assertEquals(FieldInput.EMAIL, f(true, 0x21))
+        assertEquals(FieldInput.EMAIL, f(true, 0xd1))
+        assertNull(f(true, 0xa1))
+        assertEquals(FieldInput.OTHER, f(true, 0x81)) // a password
+        assertEquals(FieldInput.OTHER, f(true, 0x3)) // a phone number
+        assertEquals(FieldInput.OTHER, f(true, 0x12), "the URI variation means it only on a text field")
+        assertNull(f(true, 0))
+        assertNull(f(false, 0x11))
     }
 
     @Test

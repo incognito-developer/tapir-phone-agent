@@ -472,7 +472,10 @@ internal class TaskRunner(val task: TaskState, private val env: Env) {
             }
         }
 
-        if (SecretSteps.refuses(a)) return notRun(SECRET_STEP, OutcomeKind.SIGN_IN_STEP).copy(secret = true)
+        val secret = SecretSteps.refuses(a) {
+            env.device.focusedFieldKind().also { env.trace("sign-in wording on typing: focused field ${it?.name?.lowercase() ?: "unknown"}") }
+        }
+        if (secret) return notRun(SECRET_STEP, OutcomeKind.SIGN_IN_STEP).copy(secret = true)
 
         val causes = buildSet {
             if (a.meta.risky) add(ConfirmCause.MODEL_FLAGGED)

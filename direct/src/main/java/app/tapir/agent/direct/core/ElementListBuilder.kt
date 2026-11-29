@@ -1,6 +1,7 @@
 package app.tapir.agent.direct.core
 
 import app.tapir.agent.direct.model.ElementRole
+import app.tapir.agent.direct.model.FieldInput
 import app.tapir.agent.direct.model.IntRect
 import app.tapir.agent.direct.model.ScreenElement
 
@@ -190,6 +191,7 @@ object ElementListBuilder {
             selected = node.selected,
             password = node.password,
             multiLine = fieldLines(node.editable, node.multiLine, inWeb),
+            input = fieldInput(node.editable, node.inputType),
         )
     }
 
@@ -206,4 +208,29 @@ object ElementListBuilder {
         inWebContent -> null
         else -> false
     }
+
+    /**
+     * What an editable node's input type (android.text.InputType flags) says it is for; null when
+     * not a field, or unknown: no input type, or a web page's text field (its variation says only
+     * that it is on a web page). Pure.
+     */
+    fun fieldInput(editable: Boolean, inputType: Int): FieldInput? {
+        if (!editable || inputType == 0) return null
+        if (inputType and CLASS_MASK != CLASS_TEXT) return FieldInput.OTHER
+        return when (inputType and VARIATION_MASK) {
+            VARIATION_URI -> FieldInput.ADDRESS
+            VARIATION_EMAIL_ADDRESS, VARIATION_WEB_EMAIL_ADDRESS -> FieldInput.EMAIL
+            VARIATION_WEB_EDIT_TEXT -> null
+            else -> FieldInput.OTHER
+        }
+    }
+
+    // android.text.InputType values (copied, so this stays Android-free).
+    private const val CLASS_MASK = 0x0f
+    private const val CLASS_TEXT = 0x01
+    private const val VARIATION_MASK = 0xff0
+    private const val VARIATION_URI = 0x10
+    private const val VARIATION_EMAIL_ADDRESS = 0x20
+    private const val VARIATION_WEB_EDIT_TEXT = 0xa0
+    private const val VARIATION_WEB_EMAIL_ADDRESS = 0xd0
 }

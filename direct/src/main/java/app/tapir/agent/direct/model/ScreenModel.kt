@@ -92,9 +92,23 @@ data class ScreenElement(
      * action); null otherwise, or unknown (web content may not say).
      */
     val multiLine: Boolean? = null,
+    /** For an input field: what its input type says it is for; null otherwise or unknown. */
+    val input: FieldInput? = null,
 ) {
     override fun toString(): String =
         "ScreenElement(#$number ${role.label} $bounds text=${text?.length ?: "-"} desc=${description?.length ?: "-"})"
+}
+
+/** What an input field is for, as its input type says (ElementListBuilder.fieldInput). */
+enum class FieldInput {
+    /** Text with the URI variation: an address field (a browser's address bar, a URL field). */
+    ADDRESS,
+
+    /** Text with an e-mail address variation (also a web page's e-mail field). */
+    EMAIL,
+
+    /** Any other known kind: plain text, a password, a number, a phone number, a date. */
+    OTHER,
 }
 
 /** Identifies a snapshot within the session that produced it. */

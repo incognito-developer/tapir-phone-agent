@@ -191,6 +191,7 @@ object ElementTreeBuilder {
                 selected = node.selected,
                 password = node.isPassword,
                 multiLine = fieldLines(node.editable, node.multiLine, inWeb),
+                input = fieldInput(node.editable, node.inputType),
             )
         }
     }

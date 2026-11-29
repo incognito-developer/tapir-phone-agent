@@ -10,6 +10,7 @@ import app.tapir.agent.core.Driver
 import app.tapir.agent.core.OpenScreenResult
 import app.tapir.agent.core.PauseCause
 import app.tapir.agent.core.ProtectedArea
+import app.tapir.agent.core.FieldInput
 import app.tapir.agent.core.ScreenItem
 import app.tapir.agent.core.TapirCore
 import app.tapir.agent.core.TapirHold
@@ -17,6 +18,7 @@ import app.tapir.agent.pilot.AppRef
 import app.tapir.agent.pilot.Capture
 import app.tapir.agent.pilot.Device
 import app.tapir.agent.pilot.DeviceResult
+import app.tapir.agent.pilot.FieldKind
 import app.tapir.agent.pilot.LaunchableApp
 import app.tapir.agent.pilot.ScreenBlock
 import app.tapir.agent.core.BlockReason
@@ -417,6 +419,18 @@ internal class PilotDevice(
         }
     }
 
+    /**
+     * The focused field's kind, from one reading ([FieldKinds]); null without a screen, when the
+     * reading fails, or unless exactly one editable field is focused. Asked by `:pilot` only for
+     * typing worded as part of a sign-in; the typing itself is then checked as always.
+     */
+    override suspend fun focusedFieldKind(): FieldKind? {
+        surface() ?: return null
+        val look = onMain { core.readScreen() } as? ActionResult.Done ?: return null
+        val focused = look.value.items.filter { it.focused && it.editable }.singleOrNull() ?: return null
+        return FieldKinds.of(focused)
+    }
+
     override suspend fun back() = act { core.agentBack(currentIntent()) }
 
     /**
@@ -630,4 +644,31 @@ internal object DeviceMapping {
 internal object SecretFields {
     fun looksSecret(item: ScreenItem): Boolean =
         listOfNotNull(item.hint, item.description).any { RiskWords.VALUE.match(it) != null }
+}
+
+/**
+ * What a focused field is for ([PilotDevice.focusedFieldKind]), from what the device says of it:
+ * its input type first (the URI variation is an address field, an e-mail variation never is),
+ * else its own label (hint or content description) saying search, with no sign-in, e-mail, ID
+ * or secret wording in it. A password field is never an address or search field. The label is
+ * compared here only and never sent or logged. Pure (unit-tested).
+ */
+internal object FieldKinds {
+    fun of(item: ScreenItem): FieldKind? = when {
+        item.password -> FieldKind.OTHER
+        item.input == FieldInput.EMAIL -> FieldKind.EMAIL
+        item.input == FieldInput.ADDRESS -> FieldKind.ADDRESS
+        labelSaysSearch(item) -> FieldKind.SEARCH
+        item.input == FieldInput.OTHER -> FieldKind.OTHER
+        else -> null
+    }
+
+    private fun labelSaysSearch(item: ScreenItem): Boolean {
+        val labels = listOfNotNull(item.hint, item.description)
+        return labels.any { SEARCH.match(it) != null } && labels.none {
+            '@' in it || RiskWords.LOGIN.match(it) != null || RiskWords.VALUE.match(it) != null || RiskWords.IDENTITY.match(it) != null
+        }
+    }
+
+    private val SEARCH = RiskWords(listOf("search(es|ing)?", "검색"))
 }

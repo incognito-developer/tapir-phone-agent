@@ -85,6 +85,28 @@ interface Device {
      * [userInControl] turns false once that app is in front again. Idempotent. Default: nothing.
      */
     fun requestReturn() {}
+
+    /**
+     * What the focused input field is for, as the device itself says it: read only when typing
+     * or editing is worded as part of a sign-in ([SecretSteps]). Null when not known (no screen
+     * reading, not exactly one focused field, or a field that does not say). Default: null.
+     */
+    suspend fun focusedFieldKind(): FieldKind? = null
+}
+
+/** The focused field's kind ([Device.focusedFieldKind]). */
+enum class FieldKind {
+    /** An address field (a browser's address bar, a URL field): its input type says URI. */
+    ADDRESS,
+
+    /** A search field: its own label (hint or description) says search, and nothing about signing in. */
+    SEARCH,
+
+    /** An e-mail address field (its input type says so). Never an address field. */
+    EMAIL,
+
+    /** Any other field whose kind is known. */
+    OTHER,
 }
 
 private val NEVER_AWAY: StateFlow<Boolean> = MutableStateFlow(false)

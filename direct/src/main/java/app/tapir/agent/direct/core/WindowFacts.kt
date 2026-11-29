@@ -60,6 +60,8 @@ class RawNode(
     val showingHint: Boolean = false,
     /** AccessibilityNodeInfo.isMultiLine. */
     val multiLine: Boolean = false,
+    /** AccessibilityNodeInfo.getInputType (android.text.InputType flags); 0 when not said. */
+    val inputType: Int = 0,
     val children: List<RawNode> = emptyList(),
 ) {
     override fun toString(): String = "RawNode(${className?.substringAfterLast('.')} $bounds children=${children.size})"

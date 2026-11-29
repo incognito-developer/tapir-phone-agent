@@ -75,6 +75,8 @@ data class ScreenElement(
     val password: Boolean = false,
     /** For an input field: true multi-line, false single-line; null otherwise or unknown ([fieldLines]). */
     val multiLine: Boolean? = null,
+    /** For an input field: what its input type says it is for; null otherwise or unknown ([fieldInput]). */
+    val input: FieldInput? = null,
 ) {
     override fun toString(): String =
         "ScreenElement(#$number ${role.label} $bounds label=${label.length} text=${text?.length ?: "-"})"
@@ -150,6 +152,8 @@ data class RawNode(
     val selected: Boolean = false,
     /** AccessibilityNodeInfo.isMultiLine. */
     val multiLine: Boolean = false,
+    /** AccessibilityNodeInfo.getInputType (android.text.InputType flags); 0 when not said. */
+    val inputType: Int = 0,
     /** Live child index in the parent, for finding the node again. */
     val indexInParent: Int = 0,
     val children: List<RawNode> = emptyList(),
@@ -167,6 +171,45 @@ fun fieldLines(editable: Boolean, multiLine: Boolean, inWebContent: Boolean): Bo
     multiLine -> true
     inWebContent -> null
     else -> false
+}
+
+/** What an input field is for, as its input type says ([fieldInput]). */
+enum class FieldInput {
+    /** Text with the URI variation: an address field (a browser's address bar, a URL field). */
+    ADDRESS,
+
+    /** Text with an e-mail address variation (also a web page's e-mail field). */
+    EMAIL,
+
+    /** Any other known kind: plain text, a password, a number, a phone number, a date. */
+    OTHER,
+}
+
+/**
+ * What an editable node's input type ([RawNode.inputType], android.text.InputType flags) says it
+ * is for; null when not a field, or unknown: no input type, or a web page's text field (its
+ * variation says only that it is on a web page). Pure.
+ */
+fun fieldInput(editable: Boolean, inputType: Int): FieldInput? {
+    if (!editable || inputType == 0) return null
+    if (inputType and InputTypeBits.CLASS_MASK != InputTypeBits.CLASS_TEXT) return FieldInput.OTHER
+    return when (inputType and InputTypeBits.VARIATION_MASK) {
+        InputTypeBits.VARIATION_URI -> FieldInput.ADDRESS
+        InputTypeBits.VARIATION_EMAIL_ADDRESS, InputTypeBits.VARIATION_WEB_EMAIL_ADDRESS -> FieldInput.EMAIL
+        InputTypeBits.VARIATION_WEB_EDIT_TEXT -> null
+        else -> FieldInput.OTHER
+    }
+}
+
+/** The android.text.InputType values [fieldInput] reads (copied, so the code stays Android-free). */
+internal object InputTypeBits {
+    const val CLASS_MASK = 0x0f
+    const val CLASS_TEXT = 0x01
+    const val VARIATION_MASK = 0xff0
+    const val VARIATION_URI = 0x10
+    const val VARIATION_EMAIL_ADDRESS = 0x20
+    const val VARIATION_WEB_EDIT_TEXT = 0xa0
+    const val VARIATION_WEB_EMAIL_ADDRESS = 0xd0
 }
 
 /** A web view (or Chrome's page, which reports the same class): its fields may not report their kind. */

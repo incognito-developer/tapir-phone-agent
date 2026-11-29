@@ -166,6 +166,14 @@ class FakeDevice : Device {
     override suspend fun launchableApps() = apps
     override suspend fun foregroundApp() = foreground
 
+    /** What [focusedFieldKind] answers (null: not known), and how often it was asked. */
+    var fieldKind: FieldKind? = null
+    var fieldKindReads = 0
+    override suspend fun focusedFieldKind(): FieldKind? {
+        fieldKindReads++
+        return fieldKind
+    }
+
     /** Answers for closeOnPhoneScreen, in order (then Done). */
     val closeResults = ArrayDeque<DeviceResult>()
     override suspend fun closeOnPhoneScreen(packageName: String): DeviceResult {

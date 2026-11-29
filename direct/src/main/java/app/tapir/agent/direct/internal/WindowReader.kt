@@ -152,6 +152,7 @@ internal object WindowReader {
             password = password,
             showingHint = node.isShowingHintText,
             multiLine = node.isMultiLine,
+            inputType = node.inputType,
             children = children,
         )
     }

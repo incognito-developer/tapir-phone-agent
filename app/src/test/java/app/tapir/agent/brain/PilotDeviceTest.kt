@@ -405,6 +405,22 @@ class PilotDeviceTest {
     }
 
     @Test
+    fun aFieldsKindComesFromItsInputTypeThenItsOwnSearchLabel() {
+        fun item(input: app.tapir.agent.core.FieldInput?, hint: String? = null, desc: String? = null, text: String? = null) =
+            ScreenItem(1, ItemRole.TEXT_FIELD, text, desc, hint, ItemBounds(0, 0, 1, 1), "p", editable = true, focused = true, input = input)
+        assertEquals(app.tapir.agent.pilot.FieldKind.ADDRESS, FieldKinds.of(item(app.tapir.agent.core.FieldInput.ADDRESS)))
+        assertEquals(app.tapir.agent.pilot.FieldKind.EMAIL, FieldKinds.of(item(app.tapir.agent.core.FieldInput.EMAIL, hint = "Search")))
+        assertEquals(app.tapir.agent.pilot.FieldKind.SEARCH, FieldKinds.of(item(null, desc = "Google 검색")))
+        assertEquals(app.tapir.agent.pilot.FieldKind.SEARCH, FieldKinds.of(item(app.tapir.agent.core.FieldInput.OTHER, hint = "Search Maps")))
+        // Not a search field: sign-in, e-mail, ID or secret wording, or an '@', in its label; its content is no label.
+        for (label in listOf("Search by e-mail", "Sign in or search", "검색할 아이디", "Search PIN", "search@site")) {
+            assertEquals(app.tapir.agent.pilot.FieldKind.OTHER, FieldKinds.of(item(app.tapir.agent.core.FieldInput.OTHER, hint = label)), label)
+            assertNull(FieldKinds.of(item(null, hint = label)), label)
+        }
+        assertNull(FieldKinds.of(item(null, hint = "Name", text = "search")))
+    }
+
+    @Test
     fun problemsBecomeShortSentences() {
         assertEquals(DeviceResult.ScreenGone, DeviceMapping.result(ActionProblem.ScreenGone))
         assertEquals(DeviceResult.UserInControl, DeviceMapping.result(ActionProblem.UserInControl))

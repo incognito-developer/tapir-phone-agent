@@ -12,6 +12,7 @@ import app.tapir.agent.core.FakeHand
 import app.tapir.agent.core.FakePairing
 import app.tapir.agent.core.FakeSessions
 import app.tapir.agent.core.FakeSurface
+import app.tapir.agent.core.FieldInput
 import app.tapir.agent.core.ItemBounds
 import app.tapir.agent.core.ItemRole
 import app.tapir.agent.core.MemoryModeStore
@@ -26,6 +27,7 @@ import app.tapir.agent.direct.model.IntRect
 import app.tapir.agent.direct.model.ScreenElement
 import app.tapir.agent.direct.model.ScreenSnapshot
 import app.tapir.agent.pilot.DeviceResult
+import app.tapir.agent.pilot.FieldKind
 import app.tapir.agent.pilot.LaunchableApp
 import app.tapir.agent.pilot.Screenshot
 import kotlinx.coroutines.CoroutineScope
@@ -90,13 +92,19 @@ class PilotDeviceEnterTest {
 
     // ---- virtual screen (hand) ---------------------------------------------------------------
 
-    private fun reading(password: Boolean = false, multiLine: Boolean? = false, focused: Boolean = true) = ActionResult.Done(
+    private fun reading(
+        password: Boolean = false,
+        multiLine: Boolean? = false,
+        focused: Boolean = true,
+        input: FieldInput? = null,
+        hint: String? = "Search",
+    ) = ActionResult.Done(
         ScreenReading(
             1, 1080, 2340, "com.example.maps",
             listOf(
                 ScreenItem(
-                    1, ItemRole.TEXT_FIELD, null, null, "Search", ItemBounds(0, 0, 100, 100), "com.example.maps",
-                    editable = true, focused = focused, password = password, multiLine = multiLine,
+                    1, ItemRole.TEXT_FIELD, null, null, hint, ItemBounds(0, 0, 100, 100), "com.example.maps",
+                    editable = true, focused = focused, password = password, multiLine = multiLine, input = input,
                 ),
             ),
             truncated = false,
@@ -138,6 +146,30 @@ class PilotDeviceEnterTest {
     }
 
     @Test
+    fun virtualScreenSaysWhatTheFocusedFieldIsFor() = runTest {
+        val (device, s) = handDevice()
+        s.reading = reading(input = FieldInput.ADDRESS, hint = "Search or type web address")
+        assertEquals(FieldKind.ADDRESS, device.focusedFieldKind())
+        s.reading = reading(input = FieldInput.EMAIL, hint = "Search")
+        assertEquals(FieldKind.EMAIL, device.focusedFieldKind(), "an e-mail field is never an address or search field")
+        s.reading = reading(input = FieldInput.OTHER, hint = "검색어 입력")
+        assertEquals(FieldKind.SEARCH, device.focusedFieldKind())
+        s.reading = reading(input = null, hint = "Search")
+        assertEquals(FieldKind.SEARCH, device.focusedFieldKind(), "a web page's search box says so in its label")
+        s.reading = reading(input = FieldInput.OTHER, hint = "Email or phone")
+        assertEquals(FieldKind.OTHER, device.focusedFieldKind())
+        s.reading = reading(input = null, hint = "Email or phone")
+        assertEquals(null, device.focusedFieldKind())
+        s.reading = reading(input = FieldInput.ADDRESS, password = true)
+        assertEquals(FieldKind.OTHER, device.focusedFieldKind(), "a password field is never an address field")
+        s.reading = reading(input = FieldInput.ADDRESS, focused = false)
+        assertEquals(null, device.focusedFieldKind(), "no focused field")
+        s.reading = ActionResult.NotDone(ActionProblem.ScreenReadingBusy)
+        assertEquals(null, device.focusedFieldKind(), "no reading")
+        assertTrue(s.texts.isEmpty())
+    }
+
+    @Test
     fun virtualScreenEnterThatFailsIsAFailure() = runTest {
         val (device, s) = handDevice()
         s.reading = reading()
@@ -147,10 +179,15 @@ class PilotDeviceEnterTest {
 
     // ---- direct control -----------------------------------------------------------------------
 
-    private fun field(password: Boolean = false, multiLine: Boolean? = false) =
+    private fun field(
+        password: Boolean = false,
+        multiLine: Boolean? = false,
+        input: app.tapir.agent.direct.model.FieldInput? = null,
+        hint: String = "Message",
+    ) =
         ScreenElement(
-            1, ElementRole.TEXT_FIELD, null, null, "Message", IntRect(0, 0, 1080, 200), "com.example.app",
-            editable = true, focused = true, password = password, multiLine = multiLine,
+            1, ElementRole.TEXT_FIELD, null, null, hint, IntRect(0, 0, 1080, 200), "com.example.app",
+            editable = true, focused = true, password = password, multiLine = multiLine, input = input,
         )
 
     private suspend fun TestScope.directDevice(): Pair<PilotDevice, FakeDirectOps> {
@@ -172,6 +209,23 @@ class PilotDeviceEnterTest {
         assertEquals(DeviceResult.SecretField(PilotDevice.PASSWORD_FIELD), device.pressEnter())
         assertEquals(DeviceResult.SecretField(PilotDevice.PASSWORD_FIELD), device.typeText("hunter2"))
         assertTrue("imeEnter" !in ops.calls)
+    }
+
+    @Test
+    fun directControlSaysWhatTheFocusedFieldIsFor() = runTest {
+        val (device, ops) = directDevice()
+        ops.show(field(input = app.tapir.agent.direct.model.FieldInput.ADDRESS, hint = "Search or type web address"))
+        assertEquals(FieldKind.ADDRESS, device.focusedFieldKind())
+        ops.show(field(input = app.tapir.agent.direct.model.FieldInput.EMAIL, hint = "Search"))
+        assertEquals(FieldKind.EMAIL, device.focusedFieldKind())
+        ops.show(field(input = app.tapir.agent.direct.model.FieldInput.OTHER, hint = "검색"))
+        assertEquals(FieldKind.SEARCH, device.focusedFieldKind())
+        ops.show(field(input = app.tapir.agent.direct.model.FieldInput.OTHER, hint = "로그인 아이디 검색"))
+        assertEquals(FieldKind.OTHER, device.focusedFieldKind(), "a label with sign-in wording is no search field")
+        ops.show(field(input = null))
+        assertEquals(null, device.focusedFieldKind())
+        ops.show(field(input = app.tapir.agent.direct.model.FieldInput.ADDRESS), field(input = app.tapir.agent.direct.model.FieldInput.ADDRESS).copy(number = 2))
+        assertEquals(null, device.focusedFieldKind(), "several focused fields are not guessed between")
     }
 
     @Test

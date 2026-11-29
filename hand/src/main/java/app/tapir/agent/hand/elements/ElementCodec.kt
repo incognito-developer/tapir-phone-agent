@@ -24,6 +24,11 @@ object ElementCodec {
     private const val F_MULTI_LINE = 256
     private const val F_SINGLE_LINE = 512
 
+    // Added with the field's input kind (FieldInput); none of them reads as unknown (null).
+    private const val F_INPUT_ADDRESS = 1024
+    private const val F_INPUT_EMAIL = 2048
+    private const val F_INPUT_OTHER = 4096
+
     fun encode(e: ScreenElements): String = buildString {
         fields(VERSION, e.readingId.toString(), e.displayId.toString(), e.width.toString(), e.height.toString(),
             if (e.truncated) "1" else "0", opt(e.foregroundPackage))
@@ -41,6 +46,12 @@ object ElementCodec {
             when (el.multiLine) {
                 true -> flags = flags or F_MULTI_LINE
                 false -> flags = flags or F_SINGLE_LINE
+                null -> Unit
+            }
+            when (el.input) {
+                FieldInput.ADDRESS -> flags = flags or F_INPUT_ADDRESS
+                FieldInput.EMAIL -> flags = flags or F_INPUT_EMAIL
+                FieldInput.OTHER -> flags = flags or F_INPUT_OTHER
                 null -> Unit
             }
             fields(
@@ -81,6 +92,12 @@ object ElementCodec {
                 multiLine = when {
                     flags and F_MULTI_LINE != 0 -> true
                     flags and F_SINGLE_LINE != 0 -> false
+                    else -> null
+                },
+                input = when {
+                    flags and F_INPUT_EMAIL != 0 -> FieldInput.EMAIL
+                    flags and F_INPUT_ADDRESS != 0 -> FieldInput.ADDRESS
+                    flags and F_INPUT_OTHER != 0 -> FieldInput.OTHER
                     else -> null
                 },
                 checked = when (f[12]) { "-1" -> null; "0" -> false; "1" -> true; else -> throw IllegalArgumentException("bad checked") },

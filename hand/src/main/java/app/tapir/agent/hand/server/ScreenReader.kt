@@ -284,6 +284,7 @@ internal object ScreenReader {
             enabled = node.isEnabled,
             selected = node.isSelected,
             multiLine = node.isMultiLine,
+            inputType = node.inputType,
             indexInParent = indexInParent,
             children = children,
         )

@@ -161,6 +161,48 @@ class ElementTreeBuilderTest {
     }
 
     @Test
+    fun fieldsSayWhatTheirInputTypeIsFor() {
+        val app = n("android.widget.FrameLayout", b = Bounds(0, 0, 1080, 2340), children = listOf(
+            // Chrome's address bar: text, URI variation (textUri), plus no-suggestions.
+            n("android.widget.EditText", "url", Bounds(0, 0, 1080, 100), i = 0, editable = true).copy(inputType = 0x80011),
+            n("android.widget.EditText", "mail", Bounds(0, 100, 1080, 200), i = 1, editable = true).copy(inputType = 0x21),
+            n("android.widget.EditText", "plain", Bounds(0, 200, 1080, 300), i = 2, editable = true).copy(inputType = 0x1),
+            n("android.widget.EditText", "none", Bounds(0, 300, 1080, 400), i = 3, editable = true),
+            n("android.widget.TextView", "label", Bounds(0, 400, 1080, 500), i = 4).copy(inputType = 0x11),
+        ))
+        val e = ElementTreeBuilder.build(5, 1080, 2340, listOf(CapturedWindow(win(9, "com.example"), app))).elements
+        val kinds = e.elements.associate { it.label to it.input }
+        assertEquals(FieldInput.ADDRESS, kinds["url"])
+        assertEquals(FieldInput.EMAIL, kinds["mail"])
+        assertEquals(FieldInput.OTHER, kinds["plain"])
+        assertNull(kinds.getValue("none"), "no input type: unknown")
+        assertNull(kinds.getValue("label"), "not a field")
+    }
+
+    @Test
+    fun theInputTypeBitsAreReadAsAndroidDefinesThem() {
+        assertEquals(FieldInput.ADDRESS, fieldInput(true, 0x11)) // TYPE_TEXT_VARIATION_URI
+        assertEquals(FieldInput.EMAIL, fieldInput(true, 0x21)) // TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        assertEquals(FieldInput.EMAIL, fieldInput(true, 0xd1)) // TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS
+        assertNull(fieldInput(true, 0xa1), "a web page's text field says nothing about what it is for")
+        assertEquals(FieldInput.OTHER, fieldInput(true, 0x81)) // a password
+        assertEquals(FieldInput.OTHER, fieldInput(true, 0xe1)) // a web password
+        assertEquals(FieldInput.OTHER, fieldInput(true, 0x2)) // a number
+        assertEquals(FieldInput.OTHER, fieldInput(true, 0x12), "the URI variation means it only on a text field")
+        assertEquals(FieldInput.OTHER, fieldInput(true, 0x61)) // a person's name
+        assertNull(fieldInput(true, 0))
+        assertNull(fieldInput(false, 0x11))
+        // The copied values are Android's own (compile-time constants, so this runs on the JVM).
+        assertEquals(android.text.InputType.TYPE_MASK_CLASS, InputTypeBits.CLASS_MASK)
+        assertEquals(android.text.InputType.TYPE_CLASS_TEXT, InputTypeBits.CLASS_TEXT)
+        assertEquals(android.text.InputType.TYPE_MASK_VARIATION, InputTypeBits.VARIATION_MASK)
+        assertEquals(android.text.InputType.TYPE_TEXT_VARIATION_URI, InputTypeBits.VARIATION_URI)
+        assertEquals(android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, InputTypeBits.VARIATION_EMAIL_ADDRESS)
+        assertEquals(android.text.InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT, InputTypeBits.VARIATION_WEB_EDIT_TEXT)
+        assertEquals(android.text.InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS, InputTypeBits.VARIATION_WEB_EMAIL_ADDRESS)
+    }
+
+    @Test
     fun truncates() {
         val many = n("android.widget.ListView", b = Bounds(0, 0, 1080, 2340), scrollable = true,
             children = (0 until 10).map { n("android.widget.TextView", "row $it", Bounds(0, it * 100, 1080, it * 100 + 100), i = it) })
@@ -201,6 +243,22 @@ class ElementCodecTest {
         val back = ElementCodec.decode(ElementCodec.encode(e))
         assertEquals(e, back)
         assertEquals(listOf(false, true, null), back.elements.map { it.multiLine })
+    }
+
+    @Test
+    fun theInputKindRoundTripsAndIsUnknownWhenNotSent() {
+        val e = ScreenElements(
+            displayId = 5, width = 1080, height = 2340, readingId = 3,
+            elements = listOf(FieldInput.ADDRESS, FieldInput.EMAIL, FieldInput.OTHER, null).mapIndexed { i, k ->
+                ScreenElement(i + 1, ElementRole.INPUT, "f$i", Bounds(0, 0, 1, 1), editable = true, multiLine = false, input = k)
+            },
+        )
+        val back = ElementCodec.decode(ElementCodec.encode(e))
+        assertEquals(e, back)
+        assertEquals(listOf(FieldInput.ADDRESS, FieldInput.EMAIL, FieldInput.OTHER, null), back.elements.map { it.input })
+        // An older hand sends none of the input bits: unknown.
+        val old = ElementCodec.encode(e.copy(elements = e.elements.map { it.copy(input = null) }))
+        assertTrue(ElementCodec.decode(old).elements.all { it.input == null })
     }
 
     @Test
