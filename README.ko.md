@@ -1,36 +1,83 @@
+<div align="center">
+
+<img src="docs/images/icon.png" width="112" alt="Tapir 아이콘">
+
 # Tapir: Phone Agent
 
-Tapir는 AI 모델이 휴대폰의 다른 앱을 대신 조작해 주는 안드로이드 앱입니다. 하고 싶은 일을 채팅으로 적으면 Tapir가 화면을 보고 누르고, 입력하고, 스크롤합니다. 돈이 들거나 되돌릴 수 없는 일은 하기 전에 먼저 물어봅니다.
+**하고 싶은 일을 말하면 AI가 휴대폰의 앱을 대신 조작합니다. 중요한 일은 하기 전에 먼저 묻습니다.**
 
-폰 혼자서 동작합니다. PC도, 별도 서버도, 가입도 필요 없습니다. 본인의 API 키(또는 폰에서 돌아가는 모델)를 쓰면 됩니다.
+<a href="README.md"><img src="https://img.shields.io/badge/English-8c959f?style=for-the-badge" alt="English"></a>
+<a href="README.ko.md"><img src="https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-1f2328?style=for-the-badge" alt="한국어"></a>
 
-English: [README.md](README.md)
+<img src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="안드로이드 12 이상">
+<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin">
+<img src="https://img.shields.io/badge/server-none-555555?style=flat-square" alt="서버 없음">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-0969da?style=flat-square" alt="아파치 라이선스 2.0"></a>
+<img src="https://img.shields.io/badge/status-experimental-bf8700?style=flat-square" alt="상태: 실험 단계">
+
+[이용약관](store/terms-ko.md) · [개인정보처리방침](store/privacy-policy-ko.md) · [위험](#위험)
+
+</div>
+
+<br>
 
 <p align="center">
   <img src="docs/images/demo.gif" width="300" alt="화면 녹화: 안부 문자를 보내 달라고 하자 Tapir가 자기 화면에서 메시지 앱을 열고, 인사말을 입력하고, 보내기 전에 묻고, 결과를 보고합니다">
 </p>
 
-<p align="center">
-  <img src="docs/images/screen-working.png" width="240" alt="Tapir가 가상 화면에서 메시지 앱을 조작하는 모습. 채팅 위 작은 창에 보입니다">
-  <img src="docs/images/screen-approval.png" width="240" alt="문자를 보내기 전에 화면 그림과 함께 승인을 묻는 Tapir">
-  <img src="docs/images/screen-report.png" width="240" alt="문자 전송이 실패했고 다시 보내지 않고 멈췄다고 보고하는 Tapir">
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/screen-working.png" width="220" alt="Tapir가 가상 화면에서 메시지 앱을 조작하는 모습. 채팅 위 작은 창에 보입니다"></td>
+    <td align="center" width="33%"><img src="docs/images/screen-approval.png" width="220" alt="문자를 보내기 전에 화면 그림과 함께 승인을 묻는 Tapir"></td>
+    <td align="center" width="33%"><img src="docs/images/screen-report.png" width="220" alt="문자 전송이 실패했고 다시 보내지 않고 멈췄다고 보고하는 Tapir"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>1. 조작합니다</b><br><sub>자기 화면에서 메시지 앱을</sub></td>
+    <td align="center"><b>2. 묻습니다</b><br><sub>보내기 전에, 화면 그림과 함께</sub></td>
+    <td align="center"><b>3. 보고합니다</b><br><sub>무슨 일이 있었는지, 다시 시도하지 않고</sub></td>
+  </tr>
+</table>
 
-<p align="center"><sub>"안부 문자 보내 줘"라고 하자, Tapir가 자기 화면에서 메시지 앱을 조작하고, 인사말을 직접 쓰고, 보내기 전에 묻고, 결과를 보고합니다. 화면은 영어로 설정된 폰에서 가상의 번호로 녹화해서, 실제로 전송된 문자는 없습니다.</sub></p>
+<p align="center"><sub>"안부 문자 보내 줘"라고 하자, Tapir가 자기 화면에서 메시지 앱을 조작하고, 인사말을 직접 쓰고, 보내기 전에 묻고, 결과를 보고합니다. 화면은 영어로 설정된 폰에서 가상의 번호로 녹화해서, 실제로 전송된 문자는 없습니다. 녹화의 일부는 빠르게 재생됩니다.</sub></p>
 
-> **상태: 실험 단계.** 지금까지 폰 한 대(안드로이드 16, One UI 8의 삼성 폰)에서만 써 봤습니다. 완성된 제품이 아니라 개인 프로젝트입니다. 폰을 조작하는 에이전트는 실수할 수 있으니, 써 보기 전에 [위험](#위험)을 읽어 주세요.
+> [!WARNING]
+> **실험 단계입니다.** 지금까지 폰 한 대(안드로이드 16, One UI 8의 삼성 폰)에서만 써 봤습니다. 완성된 제품이 아니라 개인 프로젝트입니다. 폰을 조작하는 에이전트는 실수할 수 있으니, 써 보기 전에 [위험](#위험)을 읽고, 작업하는 동안 지켜봐 주세요.
+
+## Tapir의 특징
+
+- **폰 하나로 동작합니다.** PC도, 별도 서버도, 가입도 필요 없습니다. 본인의 API 키나 폰에서 돌아가는 모델을 쓰면 됩니다.
+- **먼저 물어봅니다.** 구매, 전송, 삭제, 설치, 권한 허용, 전화 걸기는 승인을 받습니다.
+- **통제권은 사용자에게 있습니다.** 모든 작업을 지켜보고, 언제든 멈출 수 있고, 어떤 앱을 다룰지 직접 정합니다.
+
+## 두 가지 작업 방식
+
+| | 가상 화면 | 직접 조작 |
+|---|---|---|
+| **Tapir가 일하는 곳** | 보이지 않는 두 번째 화면. 작은 창으로 지켜봅니다 | 지금 보고 있는 화면 |
+| **내 화면** | 가려지지 않습니다. 작업을 넘겨받았다가 다시 맡길 수 있습니다 | 작업이 끝날 때까지 Tapir가 씁니다 |
+| **필요한 것** | Wi-Fi와 안드로이드의 무선 디버깅. 페어링은 Tapir가 폰 안에서 직접 합니다 | Tapir의 접근성 서비스. Wi-Fi는 필요 없습니다 |
 
 ## 하는 일
 
-- **두 가지 작업 방식**
-  - *가상 화면*: 보이지 않는 두 번째 화면에서 Tapir가 작업해서, 폰 화면이 가려지지 않습니다. 작업하는 동안 작은 창으로 지켜보고, 직접 넘겨받았다가 다시 맡길 수 있습니다. Wi-Fi와 안드로이드의 무선 디버깅이 필요하고, 페어링은 Tapir가 폰 안에서 직접 합니다.
-  - *직접 조작*: 접근성 서비스로 지금 보고 있는 화면을 조작합니다. Wi-Fi가 필요 없지만 그동안 폰을 쓸 수 없습니다.
 - **모델 선택**: Claude, OpenAI, Gemini(각자의 API 형식), OpenAI 형식을 쓰는 서버, 폰에서 돌아가는 모델(LiteRT-LM, 실험실 표시)
-- **먼저 물어봅니다**: 구매, 전송, 삭제, 설치, 권한 허용, 전화 걸기는 승인을 받습니다. 한 앱에 대해 작업 전체를 승인할 수 있지만, 결제를 언급하는 단계는 매번 묻습니다.
+- **먼저 물어봅니다**: 한 앱에 대해 작업 전체를 승인할 수 있지만, 결제를 언급하는 단계는 매번 묻습니다.
 - **대신 로그인하지 않습니다**: 로그인으로 보이는 단계에서는 화면을 사용자에게 넘깁니다. 비밀번호 칸에는 입력하지 않습니다.
 - **앱별 허용**: 앱마다 매번 묻기, 이번 대화 동안 허용, 항상 허용, 금지 중에서 고릅니다. 금융 앱은 금지로 시작합니다.
 - **한도**: 작업당 토큰 예산, 그리고 결제 주기별 토큰 한도와 지출 한도(추정치)
-- **통제권은 사용자에게**: 알림의 멈춤 버튼, 화면을 본 뒤 누르기 전에 화면이 돌아가면 멈춤, Tapir 창이 하나도 없이 3분 동안 답을 기다리면 멈춤
+- **멈추는 방법**: 알림의 멈춤 버튼, 화면을 본 뒤 누르기 전에 화면이 돌아가면 멈춤, Tapir 창이 하나도 없이 3분 동안 답을 기다리면 멈춤
+
+## 동작 방식
+
+```mermaid
+flowchart LR
+    you(["사용자"]) -- "채팅으로 요청" --> tapir["휴대폰의<br/>Tapir"]
+    tapir -- "요청, 대화,<br/>화면" --> model[("고른 모델<br/>(제공자 또는 기기 내 모델)")]
+    model -- "다음 단계" --> tapir
+    tapir -- "누르기, 입력, 스크롤" --> apps["다른 앱<br/>(가상 화면 또는 접근성)"]
+    tapir -. "위험한 단계 전에 질문" .-> you
+```
+
+Tapir는 이 과정을 한 단계씩 되풀이합니다. 화면을 보고, 모델이 다음 동작을 고르면, Tapir가 사용자의 설정과 대조한 뒤 실행하거나, 먼저 묻거나, 거부합니다.
 
 ## 폰 밖으로 나가는 것
 
@@ -39,9 +86,46 @@ English: [README.md](README.md)
 - 스크린샷은 폰에 저장하지 않습니다. 대화, 작업 기록, 사용량 장부는 지울 때까지 앱 전용 저장소에 보관되고 백업에서 제외됩니다.
 - API 키는 Android Keystore로 암호화되고, 설정한 호스트로만 전송됩니다.
 
+자세한 내용은 [개인정보처리방침](store/privacy-policy-ko.md)에 있습니다.
+
+## 시작하기
+
+미리 빌드한 APK는 아직 없어서 소스에서 빌드해야 합니다. JDK(17 이상)와 Android SDK(API 36)가 필요하고, 앱은 안드로이드 12 이상에서 동작합니다.
+
+```bash
+./gradlew assembleDebug
+```
+
+1. 앱을 설치하고 작업 방식을 고릅니다: 가상 화면 또는 직접 조작.
+2. 가상 화면은 개발자 옵션에서 무선 디버깅을 켜고 앱의 페어링 안내를 따릅니다. 직접 조작은 Tapir의 접근성 서비스를 켭니다.
+3. 설정에서 모델 제공자를 고르고 API 키를 입력하거나, 기기 내 모델을 내려받습니다.
+4. 채팅에 요청을 적고, Tapir가 일하는 동안 화면을 지켜봅니다.
+
+<details>
+<summary><b>테스트 실행</b></summary>
+
+```bash
+./gradlew :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest
+```
+
+</details>
+
+## 위험
+
+- **잘못 조작할 수 있습니다.** 모델은 화면을 잘못 읽거나 요청을 잘못 이해할 수 있습니다. Tapir는 위험한 단계 전에 묻지만, 그 판단은 모델이 "지금 하려는 일"이라고 말한 내용에 기대고 있어서 놓치는 경우가 있습니다. 한 번의 탭이 결과를 낳는 앱에서는 특히 지켜봐 주세요.
+- **모델 비용은 사용자가 냅니다.** 단계마다 제공자에게 요청이 갑니다. 긴 작업 전에 한도를 정해 두세요.
+- **화면이 제공자에게 전송됩니다.** Tapir가 조작하는 앱에 보이는 것은 다른 사람의 메시지와 본인의 개인정보를 포함해 모두 모델로 갑니다.
+- **다른 앱의 약관.** 자동 조작을 금지하는 앱과 사이트가 있습니다. 특정 앱에 Tapir를 써도 되는지는 사용자가 확인해야 합니다.
+- **셸 권한.** 가상 화면은 무선 디버깅이라는 개발자 기능을 쓰고, 보조 프로세스는 일반 앱보다 넓은 권한을 가집니다.
+
+Tapir는 어떤 보증도 없이 있는 그대로 제공됩니다. [라이선스](LICENSE)를 확인해 주세요. 앱을 쓰기 전에 [이용약관](store/terms-ko.md)과 [개인정보처리방침](store/privacy-policy-ko.md)도 읽어 주세요.
+
 ## 만든 방식
 
 모든 코드는 이 저장소에 Kotlin으로 들어 있습니다. Google과 JetBrains의 자체 라이브러리(AndroidX, Compose, Kotlin 표준 라이브러리, kotlinx.coroutines, kotlinx.serialization)와 기기 내 모델용 Google LiteRT-LM 말고는 외부 의존성이 없습니다. ADB 클라이언트(페어링, TLS, 통신 규약), 세 제공자용 HTTP·SSE 클라이언트, 화면 읽기를 모두 직접 구현했습니다.
+
+<details>
+<summary><b>모듈</b></summary>
 
 | 모듈 | 내용 |
 |---|---|
@@ -54,38 +138,9 @@ English: [README.md](README.md)
 | `direct` | 접근성 서비스를 통한 직접 조작 |
 | `lab-*` | 각 계층을 만들 때 쓴 작은 시험용 앱 |
 
+</details>
+
 Kotlin 약 51,000줄, 테스트 약 23,000줄(단위 테스트 약 1,200개)입니다.
-
-## 빌드
-
-JDK(17 이상)와 Android SDK(API 36)가 필요합니다.
-
-```bash
-./gradlew assembleDebug
-```
-
-```bash
-./gradlew :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest
-```
-
-안드로이드 12 이상에서 동작합니다. 미리 빌드한 APK는 아직 없습니다.
-
-## 설정
-
-1. 앱을 설치하고 작업 방식을 고릅니다: 가상 화면 또는 직접 조작.
-2. 가상 화면은 개발자 옵션에서 무선 디버깅을 켜고 앱의 페어링 안내를 따릅니다. 직접 조작는 Tapir의 접근성 서비스를 켭니다.
-3. 설정에서 모델 제공자를 고르고 API 키를 입력하거나, 기기 내 모델을 내려받습니다.
-4. 채팅에 요청을 적습니다.
-
-## 위험
-
-- **잘못 조작할 수 있습니다.** 모델은 화면을 잘못 읽거나 요청을 잘못 이해할 수 있습니다. Tapir는 위험한 단계 전에 묻지만, 그 판단은 모델이 "지금 하려는 일"이라고 말한 내용에 기대고 있어서 놓치는 경우가 있습니다. 한 번의 탭이 결과를 낳는 앱에서는 특히 지켜봐 주세요.
-- **모델 비용은 사용자가 냅니다.** 단계마다 제공자에게 요청이 갑니다. 긴 작업 전에 한도를 정해 두세요.
-- **화면이 제공자에게 전송됩니다.** Tapir가 조작하는 앱에 보이는 것은 다른 사람의 메시지와 본인의 개인정보를 포함해 모두 모델로 갑니다.
-- **다른 앱의 약관.** 자동 조작을 금지하는 앱과 사이트가 있습니다. 특정 앱에 Tapir를 써도 되는지는 사용자가 확인해야 합니다.
-- **셸 권한.** 가상 화면은 무선 디버깅이라는 개발자 기능을 쓰고, 보조 프로세스는 일반 앱보다 넓은 권한을 가집니다.
-
-Tapir는 어떤 보증도 없이 있는 그대로 제공됩니다. [라이선스](LICENSE)를 확인해 주세요. 앱을 쓰기 전에 [이용약관](store/terms-ko.md)과 [개인정보처리방침](store/privacy-policy-ko.md)도 읽어 주세요.
 
 ## 만든 과정
 
