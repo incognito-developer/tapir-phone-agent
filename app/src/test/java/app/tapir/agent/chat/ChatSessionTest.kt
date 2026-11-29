@@ -132,6 +132,7 @@ class ChatSessionTest {
         override fun handBackLabel() = "Give back"
         override fun appAccessQuestion(app: AppRef) = "May I use ${app.label}?"
         override fun accessLabel(access: AppAccess) = access.name
+        override fun accessButtonsOnly() = "buttons only"
         override fun confirmReason(request: ConfirmRequest) = "because"
         override fun closeOnPhoneQuestion(app: String) = "Close $app there?"
         override fun closeOnPhoneDetail(visibleNow: Boolean?) = if (visibleNow == true) "in front; like Recents" else "like Recents"
@@ -266,6 +267,7 @@ class ChatSessionTest {
         runCurrent()
         val q = chat.choices().single()
         assertEquals(listOf("Seoul", "Busan"), q.choices.map { it.label })
+        assertNull(q.note, "a typed message answers a question: no safeguard line")
         chat.choose(q.id, q.choices[1].id)
         runCurrent()
         assertEquals("Busan", answer.await())
@@ -368,9 +370,21 @@ class ChatSessionTest {
         val q = chat.choices().single()
         assertEquals(listOf("ONCE", "CONVERSATION", "ALWAYS", "NO"), q.choices.map { it.label })
         assertEquals(listOf(true, false, false, false), q.choices.map { it.primary }, "This task is the main button")
+        assertEquals("buttons only", q.note, "the safeguard line goes with the buttons")
         chat.choose(q.id, "access:ALWAYS")
         runCurrent()
         assertEquals(AppAccess.ALWAYS, access.await())
+        assertTrue(chat.choices().none { it.note != null }, "answered: the line goes with the buttons")
+    }
+
+    @Test
+    fun aWithdrawnAppAccessQuestionTakesItsSafeguardLineWithIt() = runTest { chat, scope ->
+        val access = scope.async { chat.askAppAccess(AppRef("com.example.chat", "Chat")) }
+        runCurrent()
+        assertEquals("buttons only", chat.choices().single().note)
+        access.cancel() // a typed message answered it in the pilot
+        runCurrent()
+        assertTrue(chat.choices().isEmpty())
     }
 
     @Test

@@ -245,7 +245,7 @@ private fun Conversation(
                 is ChatItem.Thought -> ThoughtLine(item)
                 is ChatItem.Confirm -> ConfirmCard(item, onAnswer = { onConfirm(item.id, it) })
                 is ChatItem.HandOver -> HandOverCard(item, onDone = { onHandOverDone(item.id) }, onOpen = onOpenFullAgentScreen)
-                is ChatItem.Choices -> ChoiceRow(item.choices) { onChoice(item.id, it) }
+                is ChatItem.Choices -> ChoiceButtonsWithNote(item, { onChoice(item.id, it) })
             }
         }
     }
@@ -307,11 +307,6 @@ private fun ProgressLine(text: String, active: Boolean) {
         Spacer(Modifier.width(8.dp))
         Text(text, color = if (active) colors.textSecondary else colors.textMuted, style = MaterialTheme.typography.labelMedium)
     }
-}
-
-@Composable
-private fun ChoiceRow(choices: List<Choice>, onChoice: (String) -> Unit) {
-    ChoiceButtons(choices, onChoice)
 }
 
 /** Tapir's one button shape: a pill, either ink-filled (the main action) or outlined. */

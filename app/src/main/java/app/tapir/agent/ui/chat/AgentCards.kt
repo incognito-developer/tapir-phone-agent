@@ -144,6 +144,8 @@ fun ConfirmCard(
             Text(confirm.reason, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
         }
         ConfirmAnswerButtons(confirm, onAnswer)
+        // Only while it waits: an answered card folds to a line above.
+        ButtonsOnlyNote(stringResource(R.string.confirm_buttons_only))
     }
 }
 

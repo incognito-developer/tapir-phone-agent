@@ -73,7 +73,8 @@ import app.tapir.agent.ui.agentscreen.StateTone
 import app.tapir.agent.ui.agentscreen.tone
 import app.tapir.agent.ui.chat.AgentText
 import app.tapir.agent.ui.chat.ChatItem
-import app.tapir.agent.ui.chat.ChoiceButtons
+import app.tapir.agent.ui.chat.ButtonsOnlyNote
+import app.tapir.agent.ui.chat.ChoiceButtonsWithNote
 import app.tapir.agent.ui.chat.ConfirmAnswer
 import app.tapir.agent.ui.chat.ConfirmAnswerButtons
 import app.tapir.agent.ui.chat.ConfirmCard
@@ -542,7 +543,7 @@ private fun ColumnScope.PendingAnswers(
     val colors = TapirTheme.colors
     for (row in pending.choices) {
         Spacer(Modifier.height(8.dp))
-        ChoiceButtons(row.choices, { onChoice(row.id, it) }, gap = 8.dp)
+        ChoiceButtonsWithNote(row, { onChoice(row.id, it) }, gap = 8.dp)
     }
     // A held action or a hand-over is answered here too: on the real screen there is no
     // other place to do it. The piece of screen it is about is the screen behind the panel.
@@ -551,6 +552,8 @@ private fun ColumnScope.PendingAnswers(
         Text(confirm.action, color = colors.textPrimary, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(8.dp))
         ConfirmAnswerButtons(confirm, { onConfirm(confirm.id, it) }, gap = 8.dp)
+        Spacer(Modifier.height(6.dp))
+        ButtonsOnlyNote(stringResource(R.string.confirm_buttons_only))
     }
     pending.handOver?.let { handOver ->
         Spacer(Modifier.height(8.dp))

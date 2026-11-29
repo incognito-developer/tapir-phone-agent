@@ -257,6 +257,7 @@
     <string name="confirm_approved">승인함</string>
     <string name="confirm_denied">승인 안 함</string>
     <string name="confirm_target_description">Tapir가 누르려는 부분</string>
+    <string name="confirm_buttons_only">안전장치: 이 단계는 버튼으로 승인해야만 실행돼요. 채팅으로 답하면 승인하지 않은 것으로 처리하고, 이 단계는 하지 않아요.</string>
     <string name="close_on_phone_question">폰 화면에 %1$s 앱이 열려 있어요. 폰 화면에서 닫고 가상 화면에서 열까요?</string>
     <string name="close_on_phone_in_front">지금 폰 화면에서 쓰고 있는 앱이에요.</string>
     <string name="close_on_phone_detail">최근 앱에서 밀어서 닫는 것과 같아요. 앱을 강제로 종료하지는 않아요.</string>
@@ -390,6 +391,7 @@
     <string name="access_conversation">이 대화 동안</string>
     <string name="access_always">항상 허용</string>
     <string name="access_no">아니요</string>
+    <string name="access_buttons_only">안전장치: 앱 사용은 버튼으로만 허용할 수 있어요. 채팅으로 답하면 허용하지 않은 것으로 처리해요.</string>
     <string name="confirm_reason_flagged">모델이 이 단계를 위험하다고 표시했어요.</string>
     <string name="confirm_reason_wording">결제·전송·삭제·확정처럼 보이는 동작이에요.</string>
     <string name="confirm_reason_extra">%1$s에서는 누를 때마다 확인받기로 하셨어요.</string>

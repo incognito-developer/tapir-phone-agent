@@ -74,6 +74,9 @@ internal interface ChatTexts {
     fun appAccessQuestion(app: AppRef): String
     fun accessLabel(access: AppAccess): String
 
+    /** Under the app-access buttons: only they allow an app; an answer in the chat does not. */
+    fun accessButtonsOnly(): String
+
     /** Why an action was held for approval, from its causes (when the model gave no reason). */
     fun confirmReason(request: ConfirmRequest): String?
 
@@ -500,7 +503,11 @@ internal class ChatSession(
         say(question)
         notices.notice(NoticeKind.APP_ACCESS, question)
         val options = listOf(AppAccess.ONCE, AppAccess.CONVERSATION, AppAccess.ALWAYS, AppAccess.NO)
-        val picked = waitForChoice(newId("p"), options.map { Choice("access:${it.name}", texts.accessLabel(it), primary = it == AppAccess.ONCE) })
+        val picked = waitForChoice(
+            newId("p"),
+            options.map { Choice("access:${it.name}", texts.accessLabel(it), primary = it == AppAccess.ONCE) },
+            note = texts.accessButtonsOnly(),
+        )
         return options.first { "access:${it.name}" == picked }
     }
 
@@ -613,10 +620,10 @@ internal class ChatSession(
 
     // ---- helpers -----------------------------------------------------------------------------
 
-    private suspend fun waitForChoice(id: String, choices: List<Choice>): String {
+    private suspend fun waitForChoice(id: String, choices: List<Choice>, note: String? = null): String {
         val answer = CompletableDeferred<String>()
         pendingChoices[id] = answer
-        add(ChatItem.Choices(id, choices))
+        add(ChatItem.Choices(id, choices, note))
         try {
             return answer.await()
         } finally {

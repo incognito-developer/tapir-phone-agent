@@ -263,6 +263,7 @@
     <string name="confirm_approved">Approved</string>
     <string name="confirm_denied">Not approved</string>
     <string name="confirm_target_description">What Tapir is about to tap</string>
+    <string name="confirm_buttons_only">Safeguard: this step runs only if you approve it with the button. If you answer in the chat instead, it counts as not approved and the step is not done.</string>
     <string name="close_on_phone_question">%1$s is open on the phone\'s screen. Close it there and open it on the agent screen?</string>
     <string name="close_on_phone_in_front">You\'re using it on the phone\'s screen right now.</string>
     <string name="close_on_phone_detail">It closes the way swiping it away in Recents does; the app isn\'t force-stopped.</string>
@@ -396,6 +397,7 @@
     <string name="access_conversation">This chat</string>
     <string name="access_always">Always</string>
     <string name="access_no">No</string>
+    <string name="access_buttons_only">Safeguard: you can allow an app only with these buttons. If you answer in the chat instead, it counts as not allowed.</string>
     <string name="confirm_reason_flagged">The model marked this step as risky.</string>
     <string name="confirm_reason_wording">It looks like it pays, sends, deletes or confirms something.</string>
     <string name="confirm_reason_extra">You asked to approve every tap in %1$s.</string>

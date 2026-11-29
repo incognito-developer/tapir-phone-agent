@@ -71,7 +71,8 @@ sealed interface ChatItem {
     ) : ChatItem
 
     /** Buttons that appear only when the user has to decide something. */
-    data class Choices(override val id: String, val choices: List<Choice>) : ChatItem
+    /** [note]: a small line shown under the buttons while they wait (e.g. that only they answer). */
+    data class Choices(override val id: String, val choices: List<Choice>, val note: String? = null) : ChatItem
 }
 
 enum class ConfirmAnswer { Approved, ApprovedForTask, Denied }

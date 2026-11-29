@@ -194,6 +194,7 @@ internal class ResourceChatTexts(context: Context, private val problems: Problem
             AppAccess.NO -> R.string.access_no
         },
     )
+    override fun accessButtonsOnly() = c.getString(R.string.access_buttons_only)
 
     override fun confirmReason(request: ConfirmRequest): String? = when {
         ConfirmCause.APP_EXTRA_CONFIRM in request.causes ->

@@ -1,8 +1,16 @@
 package app.tapir.agent.ui.chat
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
+import app.tapir.agent.ui.theme.TapirTheme
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -65,5 +73,39 @@ fun ChoiceButtons(
                 y += r.maxOf { it.height } + rowGapPx
             }
         }
+    }
+}
+
+/**
+ * The small line under buttons that only they answer (an approval, an app-access question):
+ * shown with them while they wait, so it goes when they do. Read with them by TalkBack.
+ */
+@Composable
+fun ButtonsOnlyNote(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier, color = TapirTheme.colors.textMuted, style = MaterialTheme.typography.bodySmall)
+}
+
+/**
+ * [ChoiceButtons] with the choices' own note ([ChatItem.Choices.note]) under them, as one group
+ * for TalkBack: the same in Tapir's chat and the floating panel.
+ */
+@Composable
+fun ChoiceButtonsWithNote(
+    choices: ChatItem.Choices,
+    onChoice: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    gap: Dp = 10.dp,
+) {
+    val note = choices.note
+    if (note == null) {
+        ChoiceButtons(choices.choices, onChoice, modifier, gap = gap)
+        return
+    }
+    Column(
+        modifier.fillMaxWidth().semantics { isTraversalGroup = true },
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        ChoiceButtons(choices.choices, onChoice, gap = gap)
+        ButtonsOnlyNote(note)
     }
 }
