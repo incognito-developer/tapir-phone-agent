@@ -38,7 +38,7 @@ The developer shows the following in the repository, where users can easily find
 
 1. The developer posts these terms on the page linked from Settings > About in the app and in the repository, so that users can read them. Important provisions, such as the developer's disclaimers, are shown in bold.
 
-2. When the developer amends the terms, it posts the effective date, the changes and the reasons in the way described in paragraph 1. Earlier versions of the terms can be seen in the repository's change history.
+2. When the developer amends the terms, the developer posts the effective date, the changes and the reasons in the way described in paragraph 1. Earlier versions of the terms can be seen in the repository's change history.
 
 3. Amended terms apply to a user from the time the user installs a version of the app that contains them and, on first launching that version, agrees to the amended terms as shown. A user who does not agree to the amended terms cannot use that version, and may end the agreement by uninstalling the app or keep using an earlier version. A user who keeps using an earlier version remains under the terms they agreed to before.
 
@@ -74,9 +74,9 @@ The developer shows the following in the repository, where users can easily find
 
 ### Article 8 (Developer's duties)
 
-1. The developer exercises its rights and performs its duties under applicable laws and these terms in good faith.
+1. The developer exercises the developer's rights and performs the developer's duties under applicable laws and these terms in good faith.
 
-2. The developer publishes its privacy policy and complies with it.
+2. The developer publishes a privacy policy and complies with it.
 
 ### Article 9 (User's duties)
 
@@ -146,7 +146,7 @@ The developer shows the following in the repository, where users can easily find
    1. outages, slow responses and errors of the AI service the user connected; changes to or withdrawal of its models; changes to its prices, limits or policies; suspension of the API key or account;
    2. the quality and errors of on-device models; changes to or removal of model files or of the places they are downloaded from;
    3. changes to the screens or features of the apps and services the agent operates; detection or blocking of automated operation; account restrictions;
-   4. security vulnerabilities of the phone's manufacturer or operating system provider, and updates or policy changes by them (including installation restrictions and developer verification policies) that change or restrict features the app uses, such as Wireless debugging, the accessibility service and background running, or the installation of the app; weakened security and differences in behaviour caused by the user's device environment, such as missing security updates, rooting, an altered system, or infection by other apps or malware;
+   4. security vulnerabilities of the phone's manufacturer or operating system provider, and updates or policy changes by them (including installation restrictions and developer verification policies) that change or restrict features the app uses, such as Wireless debugging, the accessibility service and background running, or the installation of the app; weakened security and differences in behaviour caused by the user's device environment, such as missing security updates, rooting, an altered system, or malware infection;
    5. outages or policy changes at GitHub, or restrictions on the repository or account, that make the repository or the official release unavailable;
    6. network outages and quality;
    7. defects, security vulnerabilities or unannounced behaviour changes in the third-party libraries and open-source components included in the app, and other matters beyond the developer's reasonable control;
@@ -184,7 +184,7 @@ The developer shows the following in the repository, where users can easily find
 
 ### Article 16 (Damages)
 
-Except as otherwise provided in Article 17, if the developer or the user causes damage to the other by violating these terms, that party is liable to compensate for it, unless it acted without intent or negligence.
+Except as otherwise provided in Article 17, if the developer or the user causes damage to the other by violating these terms, that party is liable to compensate for it, unless that party acted without intent or negligence.
 
 ### Article 17 (Developer's disclaimers)
 
