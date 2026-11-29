@@ -2,6 +2,8 @@
 
 Effective date: 29 November 2026 (UTC)
 
+This is a translation of the Korean privacy policy. If the two differ, the Korean version applies.
+
 Tapir: Phone Agent ("the app") lets an AI carry out tasks you give it in chat by looking at your phone's screen and operating it. This policy explains what information the app handles, where it is stored and where it is sent.
 
 ## Summary
@@ -65,8 +67,9 @@ The above describes how the app is built to work; it is not a guarantee that it 
 - The agent may open an app or screen that neither you nor the developer intended, and a capture of that screen may be sent to the AI service.
 - The app may fail to recognise a forbidden app's window or a password field.
 - Other people's information visible on screen can be captured and sent as well.
+- Notifications and pop-ups that appear on screen during a task (text-message verification codes, messenger previews, banking alerts and so on) can be captured and sent too. It is best to turn on Do Not Disturb while a task runs.
 
-We recommend not starting a task on a screen that shows sensitive information. Keep an eye on the screen while a task runs, and stop it at once if you see an action you did not intend.
+It is best not to start a task on a screen that shows sensitive information. Keep an eye on the screen while a task runs, and stop it at once if you see an action you did not intend.
 
 ### Downloading an on-device model (Hugging Face)
 
@@ -76,7 +79,7 @@ To use an on-device model, its file has to be downloaded first. Only when you st
   - Hugging Face: https://huggingface.co/privacy
   - An address you typed in: that website's privacy policy
 - The app does not send your conversation, screen content or API key in this process.
-- The downloaded model file is stored on your phone and can be deleted in Settings.
+- The downloaded model file is stored in Tapir's private storage on your phone (excluded from backup), and is removed when you delete it in Settings or uninstall the app.
 - When you pick a model file that is already on your phone, Android's file picker is used and the app reads only the file you picked. No connection is made then.
 
 ## 3. Information stored on your phone
@@ -91,7 +94,7 @@ The following is stored in the app's private storage on your phone, which Androi
 - Usage ledger: per day, token counts and estimated cost (used for the limits). No conversation or screen content.
 - Settings: chosen AI, per-app permission levels, working mode, limits, the prices you entered and similar.
 
-The app does not store passwords separately. However, if you type a password into the chat yourself, it is stored on your phone as part of that conversation and may be sent to the AI service you chose. We recommend not typing passwords into the chat.
+The app does not store passwords separately. However, if you type a password into the chat yourself, it is stored on your phone as part of that conversation and may be sent to the AI service you chose. It is best not to type passwords into the chat.
 
 For troubleshooting, the app writes operation records (app package names, the kind of action and its outcome) to the phone's system log. It is built not to record conversation or screen content, and the app does not send this log off the phone.
 
@@ -111,7 +114,7 @@ The app is built not to send information obtained through it anywhere except as 
 
 The "Virtual screen" mode works by the app connecting to the phone's own Wireless debugging feature. The connection stays inside the phone; no other device or server is involved. The key used for it is stored on the phone.
 
-Wireless debugging is a developer feature. While it is on, your phone's security level may be lower, so we recommend turning it off when you are not using the app. You turn it on and off yourself in the phone's Settings.
+Wireless debugging is a developer feature. While it is on, your phone's security level may be lower, so it is best to turn it off when you are not using the app. You turn it on and off yourself in the phone's Settings.
 
 ## 6. Permissions the app uses
 
