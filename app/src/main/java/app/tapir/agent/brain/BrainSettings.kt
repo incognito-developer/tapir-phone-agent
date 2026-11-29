@@ -35,7 +35,7 @@ internal data class BrainSettings(
     val models: Map<BrainProvider, String> = mapOf(BrainProvider.Claude to ProviderConfig.Claude.DEFAULT_MODEL),
     val reasoning: Map<BrainProvider, String> = emptyMap(),
     val compatibleBaseUrl: String = "",
-    val loginMethod: LoginMethod = LoginMethod.LoginApp,
+    val loginMethod: LoginMethod = LoginMethod.Manual,
     val localReasoning: Boolean = true,
     val taskBudgetTokens: Long? = TokenAmounts.DEFAULT_TASK_BUDGET,
     val prices: List<PriceEntry> = emptyList(),

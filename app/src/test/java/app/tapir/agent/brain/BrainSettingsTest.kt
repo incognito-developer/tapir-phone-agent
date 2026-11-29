@@ -14,14 +14,15 @@ class BrainSettingsTest {
         val d = BrainSettings()
         assertEquals(BrainProvider.Claude, d.provider)
         assertEquals("claude-opus-5-5", d.model())
-        assertEquals(LoginMethod.LoginApp, d.loginMethod)
+        // Typing it yourself until the user picks the login app (Labs, not yet tried on a phone).
+        assertEquals(LoginMethod.Manual, d.loginMethod)
         assertTrue(d.localReasoning)
     }
 
     @Test
     fun roundTrip() {
         val s = BrainSettings()
-            .copy(provider = BrainProvider.OpenAiCompatible, compatibleBaseUrl = "http://192.168.0.10:8080/v1", loginMethod = LoginMethod.Manual, localReasoning = false)
+            .copy(provider = BrainProvider.OpenAiCompatible, compatibleBaseUrl = "http://192.168.0.10:8080/v1", loginMethod = LoginMethod.LoginApp, localReasoning = false)
             .withModel(BrainProvider.OpenAiCompatible, " qwen3-vl ")
             .withReasoning(BrainProvider.Claude, "high")
         val back = BrainSettings.decode(s.encode())
@@ -66,8 +67,16 @@ class BrainSettingsTest {
         assertEquals(BrainSettings(), BrainSettings.decode("[1,2]"))
         val partial = BrainSettings.decode("""{"provider":"Local","loginMethod":"Nope"}""")
         assertEquals(BrainProvider.Local, partial.provider)
-        assertEquals(LoginMethod.LoginApp, partial.loginMethod)
+        assertEquals(LoginMethod.Manual, partial.loginMethod)
         assertEquals("claude-opus-5-5", partial.model(BrainProvider.Claude))
+    }
+
+    @Test
+    fun aStoredLoginChoiceStaysAsStored_andNoChoiceIsManual() {
+        assertEquals(LoginMethod.LoginApp, BrainSettings.decode("""{"version":1,"loginMethod":"LoginApp"}""").loginMethod)
+        assertEquals(LoginMethod.Manual, BrainSettings.decode("""{"version":1,"loginMethod":"Manual"}""").loginMethod)
+        assertEquals(LoginMethod.Manual, BrainSettings.decode("""{"version":1,"provider":"Claude"}""").loginMethod)
+        assertEquals(LoginMethod.Manual, BrainSettings.decode(null).loginMethod)
     }
 
     @Test
