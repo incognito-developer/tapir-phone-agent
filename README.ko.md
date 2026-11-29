@@ -6,7 +6,17 @@ Tapir는 AI 모델이 휴대폰의 다른 앱을 대신 조작해 주는 안드�
 
 English: [README.md](README.md)
 
-<!-- 짧은 화면 녹화가 여기에 들어갑니다. -->
+<p align="center">
+  <img src="docs/images/demo.gif" width="300" alt="화면 녹화: 안부 문자를 보내 달라고 하자 Tapir가 자기 화면에서 메시지 앱을 열고, 인사말을 입력하고, 보내기 전에 묻고, 결과를 보고합니다">
+</p>
+
+<p align="center">
+  <img src="docs/images/screen-working.png" width="240" alt="Tapir가 가상 화면에서 메시지 앱을 조작하는 모습. 채팅 위 작은 창에 보입니다">
+  <img src="docs/images/screen-approval.png" width="240" alt="문자를 보내기 전에 화면 그림과 함께 승인을 묻는 Tapir">
+  <img src="docs/images/screen-report.png" width="240" alt="문자 전송이 실패했고 다시 보내지 않고 멈췄다고 보고하는 Tapir">
+</p>
+
+<p align="center"><sub>"안부 문자 보내 줘"라고 하자, Tapir가 자기 화면에서 메시지 앱을 조작하고, 인사말을 직접 쓰고, 보내기 전에 묻고, 결과를 보고합니다. 화면은 영어로 설정된 폰에서 가상의 번호로 녹화해서, 실제로 전송된 문자는 없습니다.</sub></p>
 
 > **상태: 실험 단계.** 지금까지 폰 한 대(안드로이드 16, One UI 8의 삼성 폰)에서만 써 봤습니다. 완성된 제품이 아니라 개인 프로젝트입니다. 폰을 조작하는 에이전트는 실수할 수 있으니, 써 보기 전에 [위험](#위험)을 읽어 주세요.
 

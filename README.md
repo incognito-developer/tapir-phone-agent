@@ -6,7 +6,17 @@ It runs on the phone alone. There is no PC, no companion server and no account w
 
 한국어 설명은 [README.ko.md](README.ko.md)에 있습니다.
 
-<!-- A short screen recording goes here. -->
+<p align="center">
+  <img src="docs/images/demo.gif" width="300" alt="Screen recording: asked to send a friendly hello text, Tapir opens Messages on its own screen, types a greeting, asks before sending, and reports back">
+</p>
+
+<p align="center">
+  <img src="docs/images/screen-working.png" width="240" alt="Tapir working in Messages on its virtual screen, shown in a small window over the chat">
+  <img src="docs/images/screen-approval.png" width="240" alt="Tapir asking for approval before sending the text, with a picture of the screen">
+  <img src="docs/images/screen-report.png" width="240" alt="Tapir reporting that the text failed to send and that it stopped without resending">
+</p>
+
+<p align="center"><sub>Asked to "send a friendly hello text", Tapir works in Messages on its own screen, writes the greeting, asks before sending, and reports back. Recorded with a fictional number, so nothing was delivered.</sub></p>
 
 > **Status: experimental.** Tapir has been used on one phone so far (a Samsung phone on Android 16, One UI 8). It is a personal project, not a finished product. An agent that operates your phone can make mistakes; read [Risks](#risks) before you try it.
 
