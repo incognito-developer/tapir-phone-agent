@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- TCP to the device's own pairing server and adbd on 127.0.0.1; also the loopback TLS self-test. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Pairing flow: foreground service whose notification takes the pairing code. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Runtime permission on API 33+; the host app must request it before starting pairing. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <service
+            android:name="app.tapir.agent.adb.AdbPairingService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Pairing this app with the device's own Wireless debugging service: the user types the pairing code shown in Settings into this service's notification while the Settings dialog stays open." />
+        </service>
+    </application>
+</manifest>

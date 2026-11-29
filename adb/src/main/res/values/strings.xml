@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Neutral placeholder strings for the pairing notification; the designer restyles these.
+     Every user-visible string of :adb lives here (English) and in values-ko (Korean). -->
+<resources>
+    <string name="tapir_adb_pairing_channel">Wireless debugging pairing</string>
+    <string name="tapir_adb_pairing_searching_title">Waiting for the pairing code dialog</string>
+    <string name="tapir_adb_pairing_searching_text">In Settings, open Developer options, Wireless debugging, Pair device with pairing code.</string>
+    <string name="tapir_adb_pairing_found_title">Pairing dialog found</string>
+    <string name="tapir_adb_pairing_found_text">Enter the 6-digit code shown in Settings.</string>
+    <string name="tapir_adb_pairing_enter_code">Enter code</string>
+    <string name="tapir_adb_pairing_code_hint">Pairing code</string>
+    <string name="tapir_adb_pairing_running_title">Pairing…</string>
+    <string name="tapir_adb_pairing_done_title">Paired</string>
+    <string name="tapir_adb_pairing_done_text">Wireless debugging pairing is complete.</string>
+    <string name="tapir_adb_pairing_failed_title">Pairing stopped</string>
+    <string name="tapir_adb_pairing_stop">Stop</string>
+
+    <!-- PairingProblem -->
+    <string name="tapir_adb_problem_wrong_code">Wrong code. Try again.</string>
+    <string name="tapir_adb_problem_dialog_closed">The pairing dialog was closed.</string>
+    <string name="tapir_adb_problem_no_dialog_yet">Open Pair device with pairing code first.</string>
+    <string name="tapir_adb_problem_invalid_code">The code can contain only letters and digits.</string>
+    <string name="tapir_adb_problem_wireless_debugging_off">Wireless debugging is off.</string>
+    <string name="tapir_adb_problem_connection_failed">Couldn\'t reach the pairing service.</string>
+    <string name="tapir_adb_problem_timed_out">Pairing wasn\'t completed in time.</string>
+    <string name="tapir_adb_problem_identity_unavailable">Couldn\'t create this app\'s debugging key.</string>
+    <string name="tapir_adb_problem_other">Pairing failed.</string>
+</resources>

@@ -1,0 +1,44 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+# Sandbox-local Gradle user home and Android user home (caches, proxy settings, debug keystore)
+.gradle-user/
+.android-user/
+
+# Local configuration
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android build outputs and signing material
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+keystore.properties
+output-metadata.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Logs
+*.log
+
+# Local tool configuration
+.claude/
+
+# Working notes that are not for publication (kept on disk only)
+store/play-submission.md
+store/test-checklist.md

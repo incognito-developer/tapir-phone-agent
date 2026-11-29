@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tapir_adb_pairing_channel">무선 디버깅 페어링</string>
+    <string name="tapir_adb_pairing_searching_title">페어링 코드 대화상자를 기다리는 중</string>
+    <string name="tapir_adb_pairing_searching_text">설정에서 개발자 옵션 &gt; 무선 디버깅 &gt; 페어링 코드로 기기 페어링을 여세요.</string>
+    <string name="tapir_adb_pairing_found_title">페어링 대화상자를 찾았습니다</string>
+    <string name="tapir_adb_pairing_found_text">설정에 표시된 6자리 코드를 입력하세요.</string>
+    <string name="tapir_adb_pairing_enter_code">코드 입력</string>
+    <string name="tapir_adb_pairing_code_hint">페어링 코드</string>
+    <string name="tapir_adb_pairing_running_title">페어링 중…</string>
+    <string name="tapir_adb_pairing_done_title">페어링됨</string>
+    <string name="tapir_adb_pairing_done_text">무선 디버깅 페어링을 마쳤습니다.</string>
+    <string name="tapir_adb_pairing_failed_title">페어링 중지됨</string>
+    <string name="tapir_adb_pairing_stop">중지</string>
+
+    <string name="tapir_adb_problem_wrong_code">코드가 맞지 않습니다. 다시 입력하세요.</string>
+    <string name="tapir_adb_problem_dialog_closed">페어링 대화상자가 닫혔습니다.</string>
+    <string name="tapir_adb_problem_no_dialog_yet">먼저 페어링 코드로 기기 페어링을 여세요.</string>
+    <string name="tapir_adb_problem_invalid_code">코드에는 문자와 숫자만 쓸 수 있습니다.</string>
+    <string name="tapir_adb_problem_wireless_debugging_off">무선 디버깅이 꺼져 있습니다.</string>
+    <string name="tapir_adb_problem_connection_failed">페어링 서비스에 연결할 수 없습니다.</string>
+    <string name="tapir_adb_problem_timed_out">제한 시간 안에 페어링하지 못했습니다.</string>
+    <string name="tapir_adb_problem_identity_unavailable">이 앱의 디버깅 키를 만들 수 없습니다.</string>
+    <string name="tapir_adb_problem_other">페어링하지 못했습니다.</string>
+</resources>

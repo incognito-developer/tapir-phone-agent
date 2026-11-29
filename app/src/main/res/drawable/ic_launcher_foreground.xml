@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher icon foreground: the same drawing as TapirMascot (ui/components/TapirMascot.kt).
+  The mascot's unit square is mapped to the 72dp circle the launcher shows (x' = 18 + 72 * x),
+  so the tapir sits on the disc exactly as it does in the app's top bar; every part stays
+  inside the 66dp safe zone. Colours: Ink #15171A, Paper #F4F2EC (ui/theme/Theme.kt).
+  Change this file and TapirMascot together.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Body: a pill, facing left. -->
+    <path
+        android:fillColor="#15171A"
+        android:pathData="M48.24,42.48H66.24A12.24,12.24 0,0 1,66.24 66.96H48.24A12.24,12.24 0,0 1,48.24 42.48Z" />
+    <!-- Saddle: the paper band over the back half, clipped to the body. -->
+    <group>
+        <clip-path android:pathData="M48.24,42.48H66.24A12.24,12.24 0,0 1,66.24 66.96H48.24A12.24,12.24 0,0 1,48.24 42.48Z" />
+        <path
+            android:fillColor="#F4F2EC"
+            android:pathData="M55.44,42.48H69.84V66.96H55.44Z" />
+    </group>
+    <!-- Outline keeps the saddle from dissolving into the background. -->
+    <path
+        android:pathData="M48.24,42.48H66.24A12.24,12.24 0,0 1,66.24 66.96H48.24A12.24,12.24 0,0 1,48.24 42.48Z"
+        android:strokeColor="#15171A"
+        android:strokeWidth="2.16" />
+    <!-- Snout: a short trunk curling down from the front. -->
+    <path
+        android:pathData="M40.32,51.84Q29.52,54 31.68,65.52"
+        android:strokeColor="#15171A"
+        android:strokeWidth="7.2"
+        android:strokeLineCap="round" />
+    <!-- Ear. -->
+    <path
+        android:fillColor="#15171A"
+        android:pathData="M42.84,42.12a3.96,3.96 0,1 1,7.92 0a3.96,3.96 0,1 1,-7.92 0z" />
+    <!-- Legs. -->
+    <path
+        android:pathData="M44.64,62.64V75.6M51.84,62.64V75.6M65.52,62.64V75.6M72.72,62.64V75.6"
+        android:strokeColor="#15171A"
+        android:strokeWidth="5.4"
+        android:strokeLineCap="round" />
+    <!-- Eye. -->
+    <path
+        android:fillColor="#F4F2EC"
+        android:pathData="M40.824,50.04a2.016,2.016 0,1 1,4.032 0a2.016,2.016 0,1 1,-4.032 0z" />
+</vector>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same drawing as TapirIcons.Screen (24-unit grid, 1.8 stroke, round ends), for notifications and PiP. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M9.4,3H14.6Q17,3 17,5.4V18.6Q17,21 14.6,21H9.4Q7,21 7,18.6V5.4Q7,3 9.4,3Z M11,18L13,18"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

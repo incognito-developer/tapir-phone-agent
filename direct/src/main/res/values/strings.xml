@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tapir_direct_service_label">Tapir direct control</string>
+    <string name="tapir_direct_service_description">Lets Tapir\'s agent operate apps on your real screen while you watch, only after you start a task in Tapir. Tapir shows a border and a stop button the whole time; touching the screen pauses it. It never acts on the lock screen, Settings, permission dialogs, installers or account and security screens, and it does not store anything it sees.</string>
+    <string name="tapir_direct_stop">Stop</string>
+</resources>

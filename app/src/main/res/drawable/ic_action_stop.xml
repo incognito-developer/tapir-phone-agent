@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same drawing as TapirIcons.Stop (24-unit grid, 1.8 stroke, round ends), for notifications and PiP. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M9.1,6.5H14.9Q17.5,6.5 17.5,9.1V14.9Q17.5,17.5 14.9,17.5H9.1Q6.5,17.5 6.5,14.9V9.1Q6.5,6.5 9.1,6.5Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

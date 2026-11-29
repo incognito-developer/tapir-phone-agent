@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="Tapir hand lab"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".LabActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Test target launched on the virtual display by the hand (which runs as shell, so the
+            activity has to be exported). Not a launcher entry; kept out of Recents.
+        -->
+        <activity
+            android:name=".DummyActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboardHidden|keyboard|navigation" />
+
+        <!-- Stand-in for a denied window (see DenyStandInActivity); started only on the virtual display. -->
+        <activity
+            android:name=".DenyStandInActivity"
+            android:exported="true"
+            android:excludeFromRecents="true" />
+
+        <!-- Test command channel for adb (LabCommandProvider accepts uid shell only). -->
+        <provider
+            android:name=".LabCommandProvider"
+            android:authorities="app.tapir.agent.lab.hand.labcmd"
+            android:exported="true" />
+
+        <!-- Runs under a separate, isolated uid: used to prove the hand rejects foreign callers. -->
+        <service
+            android:name=".ProbeService"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:process=":probe" />
+    </application>
+
+</manifest>

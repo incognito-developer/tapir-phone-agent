@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!--
+            Receives the shell-privileged hand's binder. It must be exported so the hand (uid shell)
+            can reach it; HandProvider.call accepts only uid 2000/0 carrying the current one-time
+            token and does nothing else.
+        -->
+        <provider
+            android:name="app.tapir.agent.hand.client.HandProvider"
+            android:authorities="${applicationId}.hand"
+            android:exported="true"
+            android:grantUriPermissions="false"
+            android:multiprocess="false" />
+    </application>
+
+</manifest>

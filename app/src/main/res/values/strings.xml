@@ -1,0 +1,691 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tapir</string>
+
+    <!-- Who is driving the agent's screen. Long form sits above the screen; short form in the pill. -->
+    <string name="screen_state_acting">Agent acting</string>
+    <string name="screen_state_idle">Standing by</string>
+    <string name="screen_state_user">You\'re in control</string>
+    <string name="screen_state_stopped">Stopped</string>
+    <string name="screen_state_acting_short">Acting</string>
+    <string name="screen_state_idle_short">Standing by</string>
+    <string name="screen_state_user_short">You</string>
+    <string name="screen_state_stopped_short">Stopped</string>
+    <string name="screen_pill">Screen · %1$s</string>
+    <string name="screen_pill_none">No screen</string>
+    <!-- Over the virtual screen while no app is on it: full agent screen; PiP window. -->
+    <string name="agent_screen_empty">No app is open right now. When Tapir opens one, it shows here.</string>
+    <string name="agent_screen_empty_short">No app open</string>
+
+    <string name="action_take_over">Take over</string>
+    <string name="action_hand_back">Hand back to agent</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_close">Close</string>
+    <string name="next_action">Next: %1$s</string>
+    <string name="blocked_forbidden_app">Can\'t see the screen: a %1$s window is on it</string>
+    <string name="blocked_forbidden_any">Can\'t see the screen: a forbidden app\'s window is on it</string>
+    <string name="blocked_unknown_window">Can\'t see the screen: an unidentified window is on it</string>
+    <string name="blocked_protected">Can\'t see the screen: the app protects it</string>
+    <string name="chat_blocked_forbidden_app">I can\'t see the screen: a window of %1$s is on it. That app is set to Forbidden, so I don\'t read or touch the screen while it\'s there.</string>
+    <string name="chat_blocked_forbidden_any">I can\'t see the screen: a window of an app I may not use is on it, so I don\'t read or touch the screen while it\'s there.</string>
+    <string name="chat_blocked_unknown_window">I can\'t see the screen: a window I can\'t identify is on it, so I don\'t read or touch it.</string>
+    <string name="chat_blocked_protected">I can\'t see the screen: this app protects it from screenshots.</string>
+    <string name="chat_blocked_small_hint">It\'s only a small window. To have me cover it and keep working, turn on “%1$s” in Settings › %2$s.</string>
+
+    <string name="input_placeholder">Ask Tapir to do something</string>
+    <string name="empty_title">What should I take care of?</string>
+    <string name="empty_body">Tapir works on its own screen while you keep using your phone.</string>
+
+    <string name="tab_chat">Chat</string>
+    <string name="tab_history">History</string>
+    <string name="tab_notifications">Notifications</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="cd_menu">Menu</string>
+    <string name="cd_send">Send</string>
+    <string name="cd_close_screen">Close agent screen</string>
+    <string name="cd_expand_chat">Open chat</string>
+    <string name="cd_collapse_chat">Minimize chat</string>
+    <string name="cd_open_tapir">Open Tapir</string>
+
+    <!-- Task card -->
+    <plurals name="task_steps">
+        <item quantity="one">%1$d step</item>
+        <item quantity="other">%1$d steps</item>
+    </plurals>
+
+    <!-- Floating chat (direct control) -->
+    <string name="floating_placeholder">Message Tapir</string>
+    <string name="floating_log_needs_answer">Needs your answer. Open the chat.</string>
+    <string name="floating_status_waiting">Waiting for your answer</string>
+    <string name="floating_show_conversation">Show the whole conversation</string>
+    <!-- The live log's waiting line while a hand-over waits; %1$s is the done button's label (handover_done). -->
+    <string name="floating_log_handover">Your turn. Tap \"%1$s\" when you have finished.</string>
+
+    <!-- Way of working -->
+    <string name="mode_title">How Tapir works</string>
+    <string name="mode_virtual_title">Virtual screen</string>
+    <string name="mode_virtual_body">Tapir works in the background while you use your phone. Needs Wi-Fi and Wireless debugging.</string>
+    <string name="mode_direct_title">Direct control</string>
+    <string name="mode_direct_body">Tapir operates your real screen. No Wi-Fi needed, but you can\'t use other apps meanwhile.</string>
+    <string name="mode_note">The way Tapir works changes only when you choose it.</string>
+    <!-- Agent-screen notification -->
+    <string name="notification_channel_screen">Agent screen</string>
+    <string name="notification_channel_screen_description">Shown while Tapir\'s agent screen or direct control is running</string>
+    <string name="notification_title">Tapir agent screen</string>
+    <string name="notification_status">%1$s · %2$s</string>
+
+    <!-- Setup card -->
+    <string name="setup_notifications_title">Allow notifications</string>
+    <string name="setup_notifications_body">Tapir takes the pairing code in a notification, and a notification shows whenever its agent screen is running.</string>
+    <string name="setup_notifications_allow">Allow</string>
+    <string name="setup_wireless_title">Turn on Wireless debugging</string>
+    <string name="setup_wireless_body">Tapir connects to your phone through its own Wireless debugging, without a computer. Turn it on in Developer options. Tapir never changes this setting for you.</string>
+    <string name="setup_wireless_note">Wireless debugging needs Wi-Fi.</string>
+    <string name="setup_developer_options_body">Developer options are hidden on this phone. In Settings, open About phone and tap Build number 7 times (on Galaxy phones it\'s under Software information). Then turn on Wireless debugging in Developer options.</string>
+    <string name="setup_open_developer_options">Open Developer options</string>
+    <string name="setup_open_developer_options_short">Developer options</string>
+    <string name="setup_open_about_phone">Open About phone</string>
+    <string name="setup_pair_title">Pair Tapir with this phone</string>
+    <string name="setup_pair_body">This is needed once. Tap Start pairing, then in Wireless debugging tap Pair device with pairing code and type the 6-digit code into Tapir\'s notification.</string>
+    <string name="setup_pair_again_title">Pair again</string>
+    <string name="setup_pair_again_body">Your phone no longer recognizes Tapir. This happens after about a week without connecting, or when the pairing is removed. Pairing again takes a minute.</string>
+    <string name="setup_pair_timed_out_body">Pairing stopped before it finished. Start again and keep the pairing code dialog open until Tapir confirms.</string>
+    <string name="setup_start_pairing">Start pairing</string>
+    <string name="setup_pairing_title">Pairing</string>
+    <string name="setup_pairing_waiting_dialog">In Wireless debugging, tap Pair device with pairing code.</string>
+    <string name="setup_pairing_waiting_code">Type the 6-digit code from Settings into Tapir\'s notification. Keep the code dialog open.</string>
+    <string name="setup_pairing_exchanging">Checking the code</string>
+    <string name="setup_pairing_failed_attempt">That code didn\'t work. Check it and try again.</string>
+    <string name="setup_open_wireless_debugging">Open Wireless debugging</string>
+    <string name="setup_cancel">Cancel</string>
+    <string name="setup_connect_title">Connect to your phone</string>
+    <string name="setup_connect_body">Tapir is paired. Connect to start its helper.</string>
+    <string name="setup_connect">Connect</string>
+    <string name="setup_working_checking">Checking setup</string>
+    <string name="setup_working_connecting">Connecting to your phone</string>
+    <string name="setup_working_starting">Starting Tapir\'s helper</string>
+    <string name="setup_working_body">This takes a few seconds.</string>
+    <string name="setup_error_hand_lost_title">Connection ended</string>
+    <string name="setup_error_hand_lost_body">The connection to your phone ended, so the agent screen closed. This happens when Wireless debugging restarts or turns off.</string>
+    <string name="setup_error_connect_title">Couldn\'t connect</string>
+    <string name="setup_error_connect_body">Tapir couldn\'t connect to Wireless debugging. Check that it\'s on, then try again.</string>
+    <string name="setup_error_timeout_body">Wireless debugging didn\'t answer in time. Try again.</string>
+    <string name="setup_error_not_found_title">Wireless debugging not found</string>
+    <string name="setup_error_not_found_body">Check that Wireless debugging is on and that your phone is on Wi-Fi.</string>
+    <string name="setup_error_hand_start_title">Tapir\'s helper didn\'t start</string>
+    <string name="setup_error_hand_start_body">Tapir connected, but its helper didn\'t start. Try again.</string>
+    <string name="setup_error_identity_title">Tapir\'s key is unavailable</string>
+    <string name="setup_error_identity_body">Tapir couldn\'t create or read its pairing key on this phone.</string>
+    <string name="setup_error_unsupported_title">Not supported</string>
+    <string name="setup_error_unsupported_body">This Android version can\'t pair with Wireless debugging.</string>
+    <string name="setup_error_unexpected_title">Something went wrong</string>
+    <string name="setup_error_unexpected_body">Try again. If it keeps happening, restart Tapir.</string>
+    <string name="setup_try_again">Try again</string>
+    <string name="setup_reconnect">Reconnect</string>
+
+
+    <!-- Conversation notes -->
+    <string name="chat_screen_stopped">The agent screen is stopped.</string>
+    <string name="chat_screen_lost_hand">The agent screen closed because the connection to your phone ended.</string>
+    <string name="chat_screen_lost">The agent screen closed.</string>
+    <string name="chat_agent_error">Something went wrong. Try again.</string>
+
+    <!-- Why something was not done (both ways of working) -->
+    <string name="problem_no_screen">I don\'t have a screen to work on yet.</string>
+    <string name="problem_screen_gone">The screen I was working on closed before I could finish.</string>
+    <string name="problem_user_in_control">You\'re in control of the agent screen. Hand it back to me first.</string>
+    <string name="problem_paused">%1$s. Send me a message when you want me to continue.</string>
+    <string name="problem_screen_off">The screen is off, so I paused. Turn it on and send me a message to continue.</string>
+    <string name="problem_locked">Your phone is locked, so I paused. Unlock it and send me a message to continue.</string>
+    <string name="problem_service_not_running">Tapir\'s accessibility service isn\'t running. You can check it in Accessibility settings.</string>
+    <string name="problem_overlay_not_shown">I couldn\'t show the border and the Stop button, so I didn\'t do anything.</string>
+    <string name="problem_session_conflict">Another direct control session is already open.</string>
+    <string name="problem_waiting_for_typing">You\'re typing in the chat, so I\'m waiting before I touch the screen.</string>
+    <string name="problem_protected_screen">I don\'t read or touch this screen (%1$s).</string>
+    <string name="problem_unknown_screen">I can\'t identify the app window in front, so I didn\'t read or touch it. Give it a moment and try again, or tell me what\'s on the screen.</string>
+    <string name="problem_protected_app">I don\'t open that app (%1$s).</string>
+    <string name="problem_protected_target">I don\'t touch that part of the screen (%1$s).</string>
+    <string name="problem_nothing_there">There\'s nothing to tap there.</string>
+    <string name="problem_off_screen">That\'s outside the screen.</string>
+    <string name="problem_screen_changed">The screen changed since I last looked, so I need to look again.</string>
+    <string name="problem_no_such_element">That item isn\'t on the screen.</string>
+    <string name="problem_element_changed">That item moved or changed, so I need to look again.</string>
+    <string name="problem_no_focused_field">No text field is selected.</string>
+    <string name="problem_not_editable">That field can\'t be edited.</string>
+    <string name="problem_field_rejected_text">The field didn\'t accept the text.</string>
+    <string name="problem_password_insert">I can\'t add to a password field, only replace what\'s in it.</string>
+    <string name="problem_action_unsupported">That item doesn\'t support this.</string>
+    <string name="problem_text_not_typeable">I can\'t type these characters on the agent screen yet.</string>
+    <string name="problem_screen_reading_busy">Another tool is reading the agent screen right now, so I can\'t look at it. Try again in a moment.</string>
+    <string name="problem_screen_reading_unavailable">I can\'t read the agent screen right now.</string>
+    <string name="problem_own_app">I don\'t open Tapir itself.</string>
+    <string name="problem_not_launchable">That app can\'t be opened from its launcher icon.</string>
+    <string name="problem_launch_refused">That app is open on the phone\'s screen, so I can\'t open it on the agent screen. Close it from Recents and try again.</string>
+    <string name="problem_launch_failed">Something went wrong while opening that app.</string>
+    <string name="problem_secure_content">This app hides its screen from screenshots, so I can\'t see it.</string>
+    <string name="problem_capture_failed">I couldn\'t take a picture of the screen.</string>
+    <string name="problem_gesture_rejected">The phone didn\'t accept the touch.</string>
+    <string name="problem_action_failed">That didn\'t work.</string>
+    <string name="problem_invalid_request">That request doesn\'t fit what\'s on screen.</string>
+    <string name="problem_not_available">I can\'t do that in this way of working yet.</string>
+    <string name="problem_failed">Something went wrong.</string>
+
+    <!-- Protected areas (filled into the problem sentences above) -->
+    <string name="area_permissions">permission requests</string>
+    <string name="area_installer">app installation</string>
+    <string name="area_app_store">app stores</string>
+    <string name="area_settings">Settings</string>
+    <string name="area_accessibility">accessibility settings</string>
+    <string name="area_security">security and screen lock</string>
+    <string name="area_device_admin">device administration</string>
+    <string name="area_accounts">accounts and passwords</string>
+    <string name="area_system_ui">system screens</string>
+    <string name="area_system_dialog">system dialogs</string>
+    <string name="area_tapir">Tapir itself</string>
+    <string name="area_sensitive">sensitive apps</string>
+    <string name="area_excluded">apps you excluded</string>
+
+    <!-- Why direct control paused -->
+    <string name="pause_your_touch">Paused because you touched the screen</string>
+    <string name="pause_other_input">Paused because another app sent input</string>
+    <string name="pause_interrupted">Paused because my touch was interrupted</string>
+    <string name="pause_screen_off">Paused because the screen turned off</string>
+    <string name="pause_locked">Paused because the phone is locked</string>
+    <string name="pause_service_interrupted">Paused because Android interrupted Tapir</string>
+    <string name="pause_requested">Paused</string>
+    <string name="pause_tapir_opened">Paused because you opened Tapir</string>
+
+    <!-- Direct control notification -->
+    <string name="notification_title_direct">Tapir is using your screen</string>
+
+    <!-- Conversation notes: direct control and the way of working -->
+    <string name="chat_direct_stopped">Direct control ended.</string>
+    <string name="chat_direct_service_lost">Direct control ended because Tapir\'s accessibility service stopped.</string>
+    <string name="chat_direct_overlay_failed">Direct control ended because the border and the Stop button couldn\'t stay on screen.</string>
+    <string name="chat_direct_idle">Direct control ended because there was nothing left to do. Ask me again anytime.</string>
+    <string name="chat_direct_mode_changed">Direct control ended because you switched to the virtual screen.</string>
+    <string name="chat_screen_mode_changed">The agent screen closed because you switched to direct control.</string>
+    <string name="chat_suggest_direct">Direct control could work right now. I would use your real screen while I work. Switch?</string>
+    <string name="chat_suggest_virtual">The virtual screen could work right now. I would work in the background. Switch?</string>
+    <string name="chat_suggest_direct_accept">Use direct control</string>
+    <string name="chat_suggest_virtual_accept">Use virtual screen</string>
+    <string name="chat_suggest_decline">Not now</string>
+    <string name="chat_switched_direct">Switched to direct control. Ask me again when you\'re ready.</string>
+    <string name="chat_switched_virtual">Switched to the virtual screen. Ask me again when you\'re ready.</string>
+
+    <!-- Setup card: direct control -->
+    <string name="setup_notifications_body_direct">A notification shows while Tapir is using your screen, with a Stop button.</string>
+    <string name="setup_accessibility_title">Turn on Tapir in Accessibility</string>
+    <string name="setup_accessibility_body">Direct control works through Tapir\'s accessibility service. In Accessibility settings, open Tapir and turn it on. Only you can change this setting.</string>
+    <string name="setup_open_accessibility">Open accessibility settings</string>
+    <string name="setup_accessibility_not_running_title">Tapir\'s service isn\'t running</string>
+    <string name="setup_accessibility_not_running_body">It\'s on in Settings, but Android hasn\'t started it yet. Turning it off and on again usually helps.</string>
+
+    <!-- Status tags of the two ways of working -->
+    <string name="mode_status_ready">Ready</string>
+    <string name="mode_status_resting">Ready, connects when needed</string>
+    <string name="mode_status_in_use">In use</string>
+    <string name="mode_status_checking">Checking</string>
+    <string name="mode_status_connecting">Connecting</string>
+    <string name="mode_status_needs_notifications">Needs notifications</string>
+    <string name="mode_status_needs_wireless">Needs Wireless debugging</string>
+    <string name="mode_status_needs_pairing">Needs pairing</string>
+    <string name="mode_status_pairing">Pairing</string>
+    <string name="mode_status_needs_connect">Paired, not connected</string>
+    <string name="mode_status_needs_accessibility">Needs accessibility permission</string>
+    <string name="mode_status_accessibility_not_running">Accessibility service not running</string>
+    <string name="mode_status_error">Not working, see Chat</string>
+
+    <!-- Settings tab -->
+    <string name="settings_accessibility_title">Accessibility settings</string>
+    <string name="settings_accessibility_body">Where you turn Tapir\'s direct control on or off.</string>
+    <string name="settings_forget_title">Forget pairing</string>
+    <string name="settings_forget_body">Deletes Tapir\'s key. To use the virtual screen again, you pair again.</string>
+    <string name="settings_forget_confirm_title">Forget pairing?</string>
+    <string name="settings_forget_confirm_body">Tapir disconnects and deletes its key. The virtual screen works again only after you pair again in Wireless debugging.</string>
+    <string name="settings_forget_confirm">Forget</string>
+
+    <!-- History and Notifications sections -->
+    <string name="history_empty_title">No conversations yet</string>
+    <string name="history_empty_body">Your conversations appear here. Tap one to open it and carry on.</string>
+    <string name="notifications_empty_title">No notifications</string>
+    <string name="notifications_empty_body">Tapir has nothing for you here yet.</string>
+
+    <!-- Agent cards in the conversation -->
+    <string name="thought_label">Reasoning</string>
+    <string name="confirm_label">Needs your OK</string>
+    <string name="confirm_approve">Approve</string>
+    <string name="confirm_approve_task">Approve for this task</string>
+    <string name="confirm_approved_task">Approved for this task</string>
+    <string name="confirm_task_note">I won\'t ask again in %1$s until this task ends. I\'ll still ask every time for steps like paying or sending money.</string>
+    <string name="confirm_deny">Don\'t</string>
+    <string name="confirm_approved">Approved</string>
+    <string name="confirm_denied">Not approved</string>
+    <string name="confirm_target_description">What Tapir is about to tap</string>
+    <string name="close_on_phone_question">%1$s is open on the phone\'s screen. Close it there and open it on the agent screen?</string>
+    <string name="close_on_phone_in_front">You\'re using it on the phone\'s screen right now.</string>
+    <string name="close_on_phone_detail">It closes the way swiping it away in Recents does; the app isn\'t force-stopped.</string>
+    <string name="close_on_phone_approve">Close and open</string>
+    <string name="close_on_phone_deny">Cancel</string>
+    <string name="close_on_phone_failed">I couldn\'t close %1$s on the phone\'s screen. Close it from Recents (swipe it away), then ask me to try again.</string>
+    <string name="handover_label">Your turn</string>
+    <string name="handover_privacy">While the screen is yours, Tapir does not capture or send it.</string>
+    <string name="handover_open">Open screen</string>
+    <string name="handover_done">I\'m done</string>
+    <string name="handover_done_label">Done by you</string>
+    <string name="cd_back">Back</string>
+
+    <!-- Settings: model connection -->
+    <string name="brain_title">Model</string>
+    <string name="brain_claude_title">Claude</string>
+    <string name="brain_claude_body">Anthropic\'s Claude, with your own API key.</string>
+    <string name="brain_openai_title">OpenAI</string>
+    <string name="brain_openai_body">OpenAI\'s models, with your own API key.</string>
+    <string name="brain_gemini_title">Gemini</string>
+    <string name="brain_gemini_body">Google\'s Gemini models, with your own API key.</string>
+    <string name="brain_compatible_title">OpenAI-compatible server</string>
+    <string name="brain_compatible_body">Your own server or another service that speaks the OpenAI API format. You give its address.</string>
+    <string name="brain_key_label_optional">API key (if the server needs one)</string>
+    <string name="brain_address_label">Server address</string>
+    <string name="brain_address_placeholder">https://example.com/v1</string>
+    <string name="brain_key_label">API key</string>
+    <string name="brain_key_placeholder">Paste your key</string>
+    <string name="brain_key_saved">Key saved</string>
+    <string name="brain_key_saved_tail">Key saved ····%1$s</string>
+    <string name="brain_key_forget">Remove</string>
+    <string name="brain_key_note">The key is stored encrypted on this phone and is sent only to the server above.</string>
+    <string name="brain_save">Save</string>
+    <string name="brain_model_label">Model</string>
+    <string name="brain_model_placeholder">Model name</string>
+    <string name="brain_model_none">Choose a model</string>
+    <string name="brain_models_loading">Getting the model list</string>
+    <string name="brain_reasoning_label">Reasoning</string>
+    <string name="brain_check">Check connection</string>
+    <string name="brain_check_checking">Checking</string>
+    <string name="brain_check_ok">Connected</string>
+    <string name="brain_check_failed">Couldn\'t connect</string>
+    <string name="brain_privacy_note">Pictures of the agent screen are sent to this server so the model can see it. How long they are kept follows your account with that service. Nothing is sent while the screen is yours or in apps you have forbidden.</string>
+
+    <!-- Settings: what the agent may do in each app -->
+    <string name="levels_title">Apps</string>
+    <string name="levels_body">Choose how far Tapir may go in each app.</string>
+    <string name="levels_note">Apps you haven\'t decided on are asked about first. System settings, installers, app stores, the permission controller, device-admin and financial apps start as forbidden; you can change them. Tapir itself is always off limits.</string>
+    <string name="levels_search">Search apps</string>
+    <string name="levels_small_windows_title">Work around small windows of forbidden apps</string>
+    <string name="levels_small_windows_body">Some forbidden apps keep a small handle or button on other screens (for example a wallet handle on the home screen). When on, Tapir covers that area, never touches it and keeps working on the real screen. When off, Tapir stops whenever such a window is on screen.</string>
+    <string name="levels_no_match">No app with that name.</string>
+    <string name="level_allowed">Allowed</string>
+    <string name="level_allowed_body">Tapir works here without asking.</string>
+    <string name="level_extra">Confirm taps</string>
+    <string name="level_extra_body">Tapir asks before every tap.</string>
+    <string name="level_ask">Ask first</string>
+    <string name="level_ask_body">Tapir asks before it uses this app.</string>
+    <string name="level_forbidden">Forbidden</string>
+    <string name="level_forbidden_body">Tapir never works here.</string>
+    <string name="level_locked">Always forbidden</string>
+    <string name="level_starts_forbidden">Forbidden until you change it</string>
+    <string name="levels_raise_settings">Tapir will be able to act here and change system settings.</string>
+    <string name="levels_raise_installs">Tapir will be able to act here and install or remove apps.</string>
+    <string name="levels_raise_system">Tapir will be able to act in this system app, which can change how your phone works.</string>
+    <string name="levels_raise_finance">Tapir will be able to act in this financial app.</string>
+    <string name="levels_raise_still_asks">Risky actions such as paying, sending, deleting, installing or granting permissions still ask you first.</string>
+    <string name="levels_raise_allow">Allow</string>
+
+    <!-- Settings: logging in -->
+    <string name="login_title">Logging in</string>
+    <string name="login_app_title">Fill with my login app</string>
+    <string name="login_app_body">Samsung Pass or your password manager fills it; you confirm with your fingerprint.</string>
+    <string name="login_manual_title">I type it myself</string>
+    <string name="login_manual_body">Tapir hands you the screen and you type.</string>
+    <string name="login_note">Tapir keeps no passwords, and typing into a field marked as a password is blocked. When the model recognises a login step, Tapir hands the screen to you. If your login app has nothing saved for a site, type it yourself; save it in your login app to have it filled next time.</string>
+
+    <!-- Settings: why direct control needs the accessibility permission -->
+    <string name="a11y_why_title">Why direct control needs accessibility</string>
+    <string name="a11y_why_lead">In direct control Tapir presses and reads your real screen for you. On Android the accessibility service is the only official way for one app to operate another.</string>
+    <string name="a11y_used_title">What it is used for</string>
+    <string-array name="a11y_used">
+        <item>Tapping, swiping and typing on the screen during a task you gave.</item>
+        <item>Taking a picture of the screen so the model can see what to do next.</item>
+        <item>Noticing when you touch the screen, so Tapir stops at once.</item>
+        <item>Showing the floating chat on top of other apps.</item>
+    </string-array>
+    <string name="a11y_never_title">What it is never used for</string>
+    <string-array name="a11y_never">
+        <item>Nothing is read or pressed when no task is running.</item>
+        <item>Typing into fields marked as passwords is blocked; login, one-time-code and card steps that Tapir recognises are handed to you.</item>
+        <item>It does not work in apps that are forbidden (system settings, installers and financial apps start that way) or in Tapir itself.</item>
+        <item>The virtual screen does not use this permission at all.</item>
+    </string-array>
+    <string name="a11y_off_title">Turning it off</string>
+    <string-array name="a11y_off">
+        <item>In Settings, open Accessibility and find Tapir among the installed or downloaded apps (the names differ by phone). Only you can turn it on or off.</item>
+        <item>With it off, only direct control stops working.</item>
+    </string-array>
+
+    <!-- Settings: on-device models -->
+    <string name="brain_local_title">On this phone</string>
+    <string name="brain_local_body">A model file runs on the phone itself. No key, no network once it is downloaded. It needs a phone with a lot of free memory (the model alone uses about 5 GB), is much slower and less accurate than the API choices, and Android may close Tapir when another large app opens.</string>
+    <string name="brain_local_privacy_note">With an on-device model the screen never leaves this phone.</string>
+    <string name="local_in_use">Chosen</string>
+    <string name="local_in_memory">In memory</string>
+    <string name="local_use">Use this</string>
+    <string name="local_download">Download</string>
+    <string name="local_delete">Delete</string>
+    <string name="local_delete_confirm">Deletes the file from this phone. You can download it again later.</string>
+    <string name="local_unload">Free memory</string>
+    <string name="local_transferring">Working</string>
+    <string name="local_fit_comfortable">Fits this phone\'s memory.</string>
+    <string name="local_fit_tight">Tight on this phone: while it is loaded, Android may close it or the app it is working in.</string>
+    <string name="local_fit_not_advised">Not advised on this phone: there is not enough memory.</string>
+    <string name="local_add_title">Add a model</string>
+    <string name="local_add_body">A Hugging Face repository or file address, or a .litertlm file already on this phone.</string>
+    <string name="local_add_placeholder">owner/repository or https://…</string>
+    <string name="local_add_address">Add address</string>
+    <string name="local_add_file">Choose file</string>
+    <string name="local_memory_note">A loaded model stays in memory until a few minutes after the task ends. On phones with 8 GB or less, opening a large app while it is loaded can close the model.</string>
+    <!-- Tasks run by the pilot -->
+    <string name="chat_task_continue">Continue</string>
+    <string name="chat_task_stop">Stop task</string>
+    <!-- Going back from Tapir's screen to the app the task works in did not work. -->
+    <string name="chat_return_failed_app">I couldn\'t bring %1$s back to the front, so the task stays paused. Open it, then tap Continue.</string>
+    <string name="chat_return_failed">I couldn\'t bring the app back to the front, so the task stays paused. Open it, then tap Continue.</string>
+    <string name="chat_hand_back">I\'m done, continue</string>
+    <string name="access_question">May I use %1$s?</string>
+    <string name="access_once">This task</string>
+    <string name="access_conversation">This chat</string>
+    <string name="access_always">Always</string>
+    <string name="access_no">No</string>
+    <string name="confirm_reason_flagged">The model marked this step as risky.</string>
+    <string name="confirm_reason_wording">It looks like it pays, sends, deletes or confirms something.</string>
+    <string name="confirm_reason_extra">You asked to approve every tap in %1$s.</string>
+    <string name="confirm_reason_extra_any">You asked to approve every tap in this app.</string>
+    <string name="handover_title_requested">Your turn</string>
+    <string name="handover_title_forbidden">%1$s is off limits for Tapir</string>
+    <string name="handover_body_secret_step">This looks like a sign-in, password or code step. Please do this part yourself, then tap I\'m done.</string>
+    <string name="handover_body_forbidden">You can do this part in %1$s yourself.</string>
+    <string name="handover_login_app">If this is a login, let your login app fill it in.</string>
+    <string name="handover_login_manual">If this is a login, type it in yourself.</string>
+    <string name="handover_how_virtual">Open the screen to do it. Tap I\'m done when you have finished.</string>
+    <string name="handover_how_direct">The screen is yours now and Tapir waits. Tap I\'m done when you have finished.</string>
+    <!-- Direct control's live log: why Tapir handed the screen over at a sign-in, password or code step. -->
+    <string name="handover_reason_secret_step">This looks like a sign-in, password or code step.</string>
+    <string name="usage_tokens">%1$s tokens</string>
+    <string name="usage_tokens_cost">%1$s tokens · about $%2$s (estimate)</string>
+    <string name="pause_auth">The model service didn\'t accept the API key. Check the key in Settings, then tap Continue.</string>
+    <string name="pause_rate_limited">The model service is getting too many requests from this key. Wait a minute, then tap Continue.</string>
+    <string name="pause_overloaded">The model service is busy right now. Tap Continue in a little while.</string>
+    <string name="pause_network">I couldn\'t reach the model service. Check the internet connection, then tap Continue.</string>
+    <string name="pause_bad_request">The model service rejected the request. Check the model and server in Settings, then tap Continue.</string>
+    <string name="pause_context">This task no longer fits in the model\'s memory. Stop it and ask again in a shorter way, or choose a model with more room in Settings.</string>
+    <string name="pause_cancelled">The model call was interrupted. Tap Continue to try again.</string>
+    <string name="pause_quota">Your account with the model service has no credit or quota left. Check it with the provider, then tap Continue.</string>
+    <string name="pause_model_unavailable">The chosen model isn\'t available. Choose another model in Settings, then tap Continue.</string>
+    <string name="pause_not_configured">No model is set up yet. Choose one in Settings under Model, then tap Continue.</string>
+    <string name="pause_steps">I\'ve taken many steps on this task, so I paused to check with you. Tap Continue to keep going.</string>
+    <string name="pause_time">This task has been running for a long time, so I paused. Tap Continue to keep going.</string>
+    <string name="pause_failures">Several steps in a row didn\'t work, so I paused. Tap Continue to try again, or tell me what to do differently.</string>
+    <string name="pause_budget">This task used up its token budget, so I paused. Tap Continue to keep going.</string>
+    <string name="pause_service_detail">Details from the service: %1$s</string>
+    <string name="pause_repeating">I kept doing the same thing without any effect, so I paused. Tell me what to do differently, or tap Continue.</string>
+    <string name="pause_screen_turning">The screen kept turning, so I paused. If it turns between my look and my tap, I could tap the wrong place. Keep the phone in one position, then tap Continue.</string>
+    <string name="pause_screen_turning_virtual">The app\'s screen kept turning, so I paused. If it turns between my look and my tap, I could tap the wrong place. Open the agent screen to check the app, then tap Continue.</string>
+    <string name="pause_no_action">I didn\'t find a next step. Tell me how to go on, or tap Continue.</string>
+    <string name="pause_refused">The model declined to go on with this task. Change the request, or tap Continue to ask it again.</string>
+    <string name="pause_secret_step">This still looks like a sign-in, password or code step, which Tapir never does, so I paused. Do that part yourself on the screen, then tap Continue.</string>
+    <string name="pause_screen_gone">The agent screen closed, so I paused. Tap Continue to open it again and go on.</string>
+    <string name="pause_task_interrupted">Tapir was closed while it was working on a task. Tap Continue to pick it up again.</string>
+    <string name="pause_not_set_up">Tapir isn\'t connected to your phone yet. Finish the step above, then tap Continue.</string>
+    <string name="pause_not_set_up_direct">Direct control isn\'t set up yet. Finish the step above, then tap Continue.</string>
+    <string name="pause_screen_failed">I couldn\'t open the agent screen. Tap Continue to try again.</string>
+    <string name="pause_screen_failed_direct">I couldn\'t start direct control. Tap Continue to try again.</string>
+
+    <!-- Settings: connecting a model -->
+    <string name="brain_address_cleartext">Not encrypted: anyone on this network can read what is sent, including screenshots and the key.</string>
+    <string name="url_empty">Enter the server address.</string>
+    <string name="url_characters">The address can\'t contain spaces.</string>
+    <string name="url_malformed">This doesn\'t look like a web address.</string>
+    <string name="url_scheme">Start the address with https://</string>
+    <string name="url_user_info">Leave the user name and password out of the address.</string>
+    <string name="url_query">Leave ? and # out of the address.</string>
+    <string name="url_no_host">The address has no valid server name.</string>
+    <string name="url_host">The server name in the address isn\'t valid.</string>
+    <string name="url_port">The port number isn\'t valid.</string>
+    <string name="url_https_only">Only https:// addresses are allowed.</string>
+    <string name="url_cleartext_private">http:// only works for this phone or a private address such as 192.168.x.x. Use https:// for anything else.</string>
+    <string name="brain_check_no_key">Save your key first.</string>
+    <string name="brain_check_no_model">Choose a model first.</string>
+    <string name="brain_check_no_address">Save the server address first.</string>
+    <string name="brain_check_key_rejected">The key wasn\'t accepted.</string>
+    <string name="brain_check_unreachable">Couldn\'t reach the server.</string>
+    <string name="brain_check_model_unknown">This model isn\'t available with this key.</string>
+    <string name="brain_check_quota">The account has no credit or quota left.</string>
+    <string name="brain_check_rate">Too many requests right now. Try again shortly.</string>
+    <string name="levels_summary">%1$d allowed · %2$d confirm taps · %3$d ask first · %4$d forbidden</string>
+    <string name="local_reasoning_on">On</string>
+    <string name="local_reasoning_off">Off</string>
+    <string name="local_storage">Models %1$s · %2$s free</string>
+    <string name="local_verified">checked</string>
+    <string name="local_hub_matched">matches Hugging Face</string>
+    <string name="local_unverified">not verified</string>
+    <string name="local_problem_network">No connection. Try again when you\'re online.</string>
+    <string name="local_problem_metered">You\'re on a metered connection such as mobile data. Tap Download again to download anyway.</string>
+    <string name="local_problem_space">There isn\'t enough free space on this phone.</string>
+    <string name="local_problem_corrupt">The download was damaged. Delete it and download again.</string>
+    <string name="local_problem_not_found">Nothing was found at that address.</string>
+    <string name="local_problem_access">This model needs you to accept its terms on Hugging Face, so Tapir can\'t download it.</string>
+    <string name="local_problem_format">This isn\'t a model file Tapir can run (.litertlm).</string>
+    <string name="local_problem_too_large">This file is too large.</string>
+    <string name="local_problem_address">Tapir can\'t use this address. Use owner/repository or an https:// address.</string>
+    <string name="local_problem_present">This model is already in the list.</string>
+    <string name="local_problem_unreadable">Tapir couldn\'t read that file.</string>
+    <string name="local_problem_background">Android didn\'t let the transfer start. Open Tapir and try again.</string>
+    <string name="local_problem_busy">Another download is running. Wait for it or cancel it.</string>
+    <string name="local_problem_generic">That didn\'t work. Try again.</string>
+    <string name="local_add_several">This repository has several model files. Paste the address of the one you want.</string>
+    <string name="local_add_none">There is no .litertlm model file at that address.</string>
+    <string name="notification_title_task">Tapir is working</string>
+    <string name="notification_task_text">Working on your request.</string>
+
+    <!-- Settings: on-device model marker -->
+    <string name="brain_labs_tag">Labs</string>
+
+    <!-- Settings: token budget per task (brain section) -->
+    <string name="budget_title">Token budget per task</string>
+    <string name="budget_body">The most tokens one task may use; when it is reached the task pauses, and Continue gives it the same budget again.</string>
+    <string name="budget_500k">500k</string>
+    <string name="budget_1m">1M</string>
+    <string name="budget_3m">3M</string>
+    <string name="budget_none">No limit</string>
+    <string name="budget_tokens_suffix">tokens</string>
+    <string name="budget_words">%1$s tokens</string>
+    <string name="budget_words_about">About %1$s tokens</string>
+    <string name="budget_low_warning">A step with two screenshots can use more than this; the task may pause right away.</string>
+
+    <!-- Settings: deleting the conversation and the local task records -->
+    <string name="data_delete_title">Delete all conversations and records</string>
+    <string name="data_delete_body">Removes every conversation, what Tapir remembers of them, saved tasks, %1$s and the notifications. The usage counted for your limits stays. All of it is kept only on this phone.</string>
+    <plurals name="data_task_records">
+        <item quantity="one">%d task record</item>
+        <item quantity="other">%d task records</item>
+    </plurals>
+    <string name="data_delete_confirm_title">Delete all conversations and records?</string>
+    <string name="data_delete_confirm_body">This can\'t be undone.</string>
+    <string name="data_delete_confirm">Delete</string>
+    <string name="data_delete_busy">A task is running or paused. Tap Stop task first, then delete.</string>
+
+    <!-- Settings: verifying the key (or the compatible server) before the model can be chosen -->
+    <string name="brain_access_checking_key">Checking the key…</string>
+    <string name="brain_access_checking_server">Checking the server…</string>
+    <string name="brain_access_key_ok">Key verified</string>
+    <string name="brain_access_server_ok">The server answered</string>
+    <string name="brain_access_key_rejected">The key was not accepted. Check it or save a new one.</string>
+    <string name="brain_key_unreadable">Tapir couldn\'t read the saved key. Delete it and save it again.</string>
+    <string name="brain_access_no_permission">This key is not allowed to list the models.</string>
+    <string name="brain_access_unreachable">Can\'t reach the server. Check the internet connection.</string>
+    <string name="brain_access_limited">Too many requests, or no credit left. Try again later.</string>
+    <string name="brain_access_server_error">The server had a problem. Try again later.</string>
+    <string name="brain_access_failed">Couldn\'t verify it. Try again.</string>
+    <string name="brain_model_locked">Available once the key is verified.</string>
+    <string name="brain_model_locked_server">Available once the server answers.</string>
+    <string name="brain_models_no_list">This server does not offer a model list — type the model name.</string>
+    <string name="brain_model_type_instead">Type a name instead</string>
+    <string name="brain_model_pick_instead">Choose from the list</string>
+
+    <!-- Menu (top left) -->
+    <plurals name="cd_menu_unread">
+        <item quantity="one">Menu, %d unread notification</item>
+        <item quantity="other">Menu, %d unread notifications</item>
+    </plurals>
+    <plurals name="cd_unread_count">
+        <item quantity="one">%d unread</item>
+        <item quantity="other">%d unread</item>
+    </plurals>
+
+    <!-- History: one row per past task -->
+    <string name="history_untitled">Task</string>
+    <string name="new_conversation">New conversation</string>
+    <string name="conversation_untitled">Conversation</string>
+    <string name="conversation_current">Open now</string>
+    <string name="conversation_open">Open</string>
+    <string name="conversation_no_tasks">No tasks yet</string>
+    <plurals name="conversation_tasks">
+        <item quantity="one">%1$d task</item>
+        <item quantity="other">%1$d tasks</item>
+    </plurals>
+    <string name="switch_busy_new">A task is in progress here. Stop it and start a new conversation?</string>
+    <string name="switch_busy_open">A task is in progress here. Stop it and open the other conversation?</string>
+    <string name="switch_stop_and_start">Stop and start</string>
+    <string name="switch_stop_and_open">Stop and open</string>
+    <string name="conversation_delete">Delete conversation</string>
+    <string name="conversation_delete_confirm">Delete this conversation? Its tasks and notifications go with it. This can\'t be undone.</string>
+    <string name="conversation_delete_busy">A task is in progress in this conversation. Stop it and delete the conversation with its tasks and notifications? This can\'t be undone.</string>
+    <string name="conversation_stop_and_delete">Stop and delete</string>
+    <string name="history_tokens">%1$s tokens</string>
+    <string name="history_cost">about $%1$s (estimate)</string>
+    <string name="outcome_done">Done</string>
+    <string name="outcome_not_done">Not done</string>
+    <string name="outcome_paused">Paused</string>
+
+    <!-- Notifications: the inbox and the system notifications -->
+    <string name="notice_tag_question">Question</string>
+    <string name="notice_tag_app_access">App access</string>
+    <string name="notice_open_chat">open the chat</string>
+    <string name="cd_unread">Unread</string>
+    <string name="notification_channel_alerts">Task alerts</string>
+    <string name="notification_channel_alerts_description">When Tapir needs you during a task, or a task has finished</string>
+    <string name="alert_title_question">Tapir has a question</string>
+    <string name="alert_title_confirm">Tapir needs your OK</string>
+    <string name="alert_title_app_access">Tapir asks to use an app</string>
+    <string name="alert_title_hand_over">Your turn</string>
+    <string name="alert_title_paused">Task paused</string>
+    <string name="alert_title_done">Task done</string>
+    <string name="alert_title_not_done">Task not done</string>
+
+    <!-- Settings: the API key field -->
+    <string name="brain_key_show">Show key</string>
+    <string name="brain_key_hide">Hide key</string>
+    <string name="brain_key_paste">Paste</string>
+    <string name="brain_key_clipboard_empty">The clipboard has no text.</string>
+    <plurals name="brain_key_length">
+        <item quantity="one">%d character</item>
+        <item quantity="other">%d characters</item>
+    </plurals>
+    <!-- The PiP window's host task as a Recents card -->
+    <string name="agent_pip_host_label">Agent screen</string>
+    <!-- Limits and prices -->
+    <string name="limits_title">Limits and prices</string>
+    <string name="limits_body">The per-task budget, daily and monthly limits on API use, and the prices used to estimate cost.</string>
+    <string name="limits_note">These are estimates from token counts and the prices below, not your bill. The spend limit in your provider\'s console is the only hard cap.</string>
+    <string name="limits_usage">%1$s tokens · about $%2$s</string>
+    <string name="limits_used">Used: %1$s</string>
+    <string name="limits_usage_unpriced">%1$s of these tokens came from models without a price and are not in the amount.</string>
+    <string name="limits_today_title">Today</string>
+    <string name="limits_today_body">Resets at midnight. Empty means no limit.</string>
+    <string name="limits_cycle_title">Monthly</string>
+    <string name="limits_cycle_body">This cycle runs from %1$s to %2$s. Empty means no limit.</string>
+    <string name="limits_tokens_label">Token limit</string>
+    <string name="limits_money_label">Spending limit (estimated)</string>
+    <string name="limits_money_suffix">USD</string>
+    <string name="limits_cycle_day_label">Cycle starts on day</string>
+    <string name="limits_cycle_day_note">1–31. In shorter months the cycle starts on the month\'s last day.</string>
+    <string name="limits_no_price_warning">%1$s has no price, so its use is not counted toward the spending limits until you enter one below. Token limits still apply.</string>
+    <string name="limits_reset_title">Reset usage</string>
+    <string name="limits_reset_body">Clears the usage counted for today and every cycle. Deleting the conversation and records does not clear it.</string>
+    <string name="limits_reset_confirm_title">Reset usage?</string>
+    <string name="limits_reset_confirm_body">The limits count from zero again. This cannot be undone.</string>
+    <string name="limits_reset_confirm">Reset</string>
+    <string name="prices_title">Prices</string>
+    <string name="prices_body">USD per million tokens. Built-in Claude prices (as of 2026-11) can be changed; other models need a price entered here.</string>
+    <string name="prices_built_in">Built-in</string>
+    <string name="prices_overridden">Your price</string>
+    <string name="prices_line">Input $%1$s · output $%2$s · cache read %3$s · cache write %4$s</string>
+    <string name="prices_same_as_input">as input</string>
+    <string name="prices_edit">Edit</string>
+    <string name="prices_delete">Delete</string>
+    <string name="prices_restore">Restore default</string>
+    <string name="prices_add">Add a price</string>
+    <string name="prices_save">Save</string>
+    <string name="prices_model_label">Model id</string>
+    <string name="prices_input_label">Input</string>
+    <string name="prices_output_label">Output</string>
+    <string name="prices_cache_read_label">Cache read (optional)</string>
+    <string name="prices_cache_write_label">Cache write (optional)</string>
+    <string name="prices_cache_note">An empty cache price is charged at the input price.</string>
+    <string name="prices_invalid">Enter a model id and input and output prices (up to 6 decimals).</string>
+    <string name="prices_per_million">$/1M</string>
+    <string name="pause_spend_today_tokens">Today\'s token limit is reached. Raise it in Settings › Limits and prices, or wait until midnight.</string>
+    <string name="pause_spend_today_money">Today\'s spending limit (estimated) is reached. Raise it in Settings › Limits and prices, or wait until midnight.</string>
+    <string name="pause_spend_cycle_tokens">This month\'s token limit is reached. Raise it in Settings › Limits and prices, or wait until the next cycle starts.</string>
+    <string name="pause_spend_cycle_money">This month\'s spending limit (estimated) is reached. Raise it in Settings › Limits and prices, or wait until the next cycle starts.</string>
+
+    <!-- Settings > About -->
+    <string name="about_title">About</string>
+    <string name="about_licences">Open-source licences</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_terms">Terms of use</string>
+    <string name="about_version">Version</string>
+    <string name="about_version_value">%1$s (%2$d)</string>
+    <string name="about_address_not_set">Address not set yet</string>
+    <string name="about_no_browser">No app on this phone can open web pages.</string>
+    <string name="licences_intro">Tapir includes the open-source software below. Tap a licence or a notice to read its full text.</string>
+    <string name="licences_texts_title">Licences</string>
+    <plurals name="licences_used_by">
+        <item quantity="one">Used by %1$d component</item>
+        <item quantity="other">Used by %1$d components</item>
+    </plurals>
+    <string name="licences_notices_title">Notices included with components</string>
+    <string name="licences_components_title">Components</string>
+    <string name="licences_unknown">Licence not checked</string>
+    <string name="licences_missing">This build has no list of open-source components.</string>
+
+    <!-- The first-run notice (what is sent where); only its button gets past it -->
+    <string name="notice_title">Before you start</string>
+    <string name="notice_body_data">To carry out the tasks you give it, Tapir sends your conversation and captures of the screen it is working on to the AI service you chose. A screen capture can contain everything visible on that screen.</string>
+    <string name="notice_body_when">Data is sent only while a task you started is running, and the app sends nothing to the developer. If you choose an on-device model, nothing leaves your phone.</string>
+    <string name="notice_body_caution">The AI can make mistakes. If it opens an app or screen you did not intend, a capture of that screen may be sent too, so keep an eye on the screen while a task runs.</string>
+    <string name="notice_full_text">Full text:</string>
+    <string name="notice_accept">Agree and start</string>
+
+    <!-- Direct control's accessibility disclosure (Google Play: in-app disclosure and consent) -->
+    <string name="disclosure_title">Before you turn on direct control</string>
+    <string name="disclosure_service">Direct control uses the Android accessibility service.</string>
+    <string name="disclosure_access">Tapir uses it to capture the screen it is working on and to read which windows and which on-screen elements (including their text) are there. For the task you gave, it performs taps, swipes and text entry and presses Back and Home. It detects your touch during a task so it can stop at once, and it shows a control window over other apps.</string>
+    <string name="disclosure_sharing">To carry out your task, captured screens are sent to the AI service you chose. When Tapir meets a window of an app it may not use, that app\'s name (including its package name) is sent too, and when it types, the kind of field (single-line, multi-line, or whether it is a password field). The list of on-screen elements read through the accessibility service is used only on the phone and is not sent. If you choose an on-device model, nothing leaves your phone. The app sends nothing to the developer, and none of this is used for advertising or analytics.</string>
+    <string name="disclosure_limits">It reads and operates the screen only while a task you started is running. It is built not to read screens of apps you set to Forbidden and not to type into password fields. Even so, a mistake by the AI or a failure to recognise a screen can lead to an unintended screen being opened or captured, so keep an eye on the screen while a task runs.</string>
+    <string name="disclosure_agree">Agree</string>
+    <string name="disclosure_decline">Don\'t agree</string>
+    <string name="setup_disclosure_title">Direct control needs your agreement</string>
+    <string name="setup_disclosure_body">Direct control uses the accessibility service. Read what Tapir does with it and where its data goes, then decide. Direct control doesn\'t start before you agree.</string>
+    <string name="setup_disclosure_review">Read and decide</string>
+    <string name="mode_status_needs_agreement">Needs your agreement</string>
+    <string name="background_working">Tapir keeps working in the background. You can stop it from the notification.</string>
+    <string name="background_waiting">Tapir is waiting for you. If no Tapir window is opened within %1$d minutes, it will pause and close the agent screen.</string>
+    <string name="notification_title_working">Tapir is working on its agent screen</string>
+    <string name="notification_title_waiting">Tapir is waiting for your answer</string>
+    <string name="notification_title_hand_over">Tapir is waiting for you to do a step</string>
+    <string name="notification_title_open">Tapir\'s agent screen is open</string>
+    <string name="pause_left_waiting">No Tapir window was open for %1$d minutes while I waited for you, so I paused and closed the agent screen. Tap Continue to open it again and go on.</string>
+    <string name="alert_left_waiting_title">Tapir stopped waiting</string>
+    <string name="alert_left_waiting_text">Open Tapir to pick the task up again.</string>
+</resources>

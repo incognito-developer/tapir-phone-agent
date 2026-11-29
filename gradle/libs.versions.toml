@@ -1,0 +1,59 @@
+# Dependency policy: everything that ships in the APK must come from Google or JetBrains
+# first-party groups only (androidx.*, com.google.android.*, com.android.*, org.jetbrains.kotlin*,
+# org.jetbrains.kotlinx*, org.jetbrains annotations). Test-only: kotlin-test (+ the JUnit it pulls in).
+# No third-party libraries.
+# Owner-approved exceptions (2026-11-21): two declaration-only artifacts that AndroidX itself
+# depends on and that cannot be dropped safely:
+#   com.google.guava:listenablefuture  (one interface, Google-authored)
+#   org.jspecify:jspecify              (nullness annotations)
+# Owner-approved exception (2026-11-22), shipped by :llm only: Google's on-device LLM runtime
+#   com.google.ai.edge.litertlm:litertlm-android  (Apache-2.0, Google-authored, native arm64/x86_64)
+#   It pulls in com.google.code.gson:gson and com.google.errorprone:error_prone_annotations
+#   (both Google-authored), org.jetbrains.kotlin:kotlin-reflect and kotlinx-coroutines 1.11.0.
+# Anything else outside the allowed groups needs the owner's approval first.
+
+[versions]
+agp = "9.3.3"
+kotlin = "2.4.21"
+# Newest BOM whose artifacts still compile against API 36: 2026.06.01 = Compose 1.11.4,
+# Material 3 1.4.0. BOMs from 2026.08.00 on (Compose 1.12+) and androidx.core 1.19 require
+# compileSdk 37. Raise this together with compileSdk.
+composeBom = "2026.06.01"
+activityCompose = "1.13.0"
+# Already resolved transitively (via activity/Compose); declared because the app uses
+# NotificationCompat (ProgressStyle / promoted ongoing) directly. 1.19 needs compileSdk 37.
+androidxCore = "1.18.0"
+# Same version the coroutines in :adb / :hand use. Test-only.
+kotlinxCoroutines = "1.9.0"
+# :llm only. Its POM raises kotlinx-coroutines to 1.11.0 in every graph that includes :llm.
+litertlm = "0.19.1"
+# JSON tree API (JsonElement) for :cloud; first-party JetBrains. 1.12.0 = 2026-10-19 release,
+# built against kotlin-stdlib 2.4.10.
+kotlinxSerialization = "1.12.0"
+
+[libraries]
+androidx-core = { group = "androidx.core", name = "core", version.ref = "androidxCore" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+kotlin-test-junit = { group = "org.jetbrains.kotlin", name = "kotlin-test-junit", version.ref = "kotlin" }
+# :direct overlay window (view-tree owners for a host ComposeView). Versions = what the app already
+# resolves via the Compose BOM; all three need compileSdk >= 34.
+androidx-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime", version = "2.10.0" }
+androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version = "2.10.0" }
+androidx-savedstate = { group = "androidx.savedstate", name = "savedstate", version = "1.5.0" }
+# :llm on-device engine (see the owner-approved exception at the top). 0.19.1 = 2026-11-05 release.
+litertlm-android = { group = "com.google.ai.edge.litertlm", name = "litertlm-android", version.ref = "litertlm" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
+[plugins]
+
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+# AGP 9 compiles Kotlin itself (built-in Kotlin); org.jetbrains.kotlin.android must NOT be applied.
+# Applying the Compose compiler plugin at this version also pins the Kotlin Gradle plugin
+# (and therefore the Kotlin compiler) used by AGP's built-in Kotlin to the same version.
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

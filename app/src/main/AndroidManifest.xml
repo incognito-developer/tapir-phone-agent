@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- FOREGROUND_SERVICE(_SPECIAL_USE) and POST_NOTIFICATIONS also come from :adb. -->
+    <!-- The model APIs (:cloud) and model downloads (:llm). Already merged in from :adb and :llm. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Partial wake lock, held by AgentScreenService only while an agent screen exists or a task runs. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Android 16 "Live Update" promotion of the agent-screen notification (ignored before). -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+
+    <!--
+        The agent lists launchable apps by their launcher intent and finds the home launcher (which
+        is allowed by default) by its home intent; no QUERY_ALL_PACKAGES.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <!-- No launcher entry, but listed in Apps so the user can set their level (SensitiveApps.EXTRA_ROWS). -->
+        <package android:name="com.google.android.permissioncontroller" />
+        <package android:name="com.android.permissioncontroller" />
+        <package android:name="com.samsung.android.permissioncontroller" />
+        <package android:name="com.google.android.packageinstaller" />
+        <package android:name="com.android.packageinstaller" />
+        <package android:name="com.samsung.android.packageinstaller" />
+    </queries>
+
+    <!--
+        usesCleartextTraffic: an OpenAI-compatible server on the user's own network may be plain
+        http:// (e.g. a model server on a PC at 192.168.x.x). Android's network security config can
+        only allow clear text per host name, not per IP range, so it is allowed app-wide here and
+        restricted in code: :cloud's URL policy (BaseUrlPolicy / Endpoint) accepts http:// only for
+        localhost and literal private / loopback / link-local addresses, and only for that provider
+        (Claude, OpenAI and Gemini are fixed https:// hosts; model downloads in :llm are https:// only).
+        allowBackup + dataExtractionRules: nothing (settings, encrypted keys, the task file, models)
+        goes into cloud backups or device-to-device transfers.
+    -->
+    <application
+        android:name=".TapirApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:usesCleartextTraffic="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <!--
+            The chat. Home while a virtual screen runs shrinks it to the agent screen's PiP window
+            (like a video app); configChanges so that does not recreate it.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            The agent screen. Own task so picture-in-picture does not take the chat with it;
+            configChanges so entering/leaving PiP does not recreate it. Explicit intents only.
+        -->
+        <activity
+            android:name=".AgentScreenActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="app.tapir.agent.agentscreen"
+            android:excludeFromRecents="true"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden" />
+
+        <!--
+            The invisible way into the agent screen (pill, task card, notification). Translucent
+            with no content, so the screen underneath stays visible; its own task so that it can
+            launch the PiP-only view directly into picture-in-picture (API 33+). Explicit intents only.
+            Not excluded from recents (2026-11-23): an excluded task moved behind home is trimmed
+            from recents as soon as the chat resumes, and removing it removed its PiP window at once
+            (seen on Android 16). While a PiP window is up it is a Recents card ("Agent screen")
+            that opens the full agent screen.
+        -->
+        <activity
+            android:name=".AgentPipHostActivity"
+            android:exported="false"
+            android:label="@string/agent_pip_host_label"
+            android:launchMode="singleTask"
+            android:taskAffinity="app.tapir.agent.agentpip"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden" />
+
+        <!--
+            The agent screen as a PiP window only, launched into PiP by the host above (in the
+            host's task; started without NEW_TASK, so its affinity only keeps the PiP task it ends up
+            in from ever matching the host's). Never shown full screen. Explicit intents only.
+        -->
+        <activity
+            android:name=".AgentPipActivity"
+            android:exported="false"
+            android:taskAffinity="app.tapir.agent.agentpip.window"
+            android:excludeFromRecents="true"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden" />
+
+        <service
+            android:name=".core.AgentScreenService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps a task the user asked Tapir to do (an agent operating the phone on the user's request, on its own virtual display or through its accessibility service) and Tapir's agent screen running and visible as an ongoing notification with Stop, while the user uses the phone for other things." />
+        </service>
+
+        <receiver
+            android:name=".core.AgentActionReceiver"
+            android:exported="false" />
+    </application>
+
+</manifest>

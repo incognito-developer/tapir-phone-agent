@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tapir_llm_transfer_channel">모델 다운로드</string>
+    <string name="tapir_llm_transfer_starting">모델 전송 준비 중…</string>
+    <string name="tapir_llm_transfer_downloading">%1$s 다운로드 중</string>
+    <string name="tapir_llm_transfer_importing">%1$s 복사 중</string>
+    <string name="tapir_llm_transfer_verifying">%1$s 확인 중</string>
+    <string name="tapir_llm_transfer_bytes">%2$s MB 중 %1$s MB</string>
+    <string name="tapir_llm_transfer_bytes_unknown">%1$s MB</string>
+    <string name="tapir_llm_transfer_cancel">취소</string>
+    <string name="tapir_llm_hold_channel">로드된 모델</string>
+    <string name="tapir_llm_hold_title">로컬 모델이 로드되어 있음</string>
+    <string name="tapir_llm_hold_text">해제할 때까지 메모리에 유지됩니다.</string>
+    <string name="tapir_llm_hold_release">모델 해제</string>
+</resources>

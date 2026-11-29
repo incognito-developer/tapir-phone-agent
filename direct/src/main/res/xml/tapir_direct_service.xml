@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Narrowest configuration that works:
+    - no accessibilityEventTypes: the service receives no events at all; while a session is open
+      the engine subscribes to TYPE_WINDOWS_CHANGED only (to pause promptly on keyguard / screen
+      off) and drops it again when the session ends. The node cache stays coherent regardless,
+      because the platform always delivers cache-critical events to the cache.
+    - flagRetrieveInteractiveWindows: needed to see every window (deny-list checks, targets).
+    - canRetrieveWindowContent: element list and node actions.
+    - canPerformGestures: taps, swipes, multi-stroke gestures.
+    - canTakeScreenshot: frame capture.
+    Not requested: key-event filtering, touch exploration, fingerprint gestures, magnification,
+    multi-finger gestures, view ids, not-important views.
+    isAccessibilityTool="false": Tapir is an automation tool, not an assistive one (apps may then
+    hide accessibilityDataSensitive views from it, which is intended).
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:description="@string/tapir_direct_service_description"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="100" />

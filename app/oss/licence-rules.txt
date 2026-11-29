@@ -1,0 +1,24 @@
+# The licence of every Maven component that ships in the app (the variant's runtime classpath),
+# matched by the first line whose pattern fits:
+#   group:name   exactly that component
+#   group        every component of exactly that group
+#   prefix.*     every group that starts with "prefix."
+# The licence id must have its full text in oss/licences/<id>.txt.
+#
+# Reviewed 2026-11-23 against each component's POM <licenses> (or its parent POM's) for the
+# resolved release classpath: all declare the Apache License 2.0. Files that an AAR itself
+# carries at its root (LICENSE, NOTICE, THIRD_PARTY_NOTICE...) are bundled and shown verbatim
+# in addition; LiteRT-LM's native library is covered by those.
+#
+# A component that matches no line is shown as "licence not checked", and release builds stop
+# until it has been reviewed and added here.
+
+androidx.*                                      Apache-2.0
+com.google.ai.edge.litertlm:litertlm-android    Apache-2.0
+com.google.code.gson:gson                       Apache-2.0
+com.google.errorprone:error_prone_annotations   Apache-2.0
+com.google.guava:listenablefuture               Apache-2.0
+org.jetbrains:annotations                       Apache-2.0
+org.jetbrains.kotlin                            Apache-2.0
+org.jetbrains.kotlinx                           Apache-2.0
+org.jspecify:jspecify                           Apache-2.0

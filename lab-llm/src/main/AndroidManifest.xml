@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:name=".LabApp"
+        android:allowBackup="false"
+        android:label="Tapir LLM lab"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".LabActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Test command channel for adb (LabCommandProvider accepts uid shell only). -->
+        <provider
+            android:name=".LabCommandProvider"
+            android:authorities="app.tapir.agent.lab.llm.labcmd"
+            android:exported="true" />
+    </application>
+
+</manifest>

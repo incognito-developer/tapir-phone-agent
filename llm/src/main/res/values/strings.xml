@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Neutral placeholder strings for the model transfer notification; the designer restyles these.
+     Every user-visible string of :llm lives here (English) and in values-ko (Korean). -->
+<resources>
+    <string name="tapir_llm_transfer_channel">Model downloads</string>
+    <string name="tapir_llm_transfer_starting">Preparing model transfer…</string>
+    <string name="tapir_llm_transfer_downloading">Downloading %1$s</string>
+    <string name="tapir_llm_transfer_importing">Copying %1$s</string>
+    <string name="tapir_llm_transfer_verifying">Checking %1$s</string>
+    <string name="tapir_llm_transfer_bytes">%1$s of %2$s MB</string>
+    <string name="tapir_llm_transfer_bytes_unknown">%1$s MB</string>
+    <string name="tapir_llm_transfer_cancel">Cancel</string>
+    <string name="tapir_llm_hold_channel">Loaded model</string>
+    <string name="tapir_llm_hold_title">A local model is loaded</string>
+    <string name="tapir_llm_hold_text">It stays in memory until you release it.</string>
+    <string name="tapir_llm_hold_release">Release model</string>
+</resources>

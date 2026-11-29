@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_state_acting">에이전트 조작 중</string>
+    <string name="screen_state_idle">대기 중</string>
+    <string name="screen_state_user">내가 조작 중</string>
+    <string name="screen_state_stopped">정지됨</string>
+    <string name="screen_state_acting_short">조작 중</string>
+    <string name="screen_state_idle_short">대기</string>
+    <string name="screen_state_user_short">내가 조작</string>
+    <string name="screen_state_stopped_short">정지</string>
+    <string name="screen_pill">조작 화면 · %1$s</string>
+    <string name="screen_pill_none">조작 화면 없음</string>
+    <string name="agent_screen_empty">지금 열려 있는 앱이 없어요. Tapir가 앱을 열면 여기에 보여요.</string>
+    <string name="agent_screen_empty_short">열려 있는 앱 없음</string>
+
+    <string name="action_take_over">내가 조작</string>
+    <string name="action_hand_back">에이전트에게 넘기기</string>
+    <string name="action_stop">멈추기</string>
+    <string name="action_close">닫기</string>
+    <string name="next_action">다음 동작: %1$s</string>
+    <string name="blocked_forbidden_app">%1$s 창 때문에 화면을 볼 수 없어요</string>
+    <string name="blocked_forbidden_any">금지된 앱의 창 때문에 화면을 볼 수 없어요</string>
+    <string name="blocked_unknown_window">알아볼 수 없는 창 때문에 화면을 볼 수 없어요</string>
+    <string name="blocked_protected">앱이 화면을 보호하고 있어서 볼 수 없어요</string>
+    <string name="chat_blocked_forbidden_app">%1$s 창 때문에 화면을 볼 수 없어요. 금지로 설정된 앱이라서 그 창이 보이는 동안에는 화면을 읽거나 건드리지 않아요.</string>
+    <string name="chat_blocked_forbidden_any">사용할 수 없는 앱의 창 때문에 화면을 볼 수 없어요. 그 창이 보이는 동안에는 화면을 읽거나 건드리지 않아요.</string>
+    <string name="chat_blocked_unknown_window">알아볼 수 없는 창 때문에 화면을 볼 수 없어요. 그래서 읽거나 건드리지 않아요.</string>
+    <string name="chat_blocked_protected">이 앱이 화면 캡처를 막고 있어서 화면을 볼 수 없어요.</string>
+    <string name="chat_blocked_small_hint">작은 창일 뿐이에요. 그 자리를 가리고 계속 작업하게 하려면 설정 › %2$s에서 ‘%1$s’를 켜 주세요.</string>
+
+    <string name="input_placeholder">무엇을 해 드릴까요</string>
+    <string name="empty_title">무엇을 맡길까요?</string>
+    <string name="empty_body">Tapir는 따로 마련된 화면에서 일하고, 폰은 그대로 쓰실 수 있어요.</string>
+
+    <string name="tab_chat">대화</string>
+    <string name="tab_history">기록</string>
+    <string name="tab_notifications">알림</string>
+    <string name="tab_settings">설정</string>
+
+    <string name="cd_menu">메뉴</string>
+    <string name="cd_send">보내기</string>
+    <string name="cd_close_screen">조작 화면 닫기</string>
+    <string name="cd_expand_chat">대화창 열기</string>
+    <string name="cd_collapse_chat">대화창 접기</string>
+    <string name="cd_open_tapir">Tapir 열기</string>
+
+    <!-- Task card -->
+    <plurals name="task_steps">
+        <item quantity="other">%1$d단계</item>
+    </plurals>
+
+    <!-- Floating chat (direct control) -->
+    <string name="floating_placeholder">메시지 보내기</string>
+    <string name="floating_log_needs_answer">답이 필요해요. 대화창을 열어 주세요.</string>
+    <string name="floating_status_waiting">답을 기다리고 있어요</string>
+    <string name="floating_show_conversation">대화 전체 보기</string>
+    <string name="floating_log_handover">직접 해 주시고, 끝나면 \'%1$s\'를 눌러 주세요.</string>
+
+    <!-- Way of working -->
+    <string name="mode_title">작업 방식</string>
+    <string name="mode_virtual_title">가상 화면</string>
+    <string name="mode_virtual_body">폰을 쓰는 동안 뒤에서 일해요. Wi-Fi 연결과 무선 디버깅이 필요해요.</string>
+    <string name="mode_direct_title">직접 조작</string>
+    <string name="mode_direct_body">실제 화면을 Tapir가 조작해요. Wi-Fi가 필요 없지만 그동안 다른 앱은 쓸 수 없어요.</string>
+    <string name="mode_note">작업 방식은 직접 고를 때만 바뀌어요.</string>
+    <!-- Agent-screen notification -->
+    <string name="notification_channel_screen">조작 화면</string>
+    <string name="notification_channel_screen_description">Tapir의 조작 화면이나 직접 조작이 실행 중일 때 표시돼요</string>
+    <string name="notification_title">Tapir 조작 화면</string>
+    <string name="notification_status">%1$s · %2$s</string>
+
+    <!-- Setup card -->
+    <string name="setup_notifications_title">알림 허용</string>
+    <string name="setup_notifications_body">Tapir는 페어링 코드를 알림에서 입력받고, 조작 화면이 실행 중일 때는 늘 알림으로 알려 드려요.</string>
+    <string name="setup_notifications_allow">허용</string>
+    <string name="setup_wireless_title">무선 디버깅 켜기</string>
+    <string name="setup_wireless_body">Tapir는 컴퓨터 없이 폰 자체의 무선 디버깅으로 연결해요. 개발자 옵션에서 무선 디버깅을 켜세요. Tapir가 이 설정을 대신 바꾸지는 않아요.</string>
+    <string name="setup_wireless_note">무선 디버깅은 Wi-Fi 연결이 필요해요.</string>
+    <string name="setup_developer_options_body">이 폰에는 개발자 옵션이 숨겨져 있어요. 설정에서 휴대전화 정보를 열고 빌드번호를 7번 누르세요(갤럭시는 소프트웨어 정보 안에 있어요). 그다음 개발자 옵션에서 무선 디버깅을 켜세요.</string>
+    <string name="setup_open_developer_options">개발자 옵션 열기</string>
+    <string name="setup_open_developer_options_short">개발자 옵션</string>
+    <string name="setup_open_about_phone">휴대전화 정보 열기</string>
+    <string name="setup_pair_title">이 폰과 Tapir 페어링</string>
+    <string name="setup_pair_body">한 번만 하면 돼요. 페어링 시작을 누르고, 무선 디버깅에서 페어링 코드로 기기 페어링을 누른 뒤 6자리 코드를 Tapir 알림에 입력하세요.</string>
+    <string name="setup_pair_again_title">다시 페어링</string>
+    <string name="setup_pair_again_body">폰이 더 이상 Tapir를 알아보지 못해요. 일주일쯤 연결하지 않았거나 페어링이 삭제되면 그래요. 다시 페어링하는 데 1분이면 돼요.</string>
+    <string name="setup_pair_timed_out_body">페어링이 끝나기 전에 멈췄어요. 다시 시작하고, Tapir가 확인할 때까지 페어링 코드 창을 열어 두세요.</string>
+    <string name="setup_start_pairing">페어링 시작</string>
+    <string name="setup_pairing_title">페어링 중</string>
+    <string name="setup_pairing_waiting_dialog">무선 디버깅에서 페어링 코드로 기기 페어링을 누르세요.</string>
+    <string name="setup_pairing_waiting_code">설정에 보이는 6자리 코드를 Tapir 알림에 입력하세요. 코드 창은 열어 두세요.</string>
+    <string name="setup_pairing_exchanging">코드 확인 중</string>
+    <string name="setup_pairing_failed_attempt">코드가 맞지 않았어요. 확인하고 다시 입력하세요.</string>
+    <string name="setup_open_wireless_debugging">무선 디버깅 열기</string>
+    <string name="setup_cancel">취소</string>
+    <string name="setup_connect_title">폰에 연결</string>
+    <string name="setup_connect_body">페어링은 되어 있어요. 연결하면 Tapir 도우미가 시작돼요.</string>
+    <string name="setup_connect">연결</string>
+    <string name="setup_working_checking">설정 확인 중</string>
+    <string name="setup_working_connecting">폰에 연결하는 중</string>
+    <string name="setup_working_starting">Tapir 도우미 시작 중</string>
+    <string name="setup_working_body">몇 초 걸려요.</string>
+    <string name="setup_error_hand_lost_title">연결이 끊겼어요</string>
+    <string name="setup_error_hand_lost_body">폰과의 연결이 끊겨서 조작 화면이 닫혔어요. 무선 디버깅이 다시 시작되거나 꺼지면 이렇게 돼요.</string>
+    <string name="setup_error_connect_title">연결하지 못했어요</string>
+    <string name="setup_error_connect_body">무선 디버깅에 연결하지 못했어요. 켜져 있는지 확인하고 다시 시도하세요.</string>
+    <string name="setup_error_timeout_body">무선 디버깅이 제때 응답하지 않았어요. 다시 시도하세요.</string>
+    <string name="setup_error_not_found_title">무선 디버깅을 찾지 못했어요</string>
+    <string name="setup_error_not_found_body">무선 디버깅이 켜져 있고 폰이 Wi-Fi에 연결되어 있는지 확인하세요.</string>
+    <string name="setup_error_hand_start_title">Tapir 도우미가 시작되지 않았어요</string>
+    <string name="setup_error_hand_start_body">연결은 됐지만 도우미가 시작되지 않았어요. 다시 시도하세요.</string>
+    <string name="setup_error_identity_title">Tapir 키를 쓸 수 없어요</string>
+    <string name="setup_error_identity_body">이 폰에서 Tapir의 페어링 키를 만들거나 읽지 못했어요.</string>
+    <string name="setup_error_unsupported_title">지원되지 않아요</string>
+    <string name="setup_error_unsupported_body">이 Android 버전은 무선 디버깅 페어링을 지원하지 않아요.</string>
+    <string name="setup_error_unexpected_title">문제가 생겼어요</string>
+    <string name="setup_error_unexpected_body">다시 시도하세요. 계속되면 Tapir를 다시 시작하세요.</string>
+    <string name="setup_try_again">다시 시도</string>
+    <string name="setup_reconnect">다시 연결</string>
+
+
+    <!-- Conversation notes -->
+    <string name="chat_screen_stopped">조작 화면을 멈췄어요.</string>
+    <string name="chat_screen_lost_hand">폰과의 연결이 끊겨서 조작 화면이 닫혔어요.</string>
+    <string name="chat_screen_lost">조작 화면이 닫혔어요.</string>
+    <string name="chat_agent_error">문제가 생겼어요. 다시 시도하세요.</string>
+
+    <!-- Why something was not done (both ways of working) -->
+    <string name="problem_no_screen">아직 작업할 화면이 없어요.</string>
+    <string name="problem_screen_gone">끝내기 전에 작업하던 화면이 닫혔어요.</string>
+    <string name="problem_user_in_control">지금은 조작 화면을 직접 쓰고 계세요. 먼저 에이전트에게 넘기세요.</string>
+    <string name="problem_paused">%1$s. 계속하려면 메시지를 보내세요.</string>
+    <string name="problem_screen_off">화면이 꺼져서 잠시 멈췄어요. 화면을 켜고 메시지를 보내면 계속해요.</string>
+    <string name="problem_locked">폰이 잠겨서 잠시 멈췄어요. 잠금을 풀고 메시지를 보내면 계속해요.</string>
+    <string name="problem_service_not_running">Tapir 접근성 서비스가 실행되고 있지 않아요. 접근성 설정에서 확인할 수 있어요.</string>
+    <string name="problem_overlay_not_shown">테두리와 멈추기 버튼을 표시하지 못해서 아무것도 하지 않았어요.</string>
+    <string name="problem_session_conflict">다른 직접 조작 세션이 이미 열려 있어요.</string>
+    <string name="problem_waiting_for_typing">대화창에 입력 중이셔서 화면을 건드리기 전에 기다리고 있어요.</string>
+    <string name="problem_protected_screen">이 화면은 읽거나 건드리지 않아요(%1$s).</string>
+    <string name="problem_unknown_screen">앞에 있는 앱 창을 알아볼 수 없어서 읽거나 건드리지 않았어요. 잠시 후 다시 해 보거나 화면에 무엇이 있는지 알려 주세요.</string>
+    <string name="problem_protected_app">그 앱은 열지 않아요(%1$s).</string>
+    <string name="problem_protected_target">화면의 그 부분은 건드리지 않아요(%1$s).</string>
+    <string name="problem_nothing_there">그 위치에는 누를 것이 없어요.</string>
+    <string name="problem_off_screen">화면 밖이에요.</string>
+    <string name="problem_screen_changed">마지막으로 본 뒤 화면이 바뀌어서 다시 봐야 해요.</string>
+    <string name="problem_no_such_element">그 항목은 화면에 없어요.</string>
+    <string name="problem_element_changed">그 항목이 움직였거나 바뀌어서 다시 봐야 해요.</string>
+    <string name="problem_no_focused_field">선택된 입력란이 없어요.</string>
+    <string name="problem_not_editable">그 입력란은 고칠 수 없어요.</string>
+    <string name="problem_field_rejected_text">입력란이 그 글자를 받지 않았어요.</string>
+    <string name="problem_password_insert">비밀번호 입력란에는 덧붙일 수 없고, 내용을 바꾸는 것만 할 수 있어요.</string>
+    <string name="problem_action_unsupported">그 항목은 이 동작을 지원하지 않아요.</string>
+    <string name="problem_text_not_typeable">조작 화면에서는 아직 이 글자를 입력할 수 없어요.</string>
+    <string name="problem_screen_reading_busy">다른 도구가 지금 조작 화면을 읽고 있어서 볼 수 없어요. 잠시 후 다시 해 보세요.</string>
+    <string name="problem_screen_reading_unavailable">지금은 조작 화면을 읽을 수 없어요.</string>
+    <string name="problem_own_app">Tapir 자신은 열지 않아요.</string>
+    <string name="problem_not_launchable">그 앱은 앱 아이콘으로 열 수 없어요.</string>
+    <string name="problem_launch_refused">그 앱이 폰 화면에 열려 있어서 가상 화면에서 열 수 없어요. 최근 앱에서 닫은 뒤 다시 해 보세요.</string>
+    <string name="problem_launch_failed">그 앱을 여는 중에 문제가 생겼어요.</string>
+    <string name="problem_secure_content">이 앱은 화면 캡처를 막고 있어서 볼 수 없어요.</string>
+    <string name="problem_capture_failed">화면을 찍지 못했어요.</string>
+    <string name="problem_gesture_rejected">폰이 터치를 받아들이지 않았어요.</string>
+    <string name="problem_action_failed">되지 않았어요.</string>
+    <string name="problem_invalid_request">그 요청은 지금 화면과 맞지 않아요.</string>
+    <string name="problem_not_available">이 작업 방식에서는 아직 그걸 할 수 없어요.</string>
+    <string name="problem_failed">문제가 생겼어요.</string>
+
+    <!-- Protected areas (filled into the problem sentences above) -->
+    <string name="area_permissions">권한 요청</string>
+    <string name="area_installer">앱 설치</string>
+    <string name="area_app_store">앱 스토어</string>
+    <string name="area_settings">설정</string>
+    <string name="area_accessibility">접근성 설정</string>
+    <string name="area_security">보안 및 화면 잠금</string>
+    <string name="area_device_admin">기기 관리</string>
+    <string name="area_accounts">계정 및 비밀번호</string>
+    <string name="area_system_ui">시스템 화면</string>
+    <string name="area_system_dialog">시스템 대화상자</string>
+    <string name="area_tapir">Tapir 자신</string>
+    <string name="area_sensitive">민감한 앱</string>
+    <string name="area_excluded">제외한 앱</string>
+
+    <!-- Why direct control paused -->
+    <string name="pause_your_touch">화면을 터치하셔서 멈췄어요</string>
+    <string name="pause_other_input">다른 앱이 입력을 보내서 멈췄어요</string>
+    <string name="pause_interrupted">터치가 중단되어서 멈췄어요</string>
+    <string name="pause_screen_off">화면이 꺼져서 멈췄어요</string>
+    <string name="pause_locked">폰이 잠겨서 멈췄어요</string>
+    <string name="pause_service_interrupted">Android가 Tapir를 중단해서 멈췄어요</string>
+    <string name="pause_requested">멈춤</string>
+    <string name="pause_tapir_opened">Tapir를 열어서 멈췄어요</string>
+
+    <!-- Direct control notification -->
+    <string name="notification_title_direct">Tapir가 화면을 조작 중</string>
+
+    <!-- Conversation notes: direct control and the way of working -->
+    <string name="chat_direct_stopped">직접 조작을 끝냈어요.</string>
+    <string name="chat_direct_service_lost">Tapir 접근성 서비스가 멈춰서 직접 조작이 끝났어요.</string>
+    <string name="chat_direct_overlay_failed">테두리와 멈추기 버튼을 화면에 유지하지 못해서 직접 조작이 끝났어요.</string>
+    <string name="chat_direct_idle">할 일이 없어서 직접 조작을 끝냈어요. 언제든 다시 요청하세요.</string>
+    <string name="chat_direct_mode_changed">가상 화면으로 바꾸셔서 직접 조작이 끝났어요.</string>
+    <string name="chat_screen_mode_changed">직접 조작으로 바꾸셔서 조작 화면이 닫혔어요.</string>
+    <string name="chat_suggest_direct">지금은 직접 조작이 가능해요. 작업하는 동안 실제 화면을 쓰게 돼요. 바꿀까요?</string>
+    <string name="chat_suggest_virtual">지금은 가상 화면이 가능해요. 뒤에서 작업하게 돼요. 바꿀까요?</string>
+    <string name="chat_suggest_direct_accept">직접 조작 사용</string>
+    <string name="chat_suggest_virtual_accept">가상 화면 사용</string>
+    <string name="chat_suggest_decline">나중에</string>
+    <string name="chat_switched_direct">직접 조작으로 바꿨어요. 준비되면 다시 요청하세요.</string>
+    <string name="chat_switched_virtual">가상 화면으로 바꿨어요. 준비되면 다시 요청하세요.</string>
+
+    <!-- Setup card: direct control -->
+    <string name="setup_notifications_body_direct">Tapir가 화면을 조작하는 동안 멈추기 버튼이 있는 알림이 표시돼요.</string>
+    <string name="setup_accessibility_title">접근성에서 Tapir 켜기</string>
+    <string name="setup_accessibility_body">직접 조작은 Tapir 접근성 서비스로 작동해요. 접근성 설정에서 Tapir를 열고 켜세요. 이 설정은 직접 바꾸셔야 해요.</string>
+    <string name="setup_open_accessibility">접근성 설정 열기</string>
+    <string name="setup_accessibility_not_running_title">Tapir 서비스가 실행되고 있지 않아요</string>
+    <string name="setup_accessibility_not_running_body">설정에서는 켜져 있지만 Android가 아직 시작하지 않았어요. 껐다가 다시 켜면 대개 해결돼요.</string>
+
+    <!-- Status tags of the two ways of working -->
+    <string name="mode_status_ready">사용 가능</string>
+    <string name="mode_status_resting">사용 가능, 필요할 때 연결</string>
+    <string name="mode_status_in_use">사용 중</string>
+    <string name="mode_status_checking">확인 중</string>
+    <string name="mode_status_connecting">연결 중</string>
+    <string name="mode_status_needs_notifications">알림 허용 필요</string>
+    <string name="mode_status_needs_wireless">무선 디버깅 필요</string>
+    <string name="mode_status_needs_pairing">페어링 필요</string>
+    <string name="mode_status_pairing">페어링 중</string>
+    <string name="mode_status_needs_connect">페어링됨, 연결 안 됨</string>
+    <string name="mode_status_needs_accessibility">접근성 권한 필요</string>
+    <string name="mode_status_accessibility_not_running">접근성 서비스 실행 안 됨</string>
+    <string name="mode_status_error">작동 안 함, 대화에서 확인</string>
+
+    <!-- Settings tab -->
+    <string name="settings_accessibility_title">접근성 설정</string>
+    <string name="settings_accessibility_body">Tapir 직접 조작을 켜거나 끄는 곳이에요.</string>
+    <string name="settings_forget_title">페어링 해제</string>
+    <string name="settings_forget_body">Tapir의 키를 삭제해요. 가상 화면을 다시 쓰려면 다시 페어링해야 해요.</string>
+    <string name="settings_forget_confirm_title">페어링을 해제할까요?</string>
+    <string name="settings_forget_confirm_body">Tapir가 연결을 끊고 키를 삭제해요. 무선 디버깅에서 다시 페어링해야 가상 화면을 다시 쓸 수 있어요.</string>
+    <string name="settings_forget_confirm">해제</string>
+
+    <!-- History and Notifications sections -->
+    <string name="history_empty_title">아직 대화가 없어요</string>
+    <string name="history_empty_body">대화가 여기에 표시돼요. 눌러서 열고 이어서 할 수 있어요.</string>
+    <string name="notifications_empty_title">알림 없음</string>
+    <string name="notifications_empty_body">아직 알려 드릴 것이 없어요.</string>
+
+    <!-- Agent cards in the conversation -->
+    <string name="thought_label">생각 과정</string>
+    <string name="confirm_label">확인이 필요해요</string>
+    <string name="confirm_approve">승인</string>
+    <string name="confirm_approve_task">이번 작업 동안 승인</string>
+    <string name="confirm_approved_task">이번 작업 동안 승인함</string>
+    <string name="confirm_task_note">이 작업이 끝날 때까지 %1$s에서는 다시 묻지 않을게요. 결제나 송금 같은 단계는 그때마다 물어볼게요.</string>
+    <string name="confirm_deny">하지 마</string>
+    <string name="confirm_approved">승인함</string>
+    <string name="confirm_denied">승인 안 함</string>
+    <string name="confirm_target_description">Tapir가 누르려는 부분</string>
+    <string name="close_on_phone_question">폰 화면에 %1$s 앱이 열려 있어요. 폰 화면에서 닫고 가상 화면에서 열까요?</string>
+    <string name="close_on_phone_in_front">지금 폰 화면에서 쓰고 있는 앱이에요.</string>
+    <string name="close_on_phone_detail">최근 앱에서 밀어서 닫는 것과 같아요. 앱을 강제로 종료하지는 않아요.</string>
+    <string name="close_on_phone_approve">닫고 열기</string>
+    <string name="close_on_phone_deny">취소</string>
+    <string name="close_on_phone_failed">폰 화면의 %1$s 앱을 닫지 못했어요. 최근 앱에서 밀어서 닫은 뒤 다시 해 달라고 말해 주세요.</string>
+    <string name="handover_label">직접 해 주세요</string>
+    <string name="handover_privacy">화면을 넘겨받은 동안에는 Tapir가 화면을 캡처하거나 전송하지 않아요.</string>
+    <string name="handover_open">화면 열기</string>
+    <string name="handover_done">다 했어요</string>
+    <string name="handover_done_label">직접 처리함</string>
+    <string name="cd_back">뒤로</string>
+
+    <!-- Settings: model connection -->
+    <string name="brain_title">모델 연결</string>
+    <string name="brain_claude_title">Claude</string>
+    <string name="brain_claude_body">Anthropic의 Claude를 본인 API 키로 써요.</string>
+    <string name="brain_openai_title">OpenAI</string>
+    <string name="brain_openai_body">OpenAI의 모델을 본인 API 키로 써요.</string>
+    <string name="brain_gemini_title">Gemini</string>
+    <string name="brain_gemini_body">Google의 Gemini 모델을 본인 API 키로 써요.</string>
+    <string name="brain_compatible_title">OpenAI 호환 서버</string>
+    <string name="brain_compatible_body">직접 운영하는 서버나 OpenAI API 형식을 쓰는 다른 서비스에 연결해요. 주소를 직접 넣어요.</string>
+    <string name="brain_key_label_optional">API 키 (서버가 요구할 때만)</string>
+    <string name="brain_address_label">서버 주소</string>
+    <string name="brain_address_placeholder">https://example.com/v1</string>
+    <string name="brain_key_label">API 키</string>
+    <string name="brain_key_placeholder">키를 붙여 넣으세요</string>
+    <string name="brain_key_saved">키 저장됨</string>
+    <string name="brain_key_saved_tail">키 저장됨 ····%1$s</string>
+    <string name="brain_key_forget">지우기</string>
+    <string name="brain_key_note">키는 이 폰에 암호화해 저장하고, 위 서버로만 보내요.</string>
+    <string name="brain_save">저장</string>
+    <string name="brain_model_label">모델</string>
+    <string name="brain_model_placeholder">모델 이름</string>
+    <string name="brain_model_none">모델을 고르세요</string>
+    <string name="brain_models_loading">모델 목록을 가져오는 중</string>
+    <string name="brain_reasoning_label">추론</string>
+    <string name="brain_check">연결 확인</string>
+    <string name="brain_check_checking">확인 중</string>
+    <string name="brain_check_ok">연결됨</string>
+    <string name="brain_check_failed">연결하지 못했어요</string>
+    <string name="brain_privacy_note">모델이 화면을 볼 수 있도록 에이전트 화면의 그림을 이 서버로 보내요. 보관 기간은 그 서비스의 계정 설정을 따라요. 화면을 넘겨받은 동안과 금지한 앱에서는 보내지 않아요.</string>
+
+    <!-- Settings: what the agent may do in each app -->
+    <string name="levels_title">앱별 허용 범위</string>
+    <string name="levels_body">앱마다 Tapir가 어디까지 해도 되는지 정해요.</string>
+    <string name="levels_note">아직 정하지 않은 앱은 먼저 물어봐요. 시스템 설정, 설치 화면, 앱 스토어, 권한 관리, 기기 관리자 앱과 금융 앱은 금지로 시작하고, 직접 바꿀 수 있어요. Tapir 자신은 항상 금지예요.</string>
+    <string name="levels_search">앱 검색</string>
+    <string name="levels_small_windows_title">금지된 앱의 작은 창은 가리고 계속하기</string>
+    <string name="levels_small_windows_body">금지된 앱이 다른 화면에 작은 손잡이나 버튼을 띄워 두는 경우가 있어요(예: 홈 화면의 월렛 손잡이). 켜면 실제 화면에서 그 자리를 가리고 건드리지 않은 채 계속 작업해요. 끄면 그런 창이 보일 때마다 멈춰요.</string>
+    <string name="levels_no_match">그런 이름의 앱이 없어요.</string>
+    <string name="level_allowed">허용</string>
+    <string name="level_allowed_body">묻지 않고 작업해요.</string>
+    <string name="level_extra">누를 때마다 확인</string>
+    <string name="level_extra_body">누르기 전에 매번 물어봐요.</string>
+    <string name="level_ask">먼저 묻기</string>
+    <string name="level_ask_body">이 앱을 쓰기 전에 물어봐요.</string>
+    <string name="level_forbidden">금지</string>
+    <string name="level_forbidden_body">이 앱에서는 작업하지 않아요.</string>
+    <string name="level_locked">항상 금지</string>
+    <string name="level_starts_forbidden">바꾸기 전까지 금지예요</string>
+    <string name="levels_raise_settings">Tapir가 여기서 동작하고 시스템 설정을 바꿀 수 있게 돼요.</string>
+    <string name="levels_raise_installs">Tapir가 여기서 동작하고 앱을 설치하거나 삭제할 수 있게 돼요.</string>
+    <string name="levels_raise_system">Tapir가 휴대폰 동작을 바꿀 수 있는 이 시스템 앱에서 동작할 수 있게 돼요.</string>
+    <string name="levels_raise_finance">Tapir가 이 금융 앱에서 동작할 수 있게 돼요.</string>
+    <string name="levels_raise_still_asks">결제, 보내기, 삭제, 설치, 권한 허용 같은 위험한 동작은 여전히 먼저 물어봐요.</string>
+    <string name="levels_raise_allow">허용</string>
+
+    <!-- Settings: logging in -->
+    <string name="login_title">로그인</string>
+    <string name="login_app_title">로그인 앱으로 채우기</string>
+    <string name="login_app_body">삼성 패스나 비밀번호 관리 앱이 채우고, 지문으로 확인해요.</string>
+    <string name="login_manual_title">직접 입력</string>
+    <string name="login_manual_body">Tapir가 화면을 넘기면 직접 입력해요.</string>
+    <string name="login_note">Tapir는 비밀번호를 보관하지 않고, 비밀번호 칸으로 표시된 곳에는 입력하지 못하게 막혀 있어요. 모델이 로그인 단계라고 알아보면 화면을 넘겨 드려요. 로그인 앱에 등록된 정보가 없으면 직접 입력해 주세요. 다음에 자동으로 채우려면 로그인 앱에 저장해 두세요.</string>
+
+    <!-- Settings: why direct control needs the accessibility permission -->
+    <string name="a11y_why_title">직접 조작에 접근성 권한이 필요한 이유</string>
+    <string name="a11y_why_lead">직접 조작에서는 Tapir가 실제 화면을 대신 누르고 읽어요. Android에서 한 앱이 다른 앱을 조작할 수 있는 공식 통로는 접근성 서비스뿐이에요.</string>
+    <string name="a11y_used_title">이 권한으로 하는 일</string>
+    <string-array name="a11y_used">
+        <item>맡기신 작업을 하는 동안 화면을 누르고, 밀고, 글자를 입력해요.</item>
+        <item>모델이 다음에 할 일을 볼 수 있도록 화면을 찍어요.</item>
+        <item>화면을 만지시면 알아채고 바로 멈춰요.</item>
+        <item>다른 앱 위에 떠 있는 대화창을 보여 줘요.</item>
+    </string-array>
+    <string name="a11y_never_title">이 권한으로 하지 않는 일</string>
+    <string-array name="a11y_never">
+        <item>작업이 없을 때는 화면을 읽거나 누르지 않아요.</item>
+        <item>비밀번호 칸으로 표시된 곳에는 입력하지 못하게 막혀 있고, Tapir가 알아본 로그인·인증번호·카드 정보 단계는 직접 하시도록 넘겨요.</item>
+        <item>금지된 앱(시스템 설정, 설치 화면, 금융 앱은 금지로 시작해요)과 Tapir 자신에서는 동작하지 않아요.</item>
+        <item>가상 화면 방식은 이 권한을 전혀 쓰지 않아요.</item>
+    </string-array>
+    <string name="a11y_off_title">끄는 방법</string>
+    <string-array name="a11y_off">
+        <item>설정 &gt; 접근성에서 설치된 앱(또는 다운로드한 앱) 목록의 Tapir를 찾아 주세요. 메뉴 이름은 폰마다 달라요. 켜고 끄는 것은 본인만 할 수 있어요.</item>
+        <item>끄면 직접 조작만 멈춰요.</item>
+    </string-array>
+
+    <!-- Settings: on-device models -->
+    <string name="brain_local_title">이 폰에서</string>
+    <string name="brain_local_body">모델 파일을 폰에서 직접 돌려요. 키가 필요 없고, 받은 뒤에는 네트워크도 필요 없어요. 여유 메모리가 많은 폰이 필요하고(모델만 약 5GB를 써요), API 방식보다 훨씬 느리고 덜 정확해요. 다른 큰 앱을 열면 Android가 Tapir를 닫을 수도 있어요.</string>
+    <string name="brain_local_privacy_note">폰 안의 모델을 쓰면 화면이 폰 밖으로 나가지 않아요.</string>
+    <string name="local_in_use">선택됨</string>
+    <string name="local_in_memory">메모리에 있음</string>
+    <string name="local_use">이 모델 쓰기</string>
+    <string name="local_download">내려받기</string>
+    <string name="local_delete">삭제</string>
+    <string name="local_delete_confirm">이 폰에서 파일을 지워요. 나중에 다시 받을 수 있어요.</string>
+    <string name="local_unload">메모리 비우기</string>
+    <string name="local_transferring">진행 중</string>
+    <string name="local_fit_comfortable">이 폰의 메모리에 여유 있게 들어가요.</string>
+    <string name="local_fit_tight">이 폰에서는 빠듯해요. 올라가 있는 동안 Android가 모델이나 작업 중인 앱을 닫을 수 있어요.</string>
+    <string name="local_fit_not_advised">이 폰에서는 권하지 않아요. 메모리가 부족해요.</string>
+    <string name="local_add_title">모델 추가</string>
+    <string name="local_add_body">Hugging Face 저장소나 파일 주소를 넣거나, 폰에 있는 .litertlm 파일을 고르세요.</string>
+    <string name="local_add_placeholder">소유자/저장소 또는 https://…</string>
+    <string name="local_add_address">주소로 추가</string>
+    <string name="local_add_file">파일 고르기</string>
+    <string name="local_memory_note">올린 모델은 작업이 끝나고 몇 분 뒤까지 메모리에 남아요. 램이 8GB 이하인 폰에서는 모델이 올라간 상태로 큰 앱을 열면 모델이 닫힐 수 있어요.</string>
+    <!-- Tasks run by the pilot -->
+    <string name="chat_task_continue">계속하기</string>
+    <string name="chat_task_stop">작업 멈추기</string>
+    <!-- Going back from Tapir's screen to the app the task works in did not work. -->
+    <string name="chat_return_failed_app">%1$s 앱을 다시 앞으로 가져오지 못해서 작업이 멈춰 있어요. 앱을 연 뒤 계속하기를 눌러 주세요.</string>
+    <string name="chat_return_failed">작업하던 앱을 다시 앞으로 가져오지 못해서 작업이 멈춰 있어요. 앱을 연 뒤 계속하기를 눌러 주세요.</string>
+    <string name="chat_hand_back">다 했어요, 계속하기</string>
+    <string name="access_question">%1$s 앱을 써도 될까요?</string>
+    <string name="access_once">이번 작업만</string>
+    <string name="access_conversation">이 대화 동안</string>
+    <string name="access_always">항상 허용</string>
+    <string name="access_no">아니요</string>
+    <string name="confirm_reason_flagged">모델이 이 단계를 위험하다고 표시했어요.</string>
+    <string name="confirm_reason_wording">결제·전송·삭제·확정처럼 보이는 동작이에요.</string>
+    <string name="confirm_reason_extra">%1$s에서는 누를 때마다 확인받기로 하셨어요.</string>
+    <string name="confirm_reason_extra_any">이 앱에서는 누를 때마다 확인받기로 하셨어요.</string>
+    <string name="handover_title_requested">직접 해 주세요</string>
+    <string name="handover_title_forbidden">%1$s 앱은 Tapir가 쓰지 않아요</string>
+    <string name="handover_body_secret_step">로그인이나 비밀번호, 인증번호를 넣는 단계 같아요. 이 부분은 직접 해 주세요. 끝나면 다 했어요를 눌러 주세요.</string>
+    <string name="handover_body_forbidden">%1$s에서 하는 이 부분은 직접 해 주세요.</string>
+    <string name="handover_login_app">로그인이라면 로그인 앱이 채우게 해 주세요.</string>
+    <string name="handover_login_manual">로그인이라면 직접 입력해 주세요.</string>
+    <string name="handover_how_virtual">화면을 열어서 해 주세요. 끝나면 다 했어요를 눌러 주세요.</string>
+    <string name="handover_how_direct">이제 화면은 직접 쓰시면 되고 Tapir는 기다려요. 끝나면 다 했어요를 눌러 주세요.</string>
+    <string name="handover_reason_secret_step">로그인이나 비밀번호, 인증번호를 넣는 단계 같아요.</string>
+    <string name="usage_tokens">토큰 %1$s개</string>
+    <string name="usage_tokens_cost">토큰 %1$s개 · 약 $%2$s (추정)</string>
+    <string name="pause_auth">모델 서비스가 API 키를 받아 주지 않았어요. 설정에서 키를 확인한 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_rate_limited">이 키로 들어온 요청이 너무 많대요. 1분쯤 기다렸다가 계속하기를 눌러 주세요.</string>
+    <string name="pause_overloaded">지금 모델 서비스가 바빠요. 잠시 뒤에 계속하기를 눌러 주세요.</string>
+    <string name="pause_network">모델 서비스에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_bad_request">모델 서비스가 요청을 거절했어요. 설정에서 모델과 서버를 확인한 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_context">이 작업이 모델이 기억할 수 있는 양을 넘었어요. 작업을 멈추고 더 짧게 다시 부탁하시거나, 설정에서 더 큰 모델을 골라 주세요.</string>
+    <string name="pause_cancelled">모델 호출이 중간에 끊겼어요. 계속하기를 눌러 다시 해 볼게요.</string>
+    <string name="pause_quota">모델 서비스 계정의 크레딧이나 사용 한도가 남지 않았어요. 서비스에서 확인한 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_model_unavailable">고른 모델을 쓸 수 없어요. 설정에서 다른 모델을 고른 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_not_configured">아직 모델이 설정되지 않았어요. 설정의 모델에서 하나 고른 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_steps">이 작업에서 단계를 많이 진행해서 확인하려고 멈췄어요. 계속하려면 계속하기를 눌러 주세요.</string>
+    <string name="pause_time">이 작업을 오래 하고 있어서 멈췄어요. 계속하려면 계속하기를 눌러 주세요.</string>
+    <string name="pause_failures">여러 단계가 연달아 잘 안 돼서 멈췄어요. 계속하기를 눌러 다시 해 보거나, 다르게 할 방법을 알려 주세요.</string>
+    <string name="pause_budget">이 작업에 정한 토큰을 다 써서 멈췄어요. 계속하려면 계속하기를 눌러 주세요.</string>
+    <string name="pause_service_detail">서비스가 보낸 설명: %1$s</string>
+    <string name="pause_repeating">같은 동작을 해도 변화가 없어서 멈췄어요. 다르게 할 방법을 알려 주시거나 계속하기를 눌러 주세요.</string>
+    <string name="pause_screen_turning">화면 방향이 계속 바뀌어서 멈췄어요. 화면을 보고 누르기 전에 방향이 달라지면 엉뚱한 곳을 누를 수 있어요. 폰을 한 방향으로 두신 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_screen_turning_virtual">앱 화면의 방향이 계속 바뀌어서 멈췄어요. 화면을 보고 누르기 전에 방향이 달라지면 엉뚱한 곳을 누를 수 있어요. 조작 화면을 열어 앱을 확인하신 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_no_action">다음에 할 일을 찾지 못했어요. 어떻게 할지 알려 주시거나 계속하기를 눌러 주세요.</string>
+    <string name="pause_refused">모델이 이 작업을 계속하지 않겠다고 했어요. 요청을 바꾸시거나 계속하기를 눌러 다시 물어볼 수 있어요.</string>
+    <string name="pause_secret_step">아직 로그인이나 비밀번호, 인증번호를 넣는 단계 같아서 멈췄어요. Tapir는 이 단계를 하지 않아요. 화면에서 직접 해 주시고 계속하기를 눌러 주세요.</string>
+    <string name="pause_screen_gone">조작 화면이 닫혀서 멈췄어요. 계속하기를 누르면 다시 열고 이어서 할게요.</string>
+    <string name="pause_task_interrupted">작업하던 중에 Tapir가 닫혔어요. 계속하기를 누르면 이어서 할게요.</string>
+    <string name="pause_not_set_up">Tapir가 아직 폰에 연결되지 않았어요. 위의 단계를 마친 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_not_set_up_direct">직접 조작이 아직 준비되지 않았어요. 위의 단계를 마친 뒤 계속하기를 눌러 주세요.</string>
+    <string name="pause_screen_failed">조작 화면을 열지 못했어요. 계속하기를 눌러 다시 해 볼게요.</string>
+    <string name="pause_screen_failed_direct">직접 조작을 시작하지 못했어요. 계속하기를 눌러 다시 해 볼게요.</string>
+
+    <!-- Settings: connecting a model -->
+    <string name="brain_address_cleartext">암호화되지 않아요. 같은 네트워크에 있는 누구나 보내는 내용(화면 사진과 키 포함)을 볼 수 있어요.</string>
+    <string name="url_empty">서버 주소를 입력해 주세요.</string>
+    <string name="url_characters">주소에는 띄어쓰기를 넣을 수 없어요.</string>
+    <string name="url_malformed">웹 주소 형식이 아니에요.</string>
+    <string name="url_scheme">주소는 https://로 시작해 주세요.</string>
+    <string name="url_user_info">주소에 사용자 이름이나 비밀번호는 넣지 말아 주세요.</string>
+    <string name="url_query">주소에 ?나 #는 넣지 말아 주세요.</string>
+    <string name="url_no_host">주소에 올바른 서버 이름이 없어요.</string>
+    <string name="url_host">주소의 서버 이름이 올바르지 않아요.</string>
+    <string name="url_port">포트 번호가 올바르지 않아요.</string>
+    <string name="url_https_only">https:// 주소만 쓸 수 있어요.</string>
+    <string name="url_cleartext_private">http://는 이 폰이나 192.168.x.x 같은 사설 주소에만 쓸 수 있어요. 그 밖에는 https://를 써 주세요.</string>
+    <string name="brain_check_no_key">먼저 키를 저장해 주세요.</string>
+    <string name="brain_check_no_model">먼저 모델을 골라 주세요.</string>
+    <string name="brain_check_no_address">먼저 서버 주소를 저장해 주세요.</string>
+    <string name="brain_check_key_rejected">키가 받아들여지지 않았어요.</string>
+    <string name="brain_check_unreachable">서버에 연결하지 못했어요.</string>
+    <string name="brain_check_model_unknown">이 키로는 이 모델을 쓸 수 없어요.</string>
+    <string name="brain_check_quota">계정의 크레딧이나 사용 한도가 남지 않았어요.</string>
+    <string name="brain_check_rate">지금 요청이 너무 많아요. 잠시 뒤에 다시 해 주세요.</string>
+    <string name="levels_summary">허용 %1$d · 누를 때 확인 %2$d · 먼저 묻기 %3$d · 금지 %4$d</string>
+    <string name="local_reasoning_on">켜기</string>
+    <string name="local_reasoning_off">끄기</string>
+    <string name="local_storage">모델 %1$s · 남은 공간 %2$s</string>
+    <string name="local_verified">확인됨</string>
+    <string name="local_hub_matched">Hugging Face와 일치</string>
+    <string name="local_unverified">확인 안 됨</string>
+    <string name="local_problem_network">인터넷에 연결되어 있지 않아요. 연결된 뒤에 다시 해 주세요.</string>
+    <string name="local_problem_metered">모바일 데이터처럼 요금이 드는 연결이에요. 그래도 받으려면 다운로드를 한 번 더 눌러 주세요.</string>
+    <string name="local_problem_space">폰에 남은 공간이 부족해요.</string>
+    <string name="local_problem_corrupt">받은 파일이 손상됐어요. 지우고 다시 받아 주세요.</string>
+    <string name="local_problem_not_found">그 주소에서 아무것도 찾지 못했어요.</string>
+    <string name="local_problem_access">이 모델은 Hugging Face에서 약관에 동의해야 해서 Tapir가 받을 수 없어요.</string>
+    <string name="local_problem_format">Tapir가 실행할 수 있는 모델 파일(.litertlm)이 아니에요.</string>
+    <string name="local_problem_too_large">파일이 너무 커요.</string>
+    <string name="local_problem_address">이 주소는 쓸 수 없어요. owner/repository 또는 https:// 주소를 써 주세요.</string>
+    <string name="local_problem_present">이미 목록에 있는 모델이에요.</string>
+    <string name="local_problem_unreadable">그 파일을 읽지 못했어요.</string>
+    <string name="local_problem_background">Android가 전송을 시작하게 해 주지 않았어요. Tapir를 연 상태에서 다시 해 주세요.</string>
+    <string name="local_problem_busy">다른 다운로드가 진행 중이에요. 끝날 때까지 기다리거나 취소해 주세요.</string>
+    <string name="local_problem_generic">잘 안 됐어요. 다시 해 주세요.</string>
+    <string name="local_add_several">이 저장소에는 모델 파일이 여러 개 있어요. 원하는 파일의 주소를 붙여 넣어 주세요.</string>
+    <string name="local_add_none">그 주소에는 .litertlm 모델 파일이 없어요.</string>
+    <string name="notification_title_task">Tapir가 작업 중이에요</string>
+    <string name="notification_task_text">부탁하신 일을 하고 있어요.</string>
+
+    <!-- Settings: on-device model marker -->
+    <string name="brain_labs_tag">실험실</string>
+
+    <!-- Settings: token budget per task (brain section) -->
+    <string name="budget_title">작업당 토큰 한도</string>
+    <string name="budget_body">작업 하나가 쓸 수 있는 최대 토큰 수예요. 한도에 닿으면 작업이 멈추고, 계속하기를 누르면 같은 한도만큼 더 쓸 수 있어요.</string>
+    <string name="budget_500k">50만</string>
+    <string name="budget_1m">100만</string>
+    <string name="budget_3m">300만</string>
+    <string name="budget_none">제한 없음</string>
+    <string name="budget_tokens_suffix">토큰</string>
+    <string name="budget_words">%1$s 토큰</string>
+    <string name="budget_words_about">약 %1$s 토큰</string>
+    <string name="budget_low_warning">스크린샷 두 장이 든 한 단계만으로도 이보다 많이 쓸 수 있어서, 작업이 바로 멈출 수 있어요.</string>
+
+    <!-- Settings: deleting the conversation and the local task records -->
+    <string name="data_delete_title">모든 대화와 기록 삭제</string>
+    <string name="data_delete_body">모든 대화, Tapir가 기억하는 대화 내용, 저장된 작업, %1$s, 알림을 지워요. 한도 계산에 쓰는 사용량은 남아요. 모두 이 폰에만 저장되어 있어요.</string>
+    <plurals name="data_task_records">
+        <item quantity="other">작업 기록 %d개</item>
+    </plurals>
+    <string name="data_delete_confirm_title">모든 대화와 기록을 삭제할까요?</string>
+    <string name="data_delete_confirm_body">삭제하면 되돌릴 수 없어요.</string>
+    <string name="data_delete_confirm">삭제</string>
+    <string name="data_delete_busy">작업이 진행 중이거나 잠시 멈춰 있어요. 먼저 작업 멈추기를 누른 뒤 삭제해 주세요.</string>
+
+    <!-- Settings: verifying the key (or the compatible server) before the model can be chosen -->
+    <string name="brain_access_checking_key">키를 확인하는 중이에요…</string>
+    <string name="brain_access_checking_server">서버를 확인하는 중이에요…</string>
+    <string name="brain_access_key_ok">키를 확인했어요</string>
+    <string name="brain_access_server_ok">서버가 응답했어요</string>
+    <string name="brain_access_key_rejected">키가 받아들여지지 않았어요. 키를 확인하거나 새로 저장해 주세요.</string>
+    <string name="brain_key_unreadable">저장된 키를 Tapir가 읽지 못했어요. 키를 지우고 다시 저장해 주세요.</string>
+    <string name="brain_access_no_permission">이 키로는 모델 목록을 볼 수 없어요.</string>
+    <string name="brain_access_unreachable">서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.</string>
+    <string name="brain_access_limited">요청이 너무 많거나 크레딧이 남지 않았어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="brain_access_server_error">서버에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="brain_access_failed">확인하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="brain_model_locked">키를 확인하면 고를 수 있어요.</string>
+    <string name="brain_model_locked_server">서버가 응답하면 고를 수 있어요.</string>
+    <string name="brain_models_no_list">이 서버는 모델 목록을 제공하지 않아요. 모델 이름을 입력해 주세요.</string>
+    <string name="brain_model_type_instead">이름 직접 입력하기</string>
+    <string name="brain_model_pick_instead">목록에서 고르기</string>
+
+    <!-- Menu (top left) -->
+    <plurals name="cd_menu_unread">
+        <item quantity="other">메뉴, 읽지 않은 알림 %d개</item>
+    </plurals>
+    <plurals name="cd_unread_count">
+        <item quantity="other">읽지 않음 %d개</item>
+    </plurals>
+
+    <!-- History: one row per past task -->
+    <string name="history_untitled">작업</string>
+    <string name="new_conversation">새 대화</string>
+    <string name="conversation_untitled">대화</string>
+    <string name="conversation_current">지금 대화</string>
+    <string name="conversation_open">열기</string>
+    <string name="conversation_no_tasks">아직 작업이 없어요</string>
+    <plurals name="conversation_tasks">
+        <item quantity="other">작업 %1$d개</item>
+    </plurals>
+    <string name="switch_busy_new">이 대화에서 작업이 진행 중이에요. 작업을 멈추고 새 대화를 시작할까요?</string>
+    <string name="switch_busy_open">이 대화에서 작업이 진행 중이에요. 작업을 멈추고 다른 대화를 열까요?</string>
+    <string name="switch_stop_and_start">멈추고 시작하기</string>
+    <string name="switch_stop_and_open">멈추고 열기</string>
+    <string name="conversation_delete">대화 삭제</string>
+    <string name="conversation_delete_confirm">이 대화를 삭제할까요? 대화의 작업 기록과 알림도 함께 지워져요. 되돌릴 수 없어요.</string>
+    <string name="conversation_delete_busy">이 대화에서 작업이 진행 중이에요. 작업을 멈추고 대화를 작업 기록, 알림과 함께 삭제할까요? 되돌릴 수 없어요.</string>
+    <string name="conversation_stop_and_delete">멈추고 삭제하기</string>
+    <string name="history_tokens">토큰 %1$s</string>
+    <string name="history_cost">약 $%1$s (추정)</string>
+    <string name="outcome_done">완료</string>
+    <string name="outcome_not_done">완료 못 함</string>
+    <string name="outcome_paused">일시 중지됨</string>
+
+    <!-- Notifications: the inbox and the system notifications -->
+    <string name="notice_tag_question">질문</string>
+    <string name="notice_tag_app_access">앱 사용</string>
+    <string name="notice_open_chat">대화 열기</string>
+    <string name="cd_unread">읽지 않음</string>
+    <string name="notification_channel_alerts">작업 알림</string>
+    <string name="notification_channel_alerts_description">작업 중에 Tapir에게 도움이 필요하거나 작업이 끝나면 알려 드려요</string>
+    <string name="alert_title_question">Tapir가 물어볼 게 있어요</string>
+    <string name="alert_title_confirm">Tapir가 확인을 기다려요</string>
+    <string name="alert_title_app_access">Tapir가 앱을 써도 되는지 물어요</string>
+    <string name="alert_title_hand_over">직접 해 주세요</string>
+    <string name="alert_title_paused">작업이 멈췄어요</string>
+    <string name="alert_title_done">작업을 마쳤어요</string>
+    <string name="alert_title_not_done">작업을 끝내지 못했어요</string>
+
+    <!-- Settings: the API key field -->
+    <string name="brain_key_show">키 보기</string>
+    <string name="brain_key_hide">키 숨기기</string>
+    <string name="brain_key_paste">붙여 넣기</string>
+    <string name="brain_key_clipboard_empty">클립보드에 텍스트가 없어요.</string>
+    <plurals name="brain_key_length">
+        <item quantity="other">%d자</item>
+    </plurals>
+    <!-- The PiP window's host task as a Recents card -->
+    <string name="agent_pip_host_label">에이전트 화면</string>
+    <!-- Limits and prices -->
+    <string name="limits_title">한도와 가격</string>
+    <string name="limits_body">작업당 예산, API 사용량의 하루·월 한도, 비용 계산에 쓰는 가격이에요.</string>
+    <string name="limits_note">토큰 수와 아래 가격으로 계산한 추정치이고, 실제 청구액이 아니에요. 확실한 상한은 서비스 콘솔의 지출 한도뿐이에요.</string>
+    <string name="limits_usage">%1$s 토큰 · 약 $%2$s</string>
+    <string name="limits_used">사용: %1$s</string>
+    <string name="limits_usage_unpriced">그중 %1$s 토큰은 가격이 없는 모델에서 나와서 금액에 들어가지 않았어요.</string>
+    <string name="limits_today_title">오늘</string>
+    <string name="limits_today_body">자정에 초기화돼요. 비워 두면 한도가 없어요.</string>
+    <string name="limits_cycle_title">월간</string>
+    <string name="limits_cycle_body">이번 주기는 %1$s부터 %2$s까지예요. 비워 두면 한도가 없어요.</string>
+    <string name="limits_tokens_label">토큰 한도</string>
+    <string name="limits_money_label">지출 한도(추정)</string>
+    <string name="limits_money_suffix">USD</string>
+    <string name="limits_cycle_day_label">주기 시작일</string>
+    <string name="limits_cycle_day_note">1–31일이에요. 짧은 달에는 그 달의 마지막 날에 시작해요.</string>
+    <string name="limits_no_price_warning">%1$s 모델은 가격이 없어서, 아래에 가격을 넣기 전까지 지출 한도에 반영되지 않아요. 토큰 한도는 그대로 적용돼요.</string>
+    <string name="limits_reset_title">사용량 초기화</string>
+    <string name="limits_reset_body">오늘과 모든 주기에 쌓인 사용량을 지워요. 대화와 기록을 지워도 이 사용량은 남아요.</string>
+    <string name="limits_reset_confirm_title">사용량을 초기화할까요?</string>
+    <string name="limits_reset_confirm_body">한도가 0부터 다시 계산돼요. 되돌릴 수 없어요.</string>
+    <string name="limits_reset_confirm">초기화</string>
+    <string name="prices_title">가격</string>
+    <string name="prices_body">100만 토큰당 USD예요. 기본 Claude 가격(2026-11 기준)은 바꿀 수 있고, 다른 모델은 여기에 가격을 넣어야 해요.</string>
+    <string name="prices_built_in">기본값</string>
+    <string name="prices_overridden">직접 입력</string>
+    <string name="prices_line">입력 $%1$s · 출력 $%2$s · 캐시 읽기 %3$s · 캐시 쓰기 %4$s</string>
+    <string name="prices_same_as_input">입력과 같음</string>
+    <string name="prices_edit">수정</string>
+    <string name="prices_delete">삭제</string>
+    <string name="prices_restore">기본값으로</string>
+    <string name="prices_add">가격 추가</string>
+    <string name="prices_save">저장</string>
+    <string name="prices_model_label">모델 ID</string>
+    <string name="prices_input_label">입력</string>
+    <string name="prices_output_label">출력</string>
+    <string name="prices_cache_read_label">캐시 읽기(선택)</string>
+    <string name="prices_cache_write_label">캐시 쓰기(선택)</string>
+    <string name="prices_cache_note">캐시 가격을 비워 두면 입력 가격으로 계산해요.</string>
+    <string name="prices_invalid">모델 ID와 입력·출력 가격을 넣어 주세요(소수점 6자리까지).</string>
+    <string name="prices_per_million">$/1M</string>
+    <string name="pause_spend_today_tokens">오늘의 토큰 한도에 도달했어요. 설정 › 한도와 가격에서 한도를 올리거나 자정까지 기다려 주세요.</string>
+    <string name="pause_spend_today_money">오늘의 지출 한도(추정)에 도달했어요. 설정 › 한도와 가격에서 한도를 올리거나 자정까지 기다려 주세요.</string>
+    <string name="pause_spend_cycle_tokens">이번 달 토큰 한도에 도달했어요. 설정 › 한도와 가격에서 한도를 올리거나 다음 주기가 시작될 때까지 기다려 주세요.</string>
+    <string name="pause_spend_cycle_money">이번 달 지출 한도(추정)에 도달했어요. 설정 › 한도와 가격에서 한도를 올리거나 다음 주기가 시작될 때까지 기다려 주세요.</string>
+
+    <!-- 설정 > 정보 -->
+    <string name="about_title">정보</string>
+    <string name="about_licences">오픈소스 라이선스</string>
+    <string name="about_privacy">개인정보처리방침</string>
+    <string name="about_terms">이용약관</string>
+    <string name="about_version">버전</string>
+    <string name="about_version_value">%1$s (%2$d)</string>
+    <string name="about_address_not_set">주소 준비 중</string>
+    <string name="about_no_browser">이 휴대폰에는 웹 페이지를 열 수 있는 앱이 없어요.</string>
+    <string name="licences_intro">Tapir에는 아래 오픈소스 소프트웨어가 들어 있어요. 라이선스나 고지문을 누르면 전문을 볼 수 있어요.</string>
+    <string name="licences_texts_title">라이선스</string>
+    <plurals name="licences_used_by">
+        <item quantity="other">구성 요소 %1$d개에 적용</item>
+    </plurals>
+    <string name="licences_notices_title">구성 요소에 포함된 고지문</string>
+    <string name="licences_components_title">구성 요소</string>
+    <string name="licences_unknown">라이선스 확인 안 됨</string>
+    <string name="licences_missing">이 빌드에는 오픈소스 구성 요소 목록이 없어요.</string>
+
+    <!-- 첫 실행 안내(무엇이 어디로 전송되는지); 버튼으로만 넘어갈 수 있음 -->
+    <string name="notice_title">시작하기 전에</string>
+    <string name="notice_body_data">Tapir는 맡긴 일을 수행하기 위해 대화 내용과 작업 중인 화면의 캡처를, 사용자가 직접 고른 AI 서비스로 보냅니다. 화면 캡처에는 그 화면에 보이는 모든 것이 담길 수 있습니다.</string>
+    <string name="notice_body_when">전송은 작업을 시킨 동안에만 일어나고, 앱은 개발자에게 아무것도 보내지 않습니다. 기기 내 모델을 고르면 휴대폰 밖으로 나가지 않습니다.</string>
+    <string name="notice_body_caution">AI는 실수할 수 있습니다. 의도하지 않은 앱이나 화면을 열면 그 화면의 캡처도 전송될 수 있으니, 작업 중에는 화면을 지켜봐 주세요.</string>
+    <string name="notice_full_text">전문:</string>
+    <string name="notice_accept">동의하고 시작</string>
+
+    <!-- 직접 조작의 접근성 고지(Google Play: 앱 안 고지와 동의) -->
+    <string name="disclosure_title">직접 조작을 켜기 전에</string>
+    <string name="disclosure_service">직접 조작은 Android 접근성 서비스를 사용합니다.</string>
+    <string name="disclosure_access">Tapir는 이 서비스로 작업 중인 화면을 캡처하고, 화면에 떠 있는 창과 화면 항목(글자 포함)을 읽습니다. 맡긴 일을 위해 탭·스와이프·글자 입력을 하고 뒤로·홈 버튼을 누릅니다. 작업 중 사용자가 화면을 만지면 바로 멈추기 위해 터치를 감지하고, 다른 앱 위에 조작 창을 띄웁니다.</string>
+    <string name="disclosure_sharing">맡긴 일을 수행하기 위해, 캡처한 화면이 사용자가 직접 고른 AI 서비스로 전송됩니다. Tapir가 쓸 수 없는 앱의 창을 만나면 그 앱의 이름(패키지 이름 포함)이, 글자를 입력할 때는 그 칸의 종류(한 줄·여러 줄·비밀번호 칸 여부)가 함께 전송됩니다. 접근성 서비스로 읽은 화면 항목 목록은 휴대폰 안에서만 쓰이고 전송되지 않습니다. 기기 내 모델을 고르면 아무것도 휴대폰 밖으로 나가지 않습니다. 앱은 개발자에게 아무것도 보내지 않으며, 이 정보를 광고나 분석에 쓰지 않습니다.</string>
+    <string name="disclosure_limits">화면을 읽고 조작하는 것은 작업을 시킨 동안뿐입니다. 금지로 설정한 앱의 화면은 읽지 않고 비밀번호 입력란에는 입력하지 않도록 만들어져 있습니다. 다만 AI의 실수나 화면 인식 실패로 의도하지 않은 화면이 열리거나 캡처될 수 있으니, 작업 중에는 화면을 지켜봐 주세요.</string>
+    <string name="disclosure_agree">동의</string>
+    <string name="disclosure_decline">동의 안 함</string>
+    <string name="setup_disclosure_title">직접 조작에 동의가 필요해요</string>
+    <string name="setup_disclosure_body">직접 조작은 접근성 서비스를 써요. Tapir가 이 서비스로 무엇을 하고 데이터가 어디로 가는지 읽고 정해 주세요. 동의하기 전에는 직접 조작이 시작되지 않아요.</string>
+    <string name="setup_disclosure_review">읽고 정하기</string>
+    <string name="mode_status_needs_agreement">동의 필요</string>
+    <string name="background_working">Tapir가 뒤에서 계속 작업하고 있어요. 알림에서 멈출 수 있어요.</string>
+    <string name="background_waiting">Tapir가 답을 기다리고 있어요. %1$d분 안에 Tapir 창을 열지 않으면 멈추고 조작 화면을 닫을게요.</string>
+    <string name="notification_title_working">Tapir가 조작 화면에서 작업 중이에요</string>
+    <string name="notification_title_waiting">Tapir가 답을 기다리고 있어요</string>
+    <string name="notification_title_hand_over">직접 해 주시길 기다리고 있어요</string>
+    <string name="notification_title_open">Tapir 조작 화면이 열려 있어요</string>
+    <string name="pause_left_waiting">기다리는 동안 Tapir 창이 하나도 없이 %1$d분이 지나서 멈췄어요. 조작 화면도 닫았어요. 계속하기를 누르면 다시 열고 이어서 할게요.</string>
+    <string name="alert_left_waiting_title">기다리다가 멈췄어요</string>
+    <string name="alert_left_waiting_text">Tapir를 열면 이어서 할 수 있어요.</string>
+</resources>

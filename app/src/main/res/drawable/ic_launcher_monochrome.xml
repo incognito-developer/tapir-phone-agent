@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Themed (single-colour) launcher icon: the mascot's silhouette, same geometry as
+  ic_launcher_foreground. The launcher tints it, so the saddle is left open (transparent)
+  instead of drawn in paper, and the eye is left out.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Body in front of the saddle. -->
+    <group>
+        <clip-path android:pathData="M30,36H55.44V72H30Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M48.24,42.48H66.24A12.24,12.24 0,0 1,66.24 66.96H48.24A12.24,12.24 0,0 1,48.24 42.48Z" />
+    </group>
+    <!-- Body behind the saddle. -->
+    <group>
+        <clip-path android:pathData="M69.84,36H84V72H69.84Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M48.24,42.48H66.24A12.24,12.24 0,0 1,66.24 66.96H48.24A12.24,12.24 0,0 1,48.24 42.48Z" />
+    </group>
+    <!-- Body outline, so the open saddle still reads as part of the body. -->
+    <path
+        android:pathData="M48.24,42.48H66.24A12.24,12.24 0,0 1,66.24 66.96H48.24A12.24,12.24 0,0 1,48.24 42.48Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.16" />
+    <!-- Snout. -->
+    <path
+        android:pathData="M40.32,51.84Q29.52,54 31.68,65.52"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="7.2"
+        android:strokeLineCap="round" />
+    <!-- Ear. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42.84,42.12a3.96,3.96 0,1 1,7.92 0a3.96,3.96 0,1 1,-7.92 0z" />
+    <!-- Legs. -->
+    <path
+        android:pathData="M44.64,62.64V75.6M51.84,62.64V75.6M65.52,62.64V75.6M72.72,62.64V75.6"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.4"
+        android:strokeLineCap="round" />
+</vector>

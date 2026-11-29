@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- HTTPS to huggingface.co (repository listing, chat template) and to the model file's host,
+         only when the user adds or downloads a model. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Downloads run on unmetered networks unless the user allows otherwise. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Model downloads / imports: a foreground service with a progress notification and Cancel. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Model hold (ModelHoldService): keeps the process at foreground-service priority while a
+         model is loaded. Android 14+ needs a type; none of the fixed types fits, so specialUse. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Runtime permission on API 33+; the host app requests it before the first download. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Bounded partial wake lock, held only while a transfer runs (screen-off downloads). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application>
+        <!-- LiteRT-LM's GPU backend opens the vendor OpenCL library; optional so the app still
+             installs (and falls back to CPU) where it is missing. libvndksupport is how the
+             runtime reaches vendor libraries on Android 12+. -->
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+        <uses-native-library android:name="libvndksupport.so" android:required="false" />
+
+        <service
+            android:name="app.tapir.agent.llm.ModelDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Held exactly while a model is loading or loaded (see ModelHold). Never sticky; never
+             started at boot. stopWithTask=false: onTaskRemoved releases the model itself. -->
+        <service
+            android:name="app.tapir.agent.llm.ModelHoldService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps an on-device language model loaded in memory while the user works with it, so a brief switch to another app (such as a file picker) does not unload it. Shown with an ongoing notification that has a Release action." />
+        </service>
+    </application>
+</manifest>
