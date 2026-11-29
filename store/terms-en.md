@@ -29,7 +29,7 @@ In these terms:
 The developer shows the following in the repository, where users can easily find it. The privacy policy and these terms can also be read on the pages linked from Settings > About in the app.
 
 1. The developer's nickname
-2. How to contact the developer (Article 21)
+2. How to contact the developer (Article 20)
 3. Privacy policy
 4. Terms of use
 5. Where to get the official release, and the fingerprint of the signing certificate used to check that an app is the official release
@@ -38,11 +38,11 @@ The developer shows the following in the repository, where users can easily find
 
 1. The developer posts these terms on the page linked from Settings > About in the app and in the repository, so that users can read them. Important provisions, such as the developer's disclaimers, are shown in bold.
 
-2. When the developer amends the terms, it posts the effective date, the changes and the reasons in the way described in paragraph 1. If a change is unfavourable to users or concerns a material matter, it is posted at least 7 days before the effective date. Earlier versions of the terms can be seen in the repository's change history.
+2. When the developer amends the terms, it posts the effective date, the changes and the reasons in the way described in paragraph 1. Earlier versions of the terms can be seen in the repository's change history.
 
-3. With the posting in paragraph 2, the developer also states that a user who does not express refusal may be deemed to have agreed to the amended terms; a user who has not expressed refusal by the effective date may be deemed to have agreed. A user who does not agree to the amended terms may end the agreement by uninstalling the app.
+3. Amended terms apply to a user from the time the user installs a version of the app that contains them and, on first launching that version, agrees to the amended terms as shown. A user who does not agree to the amended terms cannot use that version, and may end the agreement by uninstalling the app or keep using an earlier version. A user who keeps using an earlier version remains under the terms they agreed to before.
 
-4. Users may ask the developer about these terms by the means in Article 21.
+4. Users may ask the developer about these terms by the means in Article 20.
 
 5. The developer may amend these terms to the extent that this does not violate applicable laws, including the Act on the Regulation of Terms and Conditions, the Act on Promotion of Information and Communications Network Utilization and Information Protection, and the Personal Information Protection Act.
 
@@ -64,7 +64,7 @@ The developer shows the following in the repository, where users can easily find
 
 ### Article 7 (Personal information and screen captures)
 
-1. The app does not send or collect users' personal information to or on any server run by the developer, and the developer does not include tracking or advertising analytics tools in the app. The information the app handles, and information given in the course of contacting the developer under Article 21, are governed by applicable laws and the privacy policy. The privacy policy can be read on the page linked from Settings > About in the app and in the repository.
+1. The app does not send or collect users' personal information to or on any server run by the developer, and the developer does not include tracking or advertising analytics tools in the app. The information the app handles, and information given in the course of contacting the developer under Article 20, are governed by applicable laws and the privacy policy. The privacy policy can be read on the page linked from Settings > About in the app and in the repository.
 
 2. Screen captures the agent takes for a task are used only for temporary processing to carry out the task, and the app does not keep them permanently in the phone's storage. However, when the user uses an AI service they connected, the screen captures are sent directly to that service to carry out the task.
 
@@ -77,8 +77,6 @@ The developer shows the following in the repository, where users can easily find
 1. The developer exercises its rights and performs its duties under applicable laws and these terms in good faith.
 
 2. The developer publishes its privacy policy and complies with it.
-
-3. When the developer learns of an error in the app, it makes reasonable efforts to fix it.
 
 ### Article 9 (User's duties)
 
@@ -170,7 +168,7 @@ The developer shows the following in the repository, where users can easily find
 
 1. Copyright in the app made by the developer (including its source code, design, user interface and documents) belongs to the developer.
 
-2. The app and its source code are distributed under the Apache License, Version 2.0. Anyone may use, copy, modify and distribute the app and its source code under the conditions of that licence. Where these terms and that licence differ on the use, copying, modification or distribution of the app or its source code, the licence prevails.
+2. The app (including the official release) and its source code are distributed under the Apache License, Version 2.0. Anyone may copy, modify and distribute the app and its source code under the conditions of that licence, and on copying, modification and distribution that licence prevails over these terms. The cautions, conditions of use and the developer's disclaimers that apply when using the official release are set out in these terms.
 
 3. Third-party open-source software included in the app is subject to its own licence. The licences can be read in Settings > About in the app and in the repository.
 
@@ -231,15 +229,9 @@ Because the developer does not collect users' contact details, notices to all us
 
 3. These terms may be provided in Korean and English. If the Korean and English versions differ or conflict in interpretation, the Korean version prevails.
 
-### Article 20 (Complaints and dispute resolution)
+### Article 20 (Contact and feedback)
 
-1. The developer explains how users can submit opinions or complaints in Article 21 and in the repository.
-
-2. Where a user's opinion or complaint is objectively found to be justified, the developer deals with it within a reasonable period.
-
-### Article 21 (Contact)
-
-1. For questions about these terms or the app, open an issue in the repository (Issues).
+1. For questions, opinions or complaints about these terms or the app, open an issue in the repository (Issues).
 
 2. Anyone can read issues. Do not post personal information, API keys, or screen captures that show personal information in an issue.
 
