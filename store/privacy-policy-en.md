@@ -1,6 +1,6 @@
 # Tapir Privacy Policy
 
-Effective date: 28 November 2026
+Effective date: [effective date]
 
 Tapir: Phone Agent ("the app") lets an AI carry out tasks you give it in chat by looking at your phone's screen and operating it. This policy explains what information the app handles, where it is stored and where it is sent.
 
@@ -15,9 +15,16 @@ Tapir: Phone Agent ("the app") lets an AI carry out tasks you give it in chat by
 
 The app sends nothing to the developer. The app has no developer-run server, no sign-up or account, and no advertising, analytics or crash-reporting tools. The app does not send your conversations, screens, API key or usage records to the developer.
 
-However, if you installed the app from Google Play, Google gives the developer statistics such as install counts, countries and device types, and ratings and reviews. If you have agreed on your device to share usage and diagnostics data, error reports from when the app stops unexpectedly may also be provided to the developer. This information is collected by Google; what it contains and how it is handled is governed by Google's policies.
+Nor does the app contact GitHub or the developer to check for updates or for any other reason.
 
-- Google: https://policies.google.com/privacy
+### GitHub
+
+The app's source code and installation files are published in a GitHub repository (https://github.com/incognito-developer/tapir-phone-agent).
+
+- When you view the repository or download an installation file, GitHub may receive connection information such as your IP address. That information is handled under GitHub's policies.
+- GitHub shows the developer aggregate statistics such as download counts per installation file and repository visit counts. The developer cannot tell from these who downloaded the app.
+- What you do on GitHub yourself, such as opening an issue or starring the repository, is public together with your GitHub account name, and the developer can see it too.
+- GitHub: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 ## 2. Information sent to the AI service you choose
 
@@ -70,6 +77,7 @@ To use an on-device model, its file has to be downloaded first. Only when you st
   - An address you typed in: that website's privacy policy
 - The app does not send your conversation, screen content or API key in this process.
 - The downloaded model file is stored on your phone and can be deleted in Settings.
+- When you pick a model file that is already on your phone, Android's file picker is used and the app reads only the file you picked. No connection is made then.
 
 ## 3. Information stored on your phone
 
@@ -111,6 +119,8 @@ Wireless debugging is a developer feature. While it is on, your phone's security
 - Notifications: to show task progress, the agent's questions and task-finished or task-paused notices.
 - Foreground service: to continue the task you gave after you leave the Tapir screen, and to let you stop it from the notification.
 - List of installed (launchable) apps: to find the app to open and to show per-app permission levels.
+- Network state: so that on a connection that costs money, such as mobile data, a model file is not downloaded until you confirm once more.
+- Wake lock: to keep the phone from going to sleep and cutting off a task or a model download.
 
 The app does not request location, contacts, camera, microphone, or photo and file access.
 
@@ -127,16 +137,12 @@ Information stored on your phone is kept until you delete it.
 
 ## 8. Age
 
-The app is intended for adults (18 or older, or the age of majority where you live if that is higher) and is not directed to minors.
+The app is intended for adults (19 or older, or the age of majority where you live if that is higher) and is not directed to minors.
 
 ## 9. Changes
 
-When this policy changes, the new version is posted on this page with a new effective date.
+When this policy changes, the new version is posted in the repository with a new effective date. Earlier versions can be seen in the repository's change history.
 
 ## 10. Contact
 
-For questions about privacy, email:
-
-[contact email]
-
-The same contact is shown under "Developer contact" on the Tapir: Phone Agent page in the Google Play Store.
+For questions about privacy, open an issue in the repository (Issues). Anyone can read issues, so do not post personal information, API keys, or screen captures that show personal information. Report security problems that should not be public through "Report a vulnerability" on the repository's Security tab.

@@ -75,7 +75,7 @@ The app needs Android 12 or newer. There is no prebuilt APK yet.
 - **Other apps' terms.** Some apps and sites forbid automated use. Whether you may use Tapir with a given app is for you to check.
 - **Shell privilege.** The virtual screen uses Wireless debugging, a developer feature that gives the helper process more access than a normal app has.
 
-Tapir is provided as is, without warranty of any kind. See the [licence](LICENSE).
+Tapir is provided as is, without warranty of any kind. See the [licence](LICENSE). Before using the app, please also read the [terms of use](store/terms-en.md) and the [privacy policy](store/privacy-policy-en.md).
 
 ## How this was made
 
