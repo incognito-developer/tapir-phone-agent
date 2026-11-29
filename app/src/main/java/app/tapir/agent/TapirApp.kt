@@ -74,6 +74,8 @@ import app.tapir.agent.settings.AccessibilityConsent
 import app.tapir.agent.settings.AppLevelsController
 import app.tapir.agent.settings.BrainSettingsController
 import app.tapir.agent.settings.DataNoticeSetting
+import app.tapir.agent.settings.PrefsVersionStore
+import app.tapir.agent.settings.TermsConsent
 import app.tapir.agent.settings.LocalModelsController
 import app.tapir.agent.settings.PrefsFlagStore
 import app.tapir.agent.settings.SmallWindowsSetting
@@ -106,6 +108,14 @@ class TapirApp : Application() {
     internal lateinit var brainSettings: BrainSettingsController
         private set
     internal lateinit var appPolicy: AndroidAppPolicy
+        private set
+
+    /**
+     * The terms of use, agreed to before anything else (first launch, and the first launch of a
+     * version whose terms changed); nothing goes to an AI service and no task starts or continues
+     * before that.
+     */
+    internal lateinit var terms: TermsConsent
         private set
 
     /** The first-run notice; nothing goes to an AI service and no task starts before it is accepted. */
@@ -188,11 +198,20 @@ class TapirApp : Application() {
         return then
     }
 
+    /** The terms' agree button: recorded; after a change of terms the key is verified again now that requests may be made. */
+    internal fun acceptTerms() {
+        terms.accept()
+        if (dataNotice.accepted.value) brainSettings.reloadModels()
+    }
+
     /** The first-run notice's button: recorded, and the key is verified now that requests may be made. */
     internal fun acceptDataNotice() {
         dataNotice.accept()
         brainSettings.reloadModels()
     }
+
+    /** Nothing goes to an AI service before the terms and the first-run notice are agreed to. */
+    private fun mayContactAi() = terms.accepted.value && dataNotice.accepted.value
 
     internal val appLevels: AppLevelsController by lazy { AppLevelsController(this, scope, appPolicy, launcherApps) }
 
@@ -204,6 +223,7 @@ class TapirApp : Application() {
         // policy exists. Small passive windows of Forbidden apps are covered instead of stopping
         // the work only while the user's option is on (strict until the setting is read).
         smallWindows = SmallWindowsSetting(PrefsFlagStore(this, SmallWindowsSetting.KEY))
+        terms = TermsConsent(PrefsVersionStore(this, TermsConsent.KEY))
         dataNotice = DataNoticeSetting(PrefsFlagStore(this, DataNoticeSetting.KEY))
         accessibilityConsent = AccessibilityConsent(PrefsFlagStore(this, AccessibilityConsent.KEY))
         DirectControl.configure(
@@ -256,7 +276,7 @@ class TapirApp : Application() {
         brainSettings = BrainSettingsController(
             { getString(it) }, scope, PrefsBrainSettingsStore(this), keys, catalog,
             onChanged = { brain.invalidate() },
-            mayContact = { dataNotice.accepted.value },
+            mayContact = ::mayContactAi,
         )
         chat = ChatSession(
             scope = scope,
@@ -279,6 +299,7 @@ class TapirApp : Application() {
                 override fun resetCost() = costs.reset()
                 override fun estimatedCostUsd(): Double? = costs.totalUsd()
                 override fun noticeAccepted(): Boolean = dataNotice.accepted.value
+                override fun termsAccepted(): Boolean = terms.accepted.value
             },
             log = AndroidCoreLog,
             cropper = AndroidTargetCropper,

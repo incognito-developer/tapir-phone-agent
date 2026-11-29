@@ -659,6 +659,22 @@
     <string name="licences_unknown">Licence not checked</string>
     <string name="licences_missing">This build has no list of open-source components.</string>
 
+    <!-- The terms of use, agreed to at the first launch (and again when they change); before everything else -->
+    <string name="terms_title">Before you use Tapir</string>
+    <string name="terms_lead_first">Tapir lets an AI operate the other apps on your phone for you. Please read this before you start.</string>
+    <string name="terms_lead_changed">The terms of use have changed. To keep using Tapir, please read the new terms and agree.</string>
+    <string-array name="terms_points">
+        <item>The AI can make mistakes. It may tap or type the wrong thing, or pay, send or delete something you did not intend. Keep an eye on the screen while it works.</item>
+        <item>You are responsible for what the agent does and its results, and for your AI service\'s charges.</item>
+        <item>The screen being worked on, including notifications and pop-ups, is sent to the AI service you choose. Nothing is sent to the developer.</item>
+        <item>Tapir is free and provided as is. Unless the developer acted with intent or gross negligence, the developer is not liable for damage from using it.</item>
+        <item>Only adults may use Tapir: 19 or older, or the age of majority where you live if that is higher.</item>
+    </string-array>
+    <string name="terms_full_terms">Full terms of use</string>
+    <string name="terms_privacy">Privacy policy</string>
+    <string name="terms_agree">I agree to the above and the terms of use</string>
+    <string name="terms_decline">Don\'t agree</string>
+
     <!-- The first-run notice (what is sent where); only its button gets past it -->
     <string name="notice_title">Before you start</string>
     <string name="notice_body_data">To carry out the tasks you give it, Tapir sends your conversation and captures of the screen it is working on to the AI service you chose. A screen capture can contain everything visible on that screen.</string>

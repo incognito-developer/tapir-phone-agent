@@ -158,6 +158,12 @@ internal interface ChatHost {
 
     /** False until the first-run notice is accepted: no new task starts before that. */
     fun noticeAccepted(): Boolean = true
+
+    /**
+     * False until the terms of use of this version are agreed to: no task starts or continues
+     * before that, not even one restored from before (unlike [noticeAccepted]).
+     */
+    fun termsAccepted(): Boolean = true
 }
 
 /** What the chat drives on the pilot. */
@@ -261,6 +267,11 @@ internal class ChatSession(
         val t = text.trim()
         if (t.isEmpty()) return
         val p = pilot ?: return
+        if (!host.termsAccepted()) {
+            // The chat screen shows the terms instead; nothing else gets here before them.
+            log.warn("request not sent: the terms of use are not agreed to")
+            return
+        }
         if (!DataNoticeSetting.mayStartTask(host.noticeAccepted(), inFlight(p.state.value))) {
             // Only reachable from the floating chat: the chat screen shows the notice instead.
             log.warn("request not sent: the first-run notice is not accepted")
@@ -298,6 +309,7 @@ internal class ChatSession(
             }
             choiceId == SYS_DECLINE -> Unit
             choiceId == SYS_CONTINUE -> {
+                if (!host.termsAccepted()) return
                 if (!DataNoticeSetting.mayStartTask(host.noticeAccepted(), pilot?.state?.value?.let(::inFlight) == true)) return
                 host.taskStarting()
                 scope.launch {

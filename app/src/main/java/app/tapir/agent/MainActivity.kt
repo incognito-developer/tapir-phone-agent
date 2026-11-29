@@ -79,6 +79,8 @@ import app.tapir.agent.ui.settings.LoginMethodPicker
 import app.tapir.agent.settings.AccessibilityConsent
 import app.tapir.agent.ui.setup.AccessibilityDisclosureDialog
 import app.tapir.agent.ui.setup.DataNoticeScreen
+import app.tapir.agent.ui.setup.TermsConsentScreen
+import app.tapir.agent.settings.TermsConsent
 import app.tapir.agent.ui.setup.SettingsTab
 import app.tapir.agent.ui.setup.SetupCard
 import app.tapir.agent.ui.setup.SetupController
@@ -135,8 +137,13 @@ class MainActivity : ComponentActivity() {
         followPipConditions(app.core)
         setContent {
             TapirTheme {
+                val termsAccepted by app.terms.accepted.collectAsState()
                 val noticeAccepted by app.dataNotice.accepted.collectAsState()
-                if (inPip) {
+                if (!termsAccepted) {
+                    // Before everything else (setup, the notice, the chat): the terms of use.
+                    // "Don't agree" closes the app and keeps nothing: asked again next time.
+                    TermsHost(app.terms.lead, onAgree = app::acceptTerms, onDecline = { finishAndRemoveTask() })
+                } else if (inPip) {
                     ChatPipContent(app.core, onGone = { leavePip() })
                 } else if (!noticeAccepted) {
                     // Before anything else, once: what is sent where. Only its button gets past it.
@@ -683,6 +690,21 @@ private fun AppLevelsHost(app: TapirApp, onBack: () -> Unit) {
         onBack = onBack,
         smallWindows = smallWindows,
         onSmallWindows = app.smallWindows::set,
+    )
+}
+
+/** The terms of use, with the legal addresses for the app's language (as in Settings > About). */
+@Composable
+private fun TermsHost(lead: TermsConsent.Lead, onAgree: () -> Unit, onDecline: () -> Unit) {
+    val context = LocalContext.current
+    val language = LocalConfiguration.current.locales[0].language
+    TermsConsentScreen(
+        lead = lead,
+        termsAddress = LegalLinks.address(LegalPage.TERMS, language),
+        privacyAddress = LegalLinks.address(LegalPage.PRIVACY_POLICY, language),
+        onOpenAddress = { openWebAddress(context, it) },
+        onAgree = onAgree,
+        onDecline = onDecline,
     )
 }
 

@@ -646,6 +646,22 @@
     <string name="licences_unknown">라이선스 확인 안 됨</string>
     <string name="licences_missing">이 빌드에는 오픈소스 구성 요소 목록이 없어요.</string>
 
+    <!-- 이용약관 동의(첫 실행, 약관이 바뀐 뒤 첫 실행); 다른 모든 화면보다 먼저 -->
+    <string name="terms_title">Tapir를 쓰기 전에</string>
+    <string name="terms_lead_first">Tapir는 AI가 휴대폰의 다른 앱을 대신 조작하는 앱이에요. 시작하기 전에 아래 내용을 확인해 주세요.</string>
+    <string name="terms_lead_changed">이용약관이 바뀌었어요. 계속 쓰려면 바뀐 약관을 확인하고 동의해 주세요.</string>
+    <string-array name="terms_points">
+        <item>AI는 실수할 수 있어요. 잘못 누르거나 잘못 입력하거나, 의도하지 않은 결제·전송·삭제를 할 수 있어요. 작업하는 동안 화면을 지켜봐 주세요.</item>
+        <item>에이전트가 한 동작과 그 결과, AI 서비스 요금은 사용자 책임이에요.</item>
+        <item>작업 중인 화면은 알림과 팝업까지 포함해 사용자가 고른 AI 서비스로 전송돼요. 개발자에게는 아무것도 전송되지 않아요.</item>
+        <item>Tapir는 무료로, 있는 그대로 제공돼요. 개발자의 고의나 중대한 과실이 없는 한, 개발자는 앱 사용으로 생긴 손해를 책임지지 않아요.</item>
+        <item>만 19세 이상(사는 곳의 성년 나이가 더 높으면 그 나이 이상)만 쓸 수 있어요.</item>
+    </string-array>
+    <string name="terms_full_terms">이용약관 전문</string>
+    <string name="terms_privacy">개인정보처리방침</string>
+    <string name="terms_agree">위 내용과 이용약관에 동의해요</string>
+    <string name="terms_decline">동의 안 함</string>
+
     <!-- 첫 실행 안내(무엇이 어디로 전송되는지); 버튼으로만 넘어갈 수 있음 -->
     <string name="notice_title">시작하기 전에</string>
     <string name="notice_body_data">Tapir는 맡긴 일을 수행하기 위해 대화 내용과 작업 중인 화면의 캡처를, 사용자가 직접 고른 AI 서비스로 보냅니다. 화면 캡처에는 그 화면에 보이는 모든 것이 담길 수 있습니다.</string>

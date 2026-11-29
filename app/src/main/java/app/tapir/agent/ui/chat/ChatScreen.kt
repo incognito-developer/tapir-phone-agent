@@ -58,6 +58,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.tapir.agent.R
 import app.tapir.agent.ui.agentscreen.AgentScreenState
@@ -322,20 +323,24 @@ fun TapirButton(
     filled: Boolean = false,
     icon: ImageVector? = null,
     enabled: Boolean = true,
+    /** The label may take several lines (a long one at large font sizes) instead of being cut. */
+    wrap: Boolean = false,
 ) {
     val colors = TapirTheme.colors
     val content = if (filled) colors.onUserBubble else colors.textPrimary
+    // A label on several lines would reach into the round ends of a pill.
+    val shape = if (wrap) RoundedCornerShape(24.dp) else CircleShape
     Row(
         modifier
             .alpha(if (enabled) 1f else 0.45f)
             .heightIn(min = 48.dp)
-            .clip(CircleShape)
+            .clip(shape)
             .then(
                 if (filled) Modifier.background(colors.userBubble)
-                else Modifier.background(colors.surface).border(1.dp, colors.outline, CircleShape),
+                else Modifier.background(colors.surface).border(1.dp, colors.outline, shape),
             )
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 18.dp),
+            .padding(horizontal = 18.dp, vertical = if (wrap) 10.dp else 0.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -343,7 +348,11 @@ fun TapirButton(
             Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(label, color = content, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        if (wrap) {
+            Text(label, color = content, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        } else {
+            Text(label, color = content, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        }
     }
 }
 

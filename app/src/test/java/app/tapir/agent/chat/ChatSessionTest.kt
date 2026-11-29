@@ -83,6 +83,8 @@ class ChatSessionTest {
         override fun estimatedCostUsd() = cost
         var accepted = true
         override fun noticeAccepted() = accepted
+        var termsAgreed = true
+        override fun termsAccepted() = termsAgreed
         var stopped = 0
         override fun taskStopped() {
             stopped++
@@ -195,6 +197,26 @@ class ChatSessionTest {
         chat.send("the second one")
         runCurrent()
         assertEquals(listOf("the second one"), pilot.sent)
+    }
+
+    @Test
+    fun beforeTheTermsAreAgreedTo_nothingIsSentOrContinued_notEvenATaskFromBefore() = runTest { chat, _ ->
+        host.termsAgreed = false
+        chat.send("Open Maps")
+        runCurrent()
+        assertTrue(chat.items.value.isEmpty())
+        assertEquals(0, host.starts)
+        // A task restored from before (paused) is not continued or added to either.
+        pilot.state.value = PilotState.Paused(PauseReason.Interrupted)
+        runCurrent()
+        chat.send("go on")
+        chat.paused(PauseReason.BrainFailed(BrainFailure.RATE_LIMITED))
+        chat.choose(chat.choices().single().id, ChatSession.SYS_CONTINUE)
+        runCurrent()
+        assertTrue(pilot.sent.isEmpty())
+        assertEquals(0, pilot.continues)
+        assertEquals(0, host.starts)
+        assertEquals(0, host.requests)
     }
 
     @Test
