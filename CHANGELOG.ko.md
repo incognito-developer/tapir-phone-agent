@@ -8,6 +8,13 @@ Tapir의 주요 변경 사항입니다. 버전은 [유의적 버전](https://sem
 
 ## [다음 버전]
 
+## [0.1.1] - 2026-12-02
+
+### 변경
+
+- 첫 실행 약관 화면의 요약에 여섯 번째 항목 추가. 자동 조작을 금지하는 앱과 서비스가 있고, 그런 곳에서 Tapir를 쓰면 계정이 제한되거나 정지될 수 있으며, 이는 사용자 책임이라는 내용입니다. 이용약관에는 이미 있던 내용(제12조, 제17조)이고 약관은 바뀌지 않았으므로, 이미 동의한 사용자에게 다시 묻지 않습니다.
+- README의 "위험"에 계정 정지를 명시. 기여 안내는 안전한 방법이 확인되기 전까지 받지 않는 것과 아예 하지 않는 것을 구분합니다.
+
 ### 추가
 
 - 기여 안내, 보안 정책, 이슈와 풀 리퀘스트 양식, 모든 풀 리퀘스트에 대한 자동 테스트.
@@ -29,5 +36,6 @@ Tapir의 주요 변경 사항입니다. 버전은 [유의적 버전](https://sem
 
 - 안드로이드 16(One UI 8) 삼성 폰, Claude Haiku 5.5(추론 강도 low). 나머지 모델과 제공자는 실험 기능입니다.
 
-[다음 버전]: https://github.com/incognito-developer/tapir-phone-agent/compare/v0.1.0...HEAD
+[다음 버전]: https://github.com/incognito-developer/tapir-phone-agent/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/incognito-developer/tapir-phone-agent/releases/tag/v0.1.1
 [0.1.0]: https://github.com/incognito-developer/tapir-phone-agent/releases/tag/v0.1.0

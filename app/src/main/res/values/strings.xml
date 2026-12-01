@@ -671,6 +671,7 @@
         <item>The screen being worked on, including notifications and pop-ups, is sent to the AI service you choose. The developer runs no server, and the app is not built to send anything to the developer.</item>
         <item>Tapir is free and provided as is. Unless the developer acted with intent or gross negligence, the developer is not liable for damage from using it.</item>
         <item>Only adults may use Tapir: 19 or older, or the age of majority where you live if that is higher.</item>
+        <item>Some apps and services forbid automated use. If you use Tapir there, your account may be restricted or suspended, and that is also your responsibility.</item>
     </string-array>
     <string name="terms_full_terms">Full terms of use</string>
     <string name="terms_privacy">Privacy policy</string>

@@ -8,6 +8,13 @@ Downloads are on the [releases page](https://github.com/incognito-developer/tapi
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-02
+
+### Changed
+
+- The summary on the first-launch terms screen has a sixth point: some apps and services forbid automated use, an account may be restricted or suspended if Tapir is used there, and that is the user's responsibility. The terms of use already said this (Articles 12 and 17) and are unchanged, so people who already agreed are not asked again.
+- README: the risks name account suspension. The contribution guide separates what is declined until a safe way to do it is shown from what is not done at all.
+
 ### Added
 
 - Contribution guide, security policy, issue and pull request templates, and automatic tests for every pull request.
@@ -29,5 +36,6 @@ The first public pre-release.
 
 - A Samsung phone with Android 16 (One UI 8), with Claude Haiku 5.5 (low effort). Other models and providers are experimental.
 
-[Unreleased]: https://github.com/incognito-developer/tapir-phone-agent/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/incognito-developer/tapir-phone-agent/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/incognito-developer/tapir-phone-agent/releases/tag/v0.1.1
 [0.1.0]: https://github.com/incognito-developer/tapir-phone-agent/releases/tag/v0.1.0
