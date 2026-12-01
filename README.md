@@ -180,7 +180,7 @@ The tests need JDK 25 or newer: three ADB pairing tests use a TLS API that was a
 - **It can do the wrong thing.** Models misread screens and misunderstand requests. Tapir asks before risky steps, but the check relies on what the model says it is about to do, and it will miss cases. Watch what it does, especially in apps where a tap has consequences.
 - **You pay for the model.** Every step is a request to your provider. Set the limits before a long task.
 - **Screens are sent to the provider.** Whatever is visible in the app Tapir is operating goes to the model, including other people's messages and your personal data.
-- **Other apps' terms.** Some apps and sites forbid automated use. Whether you may use Tapir with a given app is for you to check.
+- **Other apps' terms and account suspension.** Some apps and sites forbid automated use. Whether you may use Tapir with a given app is for you to check. If a service restricts or suspends your account because Tapir was used, the developer is not responsible (Articles 12 and 17 of the [terms of use](store/terms-en.md)).
 - **Shell privilege.** The virtual screen uses Wireless debugging, a developer feature that gives the helper process more access than a normal app has.
 
 Tapir is provided as is, without warranty of any kind. See the [licence](LICENSE). Before using the app, please also read the [terms of use](store/terms-en.md) and the [privacy policy](store/privacy-policy-en.md).

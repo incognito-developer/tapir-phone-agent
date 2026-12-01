@@ -18,10 +18,15 @@ Thank you for your interest. Tapir is maintained by one person in their spare ti
 
 ## What Tapir will not do
 
-To keep the scope clear, pull requests in these directions will be declined:
+**Not until a safe way to do it is shown**
 
 - Running a step that needs your approval (buying, sending, deleting, installing, granting permissions, calling) without asking, or an option to turn those checks off.
 - Typing passwords, card numbers or other secrets for the user.
+
+For a change in this direction, open an issue with the design before you write code. A pull request that does not explain how it stays safe, and what happens when it fails, will be declined.
+
+**Not at all**
+
 - A server run by the project, analytics, crash reporting, or anything that sends data to the developer.
 - Ads or paid features.
 
