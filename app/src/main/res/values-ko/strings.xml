@@ -315,7 +315,7 @@
     <string name="level_extra">누를 때마다 확인</string>
     <string name="level_extra_body">누르기와 Enter 전에 매번 물어봐요.</string>
     <string name="level_ask">먼저 묻기</string>
-    <string name="level_ask_body">이 앱을 쓰기 전에 물어봐요.</string>
+    <string name="level_ask_body">이 앱을 사용하기 전에 물어봐요.</string>
     <string name="level_forbidden">금지</string>
     <string name="level_forbidden_body">이 앱에서는 작업하지 않도록 만들어져 있어요.</string>
     <string name="level_locked">항상 금지</string>
@@ -364,7 +364,7 @@
     <string name="brain_local_privacy_note">폰 안의 모델을 쓰면 화면이 폰 밖으로 나가지 않아요.</string>
     <string name="local_in_use">선택됨</string>
     <string name="local_in_memory">메모리에 있음</string>
-    <string name="local_use">이 모델 쓰기</string>
+    <string name="local_use">이 모델 사용</string>
     <string name="local_download">내려받기</string>
     <string name="local_delete">삭제</string>
     <string name="local_delete_confirm">이 폰에서 파일을 지워요. 나중에 다시 받을 수 있어요.</string>
@@ -649,7 +649,7 @@
     <string name="licences_missing">이 빌드에는 오픈소스 구성 요소 목록이 없어요.</string>
 
     <!-- 이용약관 동의(첫 실행, 약관이 바뀐 뒤 첫 실행); 다른 모든 화면보다 먼저 -->
-    <string name="terms_title">Tapir를 쓰기 전에</string>
+    <string name="terms_title">Tapir를 사용하기 전에</string>
     <string name="terms_lead_first">Tapir는 AI가 휴대폰의 다른 앱을 대신 조작하는 앱이에요. 시작하기 전에 아래 내용을 확인해 주세요.</string>
     <string name="terms_lead_changed">이용약관이 바뀌었어요. 계속 쓰려면 바뀐 약관을 확인하고 동의해 주세요.</string>
     <!-- 5번은 4번을 번호로 가리킨다: 순서를 바꾸면 5번 문구도 고칠 것 -->
