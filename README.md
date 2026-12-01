@@ -167,6 +167,8 @@ A debug build is signed with a different key from the releases, so it cannot be 
 <details>
 <summary><b>Running the tests</b></summary>
 
+The tests need JDK 25 or newer: three ADB pairing tests use a TLS API that was added in JDK 25.
+
 ```bash
 ./gradlew :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest :adb:testDebugUnitTest
 ```

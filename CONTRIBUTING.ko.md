@@ -27,7 +27,7 @@
 
 ## 빌드와 테스트
 
-JDK(17 이상)와 Android SDK(API 36)가 필요합니다. 앱은 안드로이드 12 이상에서 동작합니다.
+JDK와 Android SDK(API 36)가 필요합니다. 앱 빌드는 JDK 17 이상이면 됩니다. 테스트는 JDK 25 이상이 필요합니다. ADB 페어링 테스트 3개가 JDK 25에 추가된 TLS API를 쓰기 때문입니다. 앱은 안드로이드 12 이상에서 동작합니다.
 
 ```bash
 ./gradlew assembleDebug

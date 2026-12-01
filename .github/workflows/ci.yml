@@ -33,11 +33,13 @@ jobs:
       - name: Check the Gradle wrapper jar
         run: echo "7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
 
-      - name: Set up JDK 21
+      # JDK 25, not the build's minimum (17): three ADB pairing tests call the TLS exporter
+      # (ExtendedSSLSession.exportKeyingMaterialData) that the JDK only has since 25.
+      - name: Set up JDK 25
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: gradle
 
       # Uses the runner's preinstalled Android SDK (ANDROID_HOME); AGP installs a missing platform itself.

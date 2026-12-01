@@ -27,7 +27,7 @@ To keep the scope clear, pull requests in these directions will be declined:
 
 ## Building and testing
 
-You need a JDK (17 or newer) and the Android SDK (API 36). The app runs on Android 12 or newer.
+You need a JDK and the Android SDK (API 36). JDK 17 or newer builds the app. The tests need JDK 25 or newer, because three ADB pairing tests use a TLS API that was added in JDK 25. The app runs on Android 12 or newer.
 
 ```bash
 ./gradlew assembleDebug

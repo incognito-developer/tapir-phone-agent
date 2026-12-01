@@ -167,6 +167,8 @@ JDK(17 이상)와 Android SDK(API 36)가 필요합니다.
 <details>
 <summary><b>테스트 실행</b></summary>
 
+테스트는 JDK 25 이상이 필요합니다. ADB 페어링 테스트 3개가 JDK 25에 추가된 TLS API를 씁니다.
+
 ```bash
 ./gradlew :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest :adb:testDebugUnitTest
 ```
