@@ -43,8 +43,10 @@ jobs:
           cache: gradle
 
       # Uses the runner's preinstalled Android SDK (ANDROID_HOME); AGP installs a missing platform itself.
+      # --no-build-cache: gradle.properties turns the build cache on, and setup-java restores ~/.gradle from the
+      # last run, so without it tests whose inputs did not change are taken FROM-CACHE instead of being run.
       - name: Unit tests and debug build
-        run: ./gradlew --no-daemon --stacktrace :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest :adb:testDebugUnitTest assembleDebug
+        run: ./gradlew --no-daemon --stacktrace --no-build-cache :cloud:test :pilot:test :llm:testDebugUnitTest :app:testDebugUnitTest :hand:testDebugUnitTest :direct:testDebugUnitTest :adb:testDebugUnitTest assembleDebug
 
       - name: Upload test reports
         if: failure()
