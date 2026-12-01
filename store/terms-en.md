@@ -205,7 +205,8 @@ Except as otherwise provided in Article 17, if the developer or the user causes 
    5. **AI service charges (including charges higher than expected because of repeated work);**
    6. **damage from security incidents or information leaks caused by security vulnerabilities of the phone's manufacturer or operating system, or by the user's device environment (rooting, missing security updates, malware infection, unsafe networks and so on);**
    7. **damage from prompt injection contained in external content such as screens, notifications, web pages and messages, or from security vulnerabilities or malicious behaviour of compatible servers or on-device models that the user connected or added;**
-   8. **damage from installing or using an app that is not the official release (an installation file obtained elsewhere, or an app modified or built by a third party).**
+   8. **damage from installing or using an app that is not the official release (an installation file obtained elsewhere, or an app modified or built by a third party);**
+   9. **damage from using the app without verifying the source code published in the repository (including damage from errors or security vulnerabilities in the app, and from a third party's intrusion into the repository or the official release). The source code is published in the repository so that anyone can verify it, and the official release is provided for the user's convenience.**
 
 5. Unless the developer acted with intent or gross negligence, the developer is not liable for the user failing to obtain, or losing, a benefit the user expected from using the app, or for indirect, special, incidental, consequential or punitive damages.
 
@@ -247,6 +248,6 @@ These terms take effect on 29 November 2026 (UTC).
 
 1. Effective date: the amended terms take effect on 2 December 2026 (UTC). Under Article 4(3), they apply to a user from the time that user agrees to them.
 
-2. What changed: Article 17(4) item 4 now also covers a third-party service refusing to run, or restricting the user's account, because the app is installed or running or because a permission the app uses is turned on.
+2. What changed: Article 17(4) item 4 now also covers a third-party service refusing to run, or restricting the user's account, because the app is installed or running or because a permission the app uses is turned on. Article 17(4) item 9 (damage from using the app without verifying the source code published in the repository) is new.
 
-3. Why: to make clear that an app or service the agent did not operate may still refuse to run, or restrict an account, merely because the app is installed or because Wireless debugging or the accessibility service is turned on.
+3. Why: to make clear that an app or service the agent did not operate may still refuse to run, or restrict an account, merely because the app is installed or because Wireless debugging or the accessibility service is turned on. And to make clear that, because the source code is public and the official release is provided for convenience, the risk of using the app without verifying the source code is the user's.

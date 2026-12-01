@@ -13,6 +13,7 @@ Downloads are on the [releases page](https://github.com/incognito-developer/tapi
 ### Changed
 
 - Terms of use, Article 17(4) item 4: it now also names a third-party service refusing to run, or restricting an account, because Tapir is installed or running or because a permission it uses is turned on. Because the terms changed, everyone is asked to agree again at the first launch of this version.
+- Terms of use, Article 17(4) item 9 (new): damage from using the app without verifying the published source code, including damage from errors or security vulnerabilities in the app and from a third party's intrusion into the repository or the official release. The source is public so that anyone can verify it, and the official release is provided for convenience.
 - The summary on the first-launch terms screen: point 4 now names damage caused by what the agent does and damage from installing the app, and a new point 6 says that apps and services that forbid automated use may refuse to run or restrict an account, and that this is the user's responsibility.
 - README: the risks name account suspension and apps that refuse to run. The contribution guide separates what is declined until a safe way to do it is shown from what is not done at all.
 
