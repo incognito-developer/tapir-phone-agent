@@ -20,7 +20,7 @@ Downloads are on the [releases page](https://github.com/incognito-developer/tapi
 ### Added
 
 - Contribution guide, security policy, issue and pull request templates, and automatic tests for every pull request.
-- README: a "Known limits" section. Results depend on the model, and Tapir does not work in apps that protect their screen or refuse to run. These are not bugs.
+- README: a "Known limits" section. Results depend on the model, Tapir does not work in apps that protect their screen or refuse to run, and an on-device model may not run on a given phone (it uses about 5 GB of memory, and from Android 17 each app has a memory limit; this is untested on a phone that has the limit). These are not bugs.
 
 ## [0.1.0] - 2026-11-30
 

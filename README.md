@@ -195,6 +195,7 @@ These are expected behaviour, not bugs.
 - **Results depend on the model.** The weaker the model, the more often it misreads a screen, repeats the same action or stops early. Tapir passes the screen to the model and checks the action it chooses; it cannot make the model's judgement better.
 - **It does not work in apps that protect their screen.** Apps that block screenshots, such as banking and payment apps and some messaging and video apps, look like a black screen to Tapir. Tapir says that it cannot see the screen and stops. It does not work around this protection.
 - **Some apps refuse to run.** Some apps do not run while Developer options or an accessibility service is on, and some do not open on the virtual screen. Tapir does not hide these settings from apps.
+- **An on-device model may not run on your phone.** One model uses about 5 GB of memory. When memory runs short, Android closes the model, Tapir, or the app being worked on. From Android 17, each app has a memory limit that depends on the phone's total memory, and an app over the limit is slowed down or closed. The "fits this phone" note in the model list in Settings does not take this limit into account, and Tapir has not been tested on a phone that has it. Please check for yourself that the model runs. Even where it runs, it is much slower and less accurate than the API choices.
 
 A test report about such a case still helps, but it will not be handled as a bug.
 
