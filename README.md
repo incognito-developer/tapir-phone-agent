@@ -127,7 +127,7 @@ The [privacy policy](store/privacy-policy-en.md) has the details.
 
 The app needs Android 12 or newer on a 64-bit ARM phone (arm64-v8a).
 
-The installation file is provided for convenience. Please check the code in the repository before you install or use it. You can also [build it from source](#build-from-source).
+Tapir's source code is public, and you can build it yourself ([Build from source](#build-from-source)). The installation file is provided for convenience. It is not guaranteed to be free of errors or security vulnerabilities. Unless the developer acted with intent or gross negligence, the developer is not liable for damage from using it without checking the code, or from the repository or the installation file being hacked (Article 17 of the [terms of use](store/terms-en.md)). Please check the code in the repository before you install or use it.
 
 1. Download `tapir-<version>.apk` from [Releases](https://github.com/incognito-developer/tapir-phone-agent/releases).
 2. Open the file on the phone and allow installs from that app when Android asks. Play Protect may warn you about an unknown app, because it did not come from a store.
@@ -184,6 +184,7 @@ The tests need JDK 25 or newer: three ADB pairing tests use a TLS API that was a
 - **Screens are sent to the provider.** Whatever is visible in the app Tapir is operating goes to the model, including other people's messages and your personal data.
 - **Other apps' terms and account suspension.** Some apps and sites forbid automated use. Whether you may use Tapir with a given app is for you to check. A service may refuse to run, or restrict or suspend your account, because Tapir was used, or merely because it is installed or its permissions are turned on. The developer is not responsible for that (Articles 12 and 17 of the [terms of use](store/terms-en.md)).
 - **Shell privilege.** The virtual screen uses Wireless debugging, a developer feature that gives the helper process more access than a normal app has.
+- **Source code and the installation file.** The installation file is provided for convenience, without warranty. See [Install](#install).
 
 Tapir is provided as is, without warranty of any kind. See the [licence](LICENSE). Before using the app, please also read the [terms of use](store/terms-en.md) and the [privacy policy](store/privacy-policy-en.md).
 
