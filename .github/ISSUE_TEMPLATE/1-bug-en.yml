@@ -7,6 +7,8 @@ body:
       value: |
         **Issues are public. Never include API keys, passwords, phone numbers or other personal data** in the text, screenshots or logs. Replace them with placeholders.
 
+        A model's mistake, and an app that protects its screen or refuses to run, are expected and not bugs: see [Known limits](https://github.com/incognito-developer/tapir-phone-agent#known-limits). Those go in a [test report](https://github.com/incognito-developer/tapir-phone-agent/issues/new?template=2-test-report-en.yml). A bug is when Tapir itself goes wrong: it crashes, freezes, or ignores a setting.
+
         A security problem (for example, a risky step ran without approval) goes to a [private report](https://github.com/incognito-developer/tapir-phone-agent/security/advisories/new) instead.
   - type: textarea
     id: what

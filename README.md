@@ -15,7 +15,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-0969da?style=flat-square" alt="Apache License 2.0"></a>
 <img src="https://img.shields.io/badge/status-experimental-bf8700?style=flat-square" alt="Status: experimental">
 
-[Terms of use](store/terms-en.md) · [Privacy policy](store/privacy-policy-en.md) · [Risks](#risks) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Terms of use](store/terms-en.md) · [Privacy policy](store/privacy-policy-en.md) · [Risks](#risks) · [Known limits](#known-limits) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -184,6 +184,16 @@ The tests need JDK 25 or newer: three ADB pairing tests use a TLS API that was a
 - **Shell privilege.** The virtual screen uses Wireless debugging, a developer feature that gives the helper process more access than a normal app has.
 
 Tapir is provided as is, without warranty of any kind. See the [licence](LICENSE). Before using the app, please also read the [terms of use](store/terms-en.md) and the [privacy policy](store/privacy-policy-en.md).
+
+## Known limits
+
+These are expected behaviour, not bugs.
+
+- **Results depend on the model.** The weaker the model, the more often it misreads a screen, repeats the same action or stops early. Tapir passes the screen to the model and checks the action it chooses; it cannot make the model's judgement better.
+- **It does not work in apps that protect their screen.** Apps that block screenshots, such as banking and payment apps and some messaging and video apps, look like a black screen to Tapir. Tapir says that it cannot see the screen and stops. It does not work around this protection.
+- **Some apps refuse to run.** Some apps do not run while Developer options or an accessibility service is on, and some do not open on the virtual screen. Tapir does not hide these settings from apps.
+
+A test report about such a case still helps, but it will not be handled as a bug.
 
 ## How it is built
 

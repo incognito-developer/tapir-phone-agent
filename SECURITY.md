@@ -27,7 +27,7 @@ For example:
 - Another app on the phone can control Tapir, read its data, or use the helper process that runs with shell privileges on the virtual screen.
 - Content shown on screen (a web page, a message) can make Tapir act against your request in a way the safeguards should have stopped.
 
-Things that are **not** security problems: the model misreading a screen or making an ordinary mistake (please open a normal issue), charges from your own model provider, and problems that need someone who already has full control of your unlocked phone.
+Things that are **not** security problems: the model misreading a screen or making an ordinary mistake (a [known limit](README.md#known-limits); a test report is welcome), charges from your own model provider, and problems that need someone who already has full control of your unlocked phone.
 
 ## Supported versions
 

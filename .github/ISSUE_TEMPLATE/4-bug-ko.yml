@@ -7,6 +7,8 @@ body:
       value: |
         **이슈는 공개됩니다. API 키, 비밀번호, 전화번호 같은 개인정보는** 글, 스크린샷, 로그 어디에도 넣지 마세요. 해당 부분은 다른 글자로 바꿔 주세요.
 
+        모델의 실수, 그리고 화면을 보호하거나 실행을 거부하는 앱은 버그가 아니라 예상된 동작입니다. [알려진 한계](https://github.com/incognito-developer/tapir-phone-agent/blob/main/README.ko.md#알려진-한계)를 봐 주세요. 그런 경우는 [테스트 결과](https://github.com/incognito-developer/tapir-phone-agent/issues/new?template=5-test-report-ko.yml)로 올려 주세요. 버그는 Tapir 자체가 잘못 동작한 경우입니다. 예를 들면 앱이 꺼지거나, 멈추거나, 설정을 따르지 않는 경우입니다.
+
         보안 문제(예: 승인 없이 위험한 단계가 실행됨)는 [비공개 신고](https://github.com/incognito-developer/tapir-phone-agent/security/advisories/new)로 보내 주세요.
   - type: textarea
     id: what

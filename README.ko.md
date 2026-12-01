@@ -15,7 +15,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-0969da?style=flat-square" alt="아파치 라이선스 2.0"></a>
 <img src="https://img.shields.io/badge/status-experimental-bf8700?style=flat-square" alt="상태: 실험 단계">
 
-[이용약관](store/terms-ko.md) · [개인정보처리방침](store/privacy-policy-ko.md) · [위험](#위험) · [기여하기](CONTRIBUTING.ko.md) · [보안](SECURITY.ko.md)
+[이용약관](store/terms-ko.md) · [개인정보처리방침](store/privacy-policy-ko.md) · [위험](#위험) · [알려진 한계](#알려진-한계) · [기여하기](CONTRIBUTING.ko.md) · [보안](SECURITY.ko.md)
 
 </div>
 
@@ -184,6 +184,16 @@ JDK(17 이상)와 Android SDK(API 36)가 필요합니다.
 - **셸 권한.** 가상 화면은 무선 디버깅이라는 개발자 기능을 쓰고, 보조 프로세스는 일반 앱보다 넓은 권한을 가집니다.
 
 Tapir는 어떤 보증도 없이 있는 그대로 제공됩니다. [라이선스](LICENSE)를 확인해 주세요. 앱을 쓰기 전에 [이용약관](store/terms-ko.md)과 [개인정보처리방침](store/privacy-policy-ko.md)도 읽어 주세요.
+
+## 알려진 한계
+
+아래는 버그가 아니라 예상된 동작입니다.
+
+- **결과는 모델에 따라 달라집니다.** 성능이 낮은 모델일수록 화면을 잘못 읽거나, 같은 동작을 되풀이하거나, 일찍 멈추는 일이 잦습니다. Tapir는 화면을 모델에 전달하고 모델이 고른 동작을 확인할 뿐, 모델의 판단력을 높이지는 못합니다.
+- **화면을 보호하는 앱에서는 동작하지 않습니다.** 은행, 결제, 일부 메신저와 영상 앱처럼 화면 캡처를 막아 둔 앱은 Tapir에게 검은 화면으로 보입니다. Tapir는 화면을 볼 수 없다고 알리고 멈추며, 이 보호를 우회하지 않습니다.
+- **실행을 거부하는 앱이 있습니다.** 개발자 옵션이나 접근성 서비스가 켜져 있으면 실행되지 않는 앱, 가상 화면에서 열리지 않는 앱이 있습니다. Tapir는 이런 설정을 앱에게 숨기지 않습니다.
+
+이런 경우도 테스트 결과로 알려 주시면 도움이 되지만, 버그로 다루지는 않습니다.
 
 ## 만든 방식
 
