@@ -1,0 +1,32 @@
+# Changelog
+
+**English** · [한국어](CHANGELOG.ko.md)
+
+Notable changes to Tapir. Versions follow [semantic versioning](https://semver.org/); while the version is 0.x, any release may change behaviour or settings.
+
+Downloads are on the [releases page](https://github.com/incognito-developer/tapir-phone-agent/releases). Every release is signed with the same key (certificate SHA-256 `3a02fdf3063141e76e462aa756d94bf142b6ddba0a974ef31a00d9a099f8f89f`) and installs over the previous one.
+
+## [Unreleased]
+
+### Added
+
+- Contribution guide, security policy, issue and pull request templates, and automatic tests for every pull request.
+
+## [0.1.0] - 2026-11-30
+
+The first public pre-release.
+
+### Added
+
+- Two ways of working: a virtual screen that Tapir uses on its own while you watch it in a small window (Wi-Fi and Wireless debugging), and direct control of your screen through an accessibility service.
+- Cloud model providers with your own API key (Claude, OpenAI, Gemini, OpenAI-compatible servers) and on-device models with LiteRT-LM.
+- Safeguards: approval cards for risky steps such as sending, paying or deleting; hand-over of the screen for sign-ins and passwords; asking before using an app for the first time; a deny list.
+- Limits on steps, time, tokens and spending, and a usage ledger.
+- Terms of use and data notice on first launch, in English and Korean.
+
+### Tested
+
+- A Samsung phone with Android 16 (One UI 8), with Claude Haiku 5.5 (low effort). Other models and providers are experimental.
+
+[Unreleased]: https://github.com/incognito-developer/tapir-phone-agent/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/incognito-developer/tapir-phone-agent/releases/tag/v0.1.0

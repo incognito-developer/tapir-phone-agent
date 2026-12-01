@@ -15,7 +15,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-0969da?style=flat-square" alt="아파치 라이선스 2.0"></a>
 <img src="https://img.shields.io/badge/status-experimental-bf8700?style=flat-square" alt="상태: 실험 단계">
 
-[이용약관](store/terms-ko.md) · [개인정보처리방침](store/privacy-policy-ko.md) · [위험](#위험)
+[이용약관](store/terms-ko.md) · [개인정보처리방침](store/privacy-policy-ko.md) · [위험](#위험) · [기여하기](CONTRIBUTING.ko.md) · [보안](SECURITY.ko.md)
 
 </div>
 
@@ -203,11 +203,20 @@ Tapir는 어떤 보증도 없이 있는 그대로 제공됩니다. [라이선스
 
 </details>
 
-Kotlin 약 51,000줄, 테스트 약 23,000줄(단위 테스트 약 1,200개)입니다.
+Kotlin 약 51,000줄, 테스트 약 23,000줄(단위 테스트 약 1,300개)입니다.
 
 ## 만든 과정
 
 Tapir는 개발자 한 명이 설계하고 지휘했으며, AI(Claude)의 도움으로 작성했습니다. 무엇을 만들지 정하고, 빌드마다 폰에서 시험하고, 잘못된 점을 알려 준 것은 개발자이고, 코드와 테스트는 모델과 함께 작성하고 검증했습니다.
+
+## 참여하기
+
+Tapir는 개인이 여가 시간에 관리합니다. 답변까지 며칠이 걸릴 수 있습니다.
+
+- **질문과 아이디어:** [Discussions](https://github.com/incognito-developer/tapir-phone-agent/discussions)에 올려 주세요.
+- **버그, 모델이나 폰에서 써 본 결과:** [이슈](https://github.com/incognito-developer/tapir-phone-agent/issues/new/choose)로 올려 주세요. Claude Haiku 5.5 말고 다른 모델의 결과는 특히 반갑습니다.
+- **보안 문제:** 공개 이슈가 아니라 [비공개 신고](https://github.com/incognito-developer/tapir-phone-agent/security/advisories/new)로 보내 주세요. 자세한 내용은 [SECURITY.ko.md](SECURITY.ko.md)에 있습니다.
+- **코드 기여:** 먼저 [CONTRIBUTING.ko.md](CONTRIBUTING.ko.md)를 읽어 주세요. 한국어로 써도 됩니다. 바뀐 내용은 [CHANGELOG.ko.md](CHANGELOG.ko.md)에 있습니다.
 
 ## Tapir를 쓰신다면
 

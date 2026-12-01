@@ -1,0 +1,58 @@
+name: Model or phone test report
+description: Tell us how a model or a phone worked with Tapir, good or bad.
+labels: ["test-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only Claude Haiku 5.5 (low effort) has been tested so far. Reports on other models and phones help decide what to support. Successes are as useful as failures.
+
+        **Never include API keys or personal data.**
+  - type: input
+    id: model
+    attributes:
+      label: Model provider, model and settings
+      placeholder: "OpenAI-compatible (local server), qwen3-vl-8b, picture of the screen"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      placeholder: "Pixel 9, Android 16"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Virtual screen
+        - Direct control
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Overall result
+      options:
+        - Worked well
+        - Worked with problems
+        - Did not work
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: What you tried and what happened
+      description: The tasks you gave, which apps, and where it went well or wrong. Cost and speed are welcome too.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tapir version
+      placeholder: "0.1.0"
+    validations:
+      required: true

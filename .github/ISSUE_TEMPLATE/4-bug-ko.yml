@@ -1,0 +1,72 @@
+name: 버그 신고
+description: Tapir가 잘못 동작하거나, 멈추거나, 설명대로 되지 않았을 때.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **이슈는 공개됩니다. API 키, 비밀번호, 전화번호 같은 개인정보는** 글, 스크린샷, 로그 어디에도 넣지 마세요. 해당 부분은 다른 글자로 바꿔 주세요.
+
+        보안 문제(예: 승인 없이 위험한 단계가 실행됨)는 [비공개 신고](https://github.com/incognito-developer/tapir-phone-agent/security/advisories/new)로 보내 주세요.
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나요
+      description: 무엇을 요청했고, Tapir가 무엇을 했고, 무엇을 기대했는지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 순서
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tapir 버전
+      description: 설정 → 정보에서 확인할 수 있어요.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 폰 기종과 안드로이드 버전
+      placeholder: "갤럭시 S24, 안드로이드 16 (One UI 8)"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 작업 방식
+      options:
+        - 가상 화면
+        - 직접 조작
+        - 작업과 관계없음
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 모델 제공자와 모델
+      placeholder: "Claude, claude-haiku-5-5, low effort"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 스크린샷이나 로그 (선택)
+      description: 올리기 전에 키와 개인정보가 없는지 확인해 주세요.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 올리기 전에
+      options:
+        - label: 위 내용에서 API 키와 개인정보를 모두 지웠습니다.
+          required: true
+        - label: 최신 릴리스를 쓰고 있습니다.

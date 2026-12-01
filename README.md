@@ -15,7 +15,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-0969da?style=flat-square" alt="Apache License 2.0"></a>
 <img src="https://img.shields.io/badge/status-experimental-bf8700?style=flat-square" alt="Status: experimental">
 
-[Terms of use](store/terms-en.md) · [Privacy policy](store/privacy-policy-en.md) · [Risks](#risks)
+[Terms of use](store/terms-en.md) · [Privacy policy](store/privacy-policy-en.md) · [Risks](#risks) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -203,11 +203,20 @@ Everything is written in Kotlin in this repository. Apart from first-party Googl
 
 </details>
 
-About 51,000 lines of Kotlin and 23,000 lines of tests (about 1,200 unit tests).
+About 51,000 lines of Kotlin and 23,000 lines of tests (about 1,300 unit tests).
 
 ## How this was made
 
 Tapir was designed and directed by one developer and written with AI assistance (Claude). The developer decided what to build, tested each build on a phone and reported what went wrong; the code and tests were written and verified with the model.
+
+## Contributing
+
+Tapir is maintained by one person in their spare time, so replies may take a few days.
+
+- **Questions and ideas:** [Discussions](https://github.com/incognito-developer/tapir-phone-agent/discussions).
+- **Bugs, and how a model or a phone worked for you:** [issues](https://github.com/incognito-developer/tapir-phone-agent/issues/new/choose). Reports on models other than Claude Haiku 5.5 are especially welcome.
+- **Security problems:** a [private report](https://github.com/incognito-developer/tapir-phone-agent/security/advisories/new), never a public issue. See [SECURITY.md](SECURITY.md).
+- **Code:** read [CONTRIBUTING.md](CONTRIBUTING.md) first. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## If you use Tapir
 

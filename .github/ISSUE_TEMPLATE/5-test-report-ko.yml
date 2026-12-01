@@ -1,0 +1,58 @@
+name: 모델·기기 테스트 결과
+description: 어떤 모델이나 폰에서 Tapir가 어떻게 동작했는지, 잘 됐든 안 됐든 알려 주세요.
+labels: ["test-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        지금까지 테스트한 모델은 Claude Haiku 5.5(low effort)뿐입니다. 다른 모델과 폰의 결과는 무엇을 지원할지 정하는 데 도움이 됩니다. 잘 된 결과도 실패만큼 중요합니다.
+
+        **API 키와 개인정보는 넣지 마세요.**
+  - type: input
+    id: model
+    attributes:
+      label: 모델 제공자, 모델, 설정
+      placeholder: "OpenAI 호환 (로컬 서버), qwen3-vl-8b, 화면 그림"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 폰 기종과 안드로이드 버전
+      placeholder: "픽셀 9, 안드로이드 16"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 작업 방식
+      options:
+        - 가상 화면
+        - 직접 조작
+        - 둘 다
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: 전체 결과
+      options:
+        - 잘 됨
+        - 문제는 있지만 됨
+        - 안 됨
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: 시도한 작업과 결과
+      description: 맡긴 작업, 사용한 앱, 잘 되거나 안 된 부분을 적어 주세요. 비용과 속도도 적어 주시면 좋습니다.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tapir 버전
+      placeholder: "0.1.0"
+    validations:
+      required: true

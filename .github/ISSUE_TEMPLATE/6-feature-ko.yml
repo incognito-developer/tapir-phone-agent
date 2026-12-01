@@ -1,0 +1,34 @@
+name: 기능 제안
+description: 새 기능이나 변경을 제안해 주세요.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        먼저 [Tapir가 하지 않는 일](https://github.com/incognito-developer/tapir-phone-agent/blob/main/CONTRIBUTING.ko.md#tapir가-하지-않는-일)을 읽어 주세요. 큰 변경은 코드를 쓰기 전에 답변을 기다려 주세요.
+  - type: textarea
+    id: problem
+    attributes:
+      label: 어떤 문제를 해결하나요?
+      description: 하려는 일과 지금 무엇이 막고 있는지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 제안 내용
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: 안전이나 개인정보에 미치는 영향 (있다면)
+      description: 승인이 필요한 일, 제공자에게 보내는 내용, Tapir가 다룰 수 있는 범위가 바뀌나요?
+  - type: dropdown
+    id: help
+    attributes:
+      label: 직접 만들어 보실 건가요?
+      options:
+        - 아니요
+        - 네, 안내가 있으면
+        - 네
