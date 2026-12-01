@@ -12,7 +12,7 @@ body:
     id: model
     attributes:
       label: Model provider, model and settings
-      placeholder: "OpenAI-compatible (local server), qwen3-vl-8b, picture of the screen"
+      placeholder: "OpenAI-compatible server (local), qwen3-vl-8b, Reasoning off"
     validations:
       required: true
   - type: input

@@ -20,8 +20,8 @@ The first public pre-release.
 
 - Two ways of working: a virtual screen that Tapir uses on its own while you watch it in a small window (Wi-Fi and Wireless debugging), and direct control of your screen through an accessibility service.
 - Cloud model providers with your own API key (Claude, OpenAI, Gemini, OpenAI-compatible servers) and on-device models with LiteRT-LM.
-- Safeguards: approval cards for risky steps such as sending, paying or deleting; hand-over of the screen for sign-ins and passwords; asking before using an app for the first time; a deny list.
-- Limits on steps, time, tokens and spending, and a usage ledger.
+- Safeguards: approval cards for risky steps such as buying, sending or deleting; hand-over of the screen for sign-ins, and no typing into password fields; access set for each app, where an app you have not decided on is asked about first, and system settings, app stores and finance apps start as forbidden.
+- Limits: a token budget for each task, a token limit and an estimated spending limit per day and per billing cycle, and a usage ledger.
 - Terms of use and data notice on first launch, in English and Korean.
 
 ### Tested

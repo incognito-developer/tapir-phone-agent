@@ -20,7 +20,7 @@ Thank you for your interest. Tapir is maintained by one person in their spare ti
 
 To keep the scope clear, pull requests in these directions will be declined:
 
-- Running a step that needs your approval (sending, paying, deleting, signing in) without asking, or an option to turn those checks off.
+- Running a step that needs your approval (buying, sending, deleting, installing, granting permissions, calling) without asking, or an option to turn those checks off.
 - Typing passwords, card numbers or other secrets for the user.
 - A server run by the project, analytics, crash reporting, or anything that sends data to the developer.
 - Ads or paid features.
@@ -42,7 +42,7 @@ The modules are described in the [README](README.md#how-it-is-built). Most logic
 
 - **No new third-party libraries.** Apart from first-party Google and JetBrains libraries (AndroidX, Compose, Kotlin, kotlinx) and LiteRT-LM, everything is written in this repository. If you think a dependency is necessary, open an issue first. Every component in the app must also be listed with its licence in [app/oss/licence-rules.txt](app/oss/licence-rules.txt); release builds stop otherwise.
 - **Tests come with the change.** A fix includes a test that fails without it. A new behaviour includes tests for it.
-- **Safeguards are not weakened.** Changes to approvals, sign-in hand-over, the deny list, limits or what is sent to the provider need a clear reason in the pull request, and tests that show the old protections still hold.
+- **Safeguards are not weakened.** Changes to approvals, sign-in hand-over, per-app access, limits or what is sent to the provider need a clear reason in the pull request, and tests that show the old protections still hold.
 - **Test on a phone** when the change affects what Tapir does on screen, and say in the pull request which phone, Android version, mode (virtual screen or direct control) and model you used.
 - Follow the existing style (Kotlin official code style, as set in `gradle.properties`). Keep comments about *why*, not *what*.
 - User-facing text goes in `strings.xml` in both English (`values`) and Korean (`values-ko`). If you cannot write one of them, say so in the pull request.

@@ -28,6 +28,11 @@ jobs:
         with:
           persist-credentials: false
 
+      # The wrapper jar is a binary that a diff cannot show: fail unless it is the official Gradle 9.7.1 one
+      # (https://services.gradle.org/distributions/gradle-9.7.1-wrapper.jar.sha256). Update this with the wrapper.
+      - name: Check the Gradle wrapper jar
+        run: echo "7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+
       - name: Set up JDK 21
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:

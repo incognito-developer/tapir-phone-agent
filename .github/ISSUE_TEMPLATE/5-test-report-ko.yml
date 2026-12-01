@@ -5,14 +5,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        지금까지 테스트한 모델은 Claude Haiku 5.5(low effort)뿐입니다. 다른 모델과 폰의 결과는 무엇을 지원할지 정하는 데 도움이 됩니다. 잘 된 결과도 실패만큼 중요합니다.
+        지금까지 테스트한 모델은 Claude Haiku 5.5(추론 강도 low)뿐입니다. 다른 모델과 폰의 결과는 무엇을 지원할지 정하는 데 도움이 됩니다. 잘 된 결과도 실패만큼 중요합니다.
 
         **API 키와 개인정보는 넣지 마세요.**
   - type: input
     id: model
     attributes:
       label: 모델 제공자, 모델, 설정
-      placeholder: "OpenAI 호환 (로컬 서버), qwen3-vl-8b, 화면 그림"
+      placeholder: "OpenAI 호환 서버(로컬), qwen3-vl-8b, 추론 끔"
     validations:
       required: true
   - type: input

@@ -65,7 +65,7 @@
 - **It asks first.** You can approve a whole task for one app, but steps that mention payment are asked every time.
 - **It does not log in for you.** When a step looks like a sign-in, Tapir hands the screen to you. It does not type into password fields.
 - **Per-app access.** For each app you choose: ask every time, allow for this conversation, always allow, or never. Finance apps start as never.
-- **Limits.** A token budget per task, and a token limit and an estimated spending limit per billing cycle.
+- **Limits.** A token budget per task, and a token limit and an estimated spending limit per day and per billing cycle.
 - **Ways to stop.** A Stop button in the notification, a pause when the screen turns between looking and tapping, and a pause when Tapir has waited for you for three minutes with no Tapir window open.
 
 ## How it works
