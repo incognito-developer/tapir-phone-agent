@@ -127,6 +127,8 @@ The [privacy policy](store/privacy-policy-en.md) has the details.
 
 The app needs Android 12 or newer on a 64-bit ARM phone (arm64-v8a).
 
+The installation file is provided for convenience. Please check the code in the repository before you install or use it. You can also [build it from source](#build-from-source).
+
 1. Download `tapir-<version>.apk` from [Releases](https://github.com/incognito-developer/tapir-phone-agent/releases).
 2. Open the file on the phone and allow installs from that app when Android asks. Play Protect may warn you about an unknown app, because it did not come from a store.
 3. To update, install the new APK over the old one. Every release is signed with the same key, so your settings and conversations stay.
