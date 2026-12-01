@@ -2,6 +2,8 @@
 
 **Effective date:** 29 November 2026 (UTC)
 
+**Last amended:** 2 December 2026 (UTC). What changed and why is in the supplementary provisions at the end.
+
 This is a translation of the Korean terms. If the two differ, the Korean version applies.
 
 ## Chapter 1. General
@@ -199,7 +201,7 @@ Except as otherwise provided in Article 17, if the developer or the user causes 
    1. **damage caused by actions the agent performed (such as mistaken payments, orders, transfers, messages or deletions, and loss of data);**
    2. **damage from a screen, a notification, a pop-up or other unintended information being sent to an AI service;**
    3. **damage from a safeguard not working as intended;**
-   4. **damage from a third-party service restricting the user's account because the agent was used;**
+   4. **damage from a third-party service refusing to run, or restricting the user's account, because the app is installed or running, because a permission the app uses (such as Wireless debugging or the accessibility service) is turned on, or because the agent was used;**
    5. **AI service charges (including charges higher than expected because of repeated work);**
    6. **damage from security incidents or information leaks caused by security vulnerabilities of the phone's manufacturer or operating system, or by the user's device environment (rooting, missing security updates, malware infection, unsafe networks and so on);**
    7. **damage from prompt injection contained in external content such as screens, notifications, web pages and messages, or from security vulnerabilities or malicious behaviour of compatible servers or on-device models that the user connected or added;**
@@ -240,3 +242,11 @@ Because the developer does not collect users' contact details, notices to all us
 ## Supplementary provision
 
 These terms take effect on 29 November 2026 (UTC).
+
+## Supplementary provision (amendment of 2 December 2026)
+
+1. Effective date: the amended terms take effect on 2 December 2026 (UTC). Under Article 4(3), they apply to a user from the time that user agrees to them.
+
+2. What changed: Article 17(4) item 4 now also covers a third-party service refusing to run, or restricting the user's account, because the app is installed or running or because a permission the app uses is turned on.
+
+3. Why: to make clear that an app or service the agent did not operate may still refuse to run, or restrict an account, merely because the app is installed or because Wireless debugging or the accessibility service is turned on.

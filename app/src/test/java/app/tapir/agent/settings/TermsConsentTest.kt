@@ -9,7 +9,7 @@ import kotlin.test.assertTrue
 class TermsConsentTest {
     @Test
     fun theScreenIsDueOnlyWhileTheAgreedVersionIsOlder() {
-        assertEquals(2, TermsConsent.TERMS_VERSION)
+        assertEquals(3, TermsConsent.TERMS_VERSION)
         assertTrue(TermsConsent.needsConsent(0, 1), "never agreed")
         assertTrue(TermsConsent.needsConsent(1, 2), "the terms changed")
         assertFalse(TermsConsent.needsConsent(1, 1), "an update that keeps the terms asks nothing")

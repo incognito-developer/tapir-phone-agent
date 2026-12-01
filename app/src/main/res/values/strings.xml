@@ -669,9 +669,9 @@
         <item>The AI can make mistakes. It may tap or type the wrong thing, or pay, send or delete something you did not intend.</item>
         <item>You are responsible for the agent\'s actions and results, including when the AI makes a mistake or acts unexpectedly. AI service charges are also your responsibility. You must carefully watch the agent\'s actions and progress while a task is running, and stop it right away if anything looks wrong.</item>
         <item>The screen being worked on, including notifications and pop-ups, is sent to the AI service you choose. The developer runs no server, and the app is not built to send anything to the developer.</item>
-        <item>Tapir is free and provided as is. Unless the developer acted with intent or gross negligence, the developer is not liable for damage from using it.</item>
+        <item>Tapir is free and provided as is. Unless the developer acted with intent or gross negligence, the developer is not liable for any damage from installing or using the app, including damage caused by what the agent does.</item>
         <item>Only adults may use Tapir: 19 or older, or the age of majority where you live if that is higher.</item>
-        <item>Some apps and services forbid automated use. If you use Tapir there, your account may be restricted or suspended, and that is also your responsibility.</item>
+        <item>Some apps and services forbid automated use. They may refuse to run, or restrict or suspend your account, because Tapir was used, or merely because it is installed or its permissions are turned on. That is also your responsibility.</item>
     </string-array>
     <string name="terms_full_terms">Full terms of use</string>
     <string name="terms_privacy">Privacy policy</string>
