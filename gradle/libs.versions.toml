@@ -13,7 +13,7 @@
 # Anything else outside the allowed groups needs the owner's approval first.
 
 [versions]
-agp = "9.3.3"
+agp = "9.5.3"
 kotlin = "2.4.21"
 # Newest BOM whose artifacts still compile against API 36: 2026.06.01 = Compose 1.11.4,
 # Material 3 1.4.0. BOMs from 2026.08.00 on (Compose 1.12+) and androidx.core 1.19 require
