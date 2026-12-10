@@ -1,0 +1,38 @@
+# To get started with Dependabot version updates, you'll need to specify which
+# package ecosystems to update and where the package manifests are located.
+# Please see the documentation for all configuration options:
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # Android / Kotlin Gradle 의존성 (gradle/libs.versions.toml 포함)
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      androidx:
+        patterns:
+          - "androidx.*"
+      jetbrains:
+        patterns:
+          - "org.jetbrains.*"
+    ignore:
+      # compileSdk 36 유지 중 (37로 올릴 때 아래 ignore 제거)
+      - dependency-name: "androidx.compose:compose-bom"
+        versions:
+          - ">= 2026.08.00"
+      - dependency-name: "androidx.core:core"
+        versions:
+          - ">= 1.19.0"
+
+  # .github/workflows/ci.yml 의 SHA 고정 액션 자동 업데이트
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns:
+          - "*"
