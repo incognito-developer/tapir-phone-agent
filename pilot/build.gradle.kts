@@ -24,7 +24,7 @@ kotlin {
 dependencies {
     // First-party JetBrains. api: suspend functions, StateFlow and JsonObject are part of the
     // public API. Only the JSON tree API is used (no serialization compiler plugin).
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     api(libs.kotlinx.serialization.json)
 
     testImplementation(libs.kotlin.test.junit)

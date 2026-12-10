@@ -14,7 +14,7 @@
 
 [versions]
 agp = "9.3.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # Newest BOM whose artifacts still compile against API 36: 2026.06.01 = Compose 1.11.4,
 # Material 3 1.4.0. BOMs from 2026.08.00 on (Compose 1.12+) and androidx.core 1.19 require
 # compileSdk 37. Raise this together with compileSdk.
@@ -24,12 +24,12 @@ activityCompose = "1.13.0"
 # NotificationCompat (ProgressStyle / promoted ongoing) directly. 1.19 needs compileSdk 37.
 androidxCore = "1.18.0"
 # Same version the coroutines in :adb / :hand use. Test-only.
-kotlinxCoroutines = "1.9.0"
+kotlinxCoroutines = "1.11.0"
 # :llm only. Its POM raises kotlinx-coroutines to 1.11.0 in every graph that includes :llm.
 litertlm = "0.19.1"
 # JSON tree API (JsonElement) for :cloud; first-party JetBrains. 1.12.0 = 2026-10-19 release,
 # built against kotlin-stdlib 2.4.10.
-kotlinxSerialization = "1.12.0"
+kotlinxSerialization = "1.13.0"
 
 [libraries]
 androidx-core = { group = "androidx.core", name = "core", version.ref = "androidxCore" }

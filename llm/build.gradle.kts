@@ -25,7 +25,7 @@ android {
 dependencies {
     // First-party JetBrains; api: StateFlow, Flow and suspend functions are part of the public API.
     // LiteRT-LM's POM raises this to 1.11.0 at resolution time.
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // Owner-approved exception (see gradle/libs.versions.toml). implementation: no LiteRT-LM type
     // appears in :llm's public API, so callers never compile against it.
     implementation(libs.litertlm.android)
