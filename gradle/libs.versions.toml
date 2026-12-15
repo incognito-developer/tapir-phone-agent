@@ -14,7 +14,10 @@
 
 [versions]
 agp = "9.5.3"
-kotlin = "2.5.0"
+# Not 2.4.30 or newer yet: GitHub code scanning (CodeQL) fails on it ("Kotlin version 2.5.0 is too
+# recent. CodeQL currently supports versions below 2.4.30", 2026-12-15). Raise this, and remove the
+# matching ignore in .github/dependabot.yml, once CodeQL supports the newer compiler.
+kotlin = "2.4.21"
 # Newest BOM whose artifacts still compile against API 36: 2026.06.01 = Compose 1.11.4,
 # Material 3 1.4.0. BOMs from 2026.08.00 on (Compose 1.12+) and androidx.core 1.19 require
 # compileSdk 37. Raise this together with compileSdk.

@@ -10,7 +10,7 @@ Tapir의 주요 변경 사항입니다. 버전은 [유의적 버전](https://sem
 
 ### 변경
 
-- 빌드 도구와 라이브러리 업데이트: Gradle 9.9.4, Android Gradle Plugin 9.5.3, Kotlin 2.5.0, kotlinx-serialization 1.13.0. kotlinx-coroutines는 선언을 1.11.0으로 맞췄습니다(앱이 이미 사용하던 버전). 동작이 달라지도록 의도한 변경은 없습니다.
+- 빌드 도구와 라이브러리 업데이트: Gradle 9.9.4, Android Gradle Plugin 9.5.3, kotlinx-serialization 1.13.0. kotlinx-coroutines는 선언을 1.11.0으로 맞췄습니다(앱이 이미 사용하던 버전). 동작이 달라지도록 의도한 변경은 없습니다.
 
 ## [0.1.1] - 2026-12-02
 

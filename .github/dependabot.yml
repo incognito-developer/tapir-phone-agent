@@ -21,6 +21,14 @@ updates:
         patterns:
           - "org.jetbrains.*"
     ignore:
+      # Kotlin stays below 2.4.30 until GitHub code scanning (CodeQL) can analyse newer
+      # compilers (see gradle/libs.versions.toml; remove both entries then)
+      - dependency-name: "org.jetbrains.kotlin:*"
+        versions:
+          - ">= 2.4.30"
+      - dependency-name: "org.jetbrains.kotlin.*"
+        versions:
+          - ">= 2.4.30"
       # compileSdk stays at 36 (remove the ignores below when raising it to 37)
       - dependency-name: "androidx.compose:compose-bom"
         versions:
