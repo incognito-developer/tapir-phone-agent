@@ -5,7 +5,9 @@
 
 version: 2
 updates:
-  # Android / Kotlin Gradle 의존성 (gradle/libs.versions.toml 포함)
+  # Android / Kotlin Gradle dependencies (including gradle/libs.versions.toml).
+  # A Gradle wrapper update fails CI on purpose: ci.yml pins the wrapper jar's hash, so a
+  # maintainer has to check the new official hash and update it there by hand.
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:
@@ -19,7 +21,7 @@ updates:
         patterns:
           - "org.jetbrains.*"
     ignore:
-      # compileSdk 36 유지 중 (37로 올릴 때 아래 ignore 제거)
+      # compileSdk stays at 36 (remove the ignores below when raising it to 37)
       - dependency-name: "androidx.compose:compose-bom"
         versions:
           - ">= 2026.08.00"
@@ -27,7 +29,7 @@ updates:
         versions:
           - ">= 1.19.0"
 
-  # .github/workflows/ci.yml 의 SHA 고정 액션 자동 업데이트
+  # Updates the SHA-pinned actions in .github/workflows/ci.yml
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
