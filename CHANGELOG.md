@@ -8,6 +8,10 @@ Downloads are on the [releases page](https://github.com/incognito-developer/tapi
 
 ## [Unreleased]
 
+### Changed
+
+- Build tools and libraries updated: Gradle 9.9.4, Android Gradle Plugin 9.5.3, Kotlin 2.5.0, kotlinx-serialization 1.13.0, and kotlinx-coroutines declared as 1.11.0 (the version the app already used). No change in behaviour is intended.
+
 ## [0.1.1] - 2026-12-02
 
 ### Changed

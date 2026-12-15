@@ -28,7 +28,7 @@ dependencies {
     // Same version that the app already resolves transitively (via androidx.lifecycle).
     // First-party JetBrains artifact, allowed by the dependency policy. `api` because the public
     // API exposes suspend functions, Flow and StateFlow.
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
     testImplementation(libs.kotlin.test.junit)
 }

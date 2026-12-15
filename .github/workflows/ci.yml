@@ -28,10 +28,10 @@ jobs:
         with:
           persist-credentials: false
 
-      # The wrapper jar is a binary that a diff cannot show: fail unless it is the official Gradle 9.7.1 one
-      # (https://services.gradle.org/distributions/gradle-9.7.1-wrapper.jar.sha256). Update this with the wrapper.
+      # The wrapper jar is a binary that a diff cannot show: fail unless it is the official Gradle 9.9.4 one
+      # (https://services.gradle.org/distributions/gradle-9.9.4-wrapper.jar.sha256). Update this with the wrapper.
       - name: Check the Gradle wrapper jar
-        run: echo "7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+        run: echo "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
 
       # JDK 25, not the build's minimum (17): three ADB pairing tests call the TLS exporter
       # (ExtendedSSLSession.exportKeyingMaterialData) that the JDK only has since 25.

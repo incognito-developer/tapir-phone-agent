@@ -18,7 +18,7 @@ android {
 
 dependencies {
     // First-party JetBrains; api: StateFlow and suspend functions are part of the public API.
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // First-party AndroidX: view-tree owners so a host ComposeView works in the overlay window
     // (api: the host panel looks them up through the view tree).
     // Same versions the app already resolves through the Compose BOM.

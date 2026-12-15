@@ -24,6 +24,6 @@ android {
 dependencies {
     // Same version the app already resolves transitively (via Compose); first-party JetBrains.
     // api: StateFlow/SharedFlow and suspend functions are part of the public API.
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     testImplementation(libs.kotlin.test.junit)
 }
