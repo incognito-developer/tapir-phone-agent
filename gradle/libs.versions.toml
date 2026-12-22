@@ -29,7 +29,7 @@ androidxCore = "1.18.0"
 # Same version the coroutines in :adb / :hand use. Test-only.
 kotlinxCoroutines = "1.11.0"
 # :llm only. Its POM asks for kotlinx-coroutines 1.11.0, the version declared above.
-litertlm = "0.19.1"
+litertlm = "0.21.0"
 # JSON tree API (JsonElement) for :cloud; first-party JetBrains. 1.13.0 is built against
 # kotlin-stdlib 2.4.10.
 kotlinxSerialization = "1.13.0"
